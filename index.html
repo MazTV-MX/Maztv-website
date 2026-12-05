@@ -48,7 +48,7 @@
       <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white mb-4 leading-none" id="hero-title">Live TV, Movies &amp; Shows <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Your Way</span></h1>
       <p class="text-gray-300 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto" id="hero-copy">Thousands of live TV channels, movies, and shows on the devices you already own.</p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-7">
-        <a href="#plans" class="w-full sm:w-auto inline-flex items-center justify-center bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 text-sm" id="hero-trial-button">START YOUR 48-HOUR FREE TRIAL →</a>
+        <a href="#plans" class="w-full sm:w-auto inline-flex items-center justify-center bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 text-sm" id="hero-trial-button">VIEW FREE TRIAL OPTIONS →</a>
         <a href="#plans" class="w-full sm:w-auto inline-flex items-center justify-center border border-gray-700 hover:border-cyan-500/60 text-white font-bold px-7 py-4 rounded-xl transition text-sm" id="hero-plans-button">VIEW PLANS &amp; PRICES</a>
       </div>
     </div>
@@ -77,7 +77,7 @@
             <ul class="text-sm text-gray-300 space-y-2 mb-4"><li class="flex items-center"><span class="text-emerald-400 mr-2">✓</span><span id="bronze-feature1">Standard HD Streams</span></li><li class="flex items-center"><span class="text-emerald-400 mr-2">✓</span><span id="bronze-feature2">Core US &amp; Canadian Channels</span></li><li class="flex items-center"><span class="text-emerald-400 mr-2">✓</span><span id="bronze-feature3">All Movies &amp; Series</span></li></ul>
             <div class="mt-5 pt-4 border-t border-gray-700/70">
               <div class="text-3xl font-black text-white" id="bronze-card-price">$15.00<span class="text-sm font-semibold text-gray-400">/mo</span></div>
-              <div class="mt-2 inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300" id="bronze-trial-badge">48-Hour Free Trial</div>
+              <div class="mt-2 inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300" id="bronze-trial-badge">24-Hour Free Trial</div>
             </div>
             <p class="text-[11px] text-gray-500 italic" id="bronze-note">Best for solo viewers &amp; mobile access.</p>
           </div>
@@ -138,7 +138,7 @@
         </div>
         <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
           <div class="text-right"><span class="block text-xs text-gray-500 font-bold uppercase" id="total-order-label">Total Order</span><span id="summary-total-price" class="text-3xl font-black text-white">$22.00</span><span class="text-[10px] text-gray-400 block" id="currency-label">USD</span></div>
-          <button onclick="requestTrial()" class="w-full sm:w-auto bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 text-center text-sm" id="trial-button">START MY 48-HOUR FREE TRIAL →</button>
+          <button onclick="requestTrial()" class="w-full sm:w-auto bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 text-center text-sm" id="trial-button">START MY 24-HOUR FREE TRIAL →</button>
         </div>
       </div>
     </section>
@@ -205,9 +205,9 @@
         globalBadge: 'Works Globally Anywhere',
         heroTitle: 'Entertainment <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Your Way</span>',
         heroCopy: 'Thousands of live TV channels, movies, and shows on the devices you already own.',
-        heroTrial: 'START YOUR 48-HOUR FREE TRIAL →',
+        heroTrial: 'VIEW FREE TRIAL OPTIONS →',
         heroPlans: 'VIEW PLANS & PRICES',
-        trialBadge: '48-Hour Free Trial',
+        trialBadge: '24-Hour Free Trial',
         allPlansLabel: 'ALL PLANS INCLUDE',
         allPlansSports: 'All sports',
         allPlansMovies: 'All movies, including movies still in theaters',
@@ -314,6 +314,7 @@
       if (hidden) hidden.innerHTML = '<div><h3>'+item[1]+'</h3><p>'+item[2]+'</p><ol>'+item[3].split(/<br>/).map(x=>'<li>'+x+'</li>').join('')+'</ol><p>'+item[4]+'</p></div>';
     }
 
+    function getTrialHours(tier) { return ({ bronze: 12, silver: 24, gold: 48 })[tier] || 24; }
     function t(key) { return text[language][key]; }
     function money(value) { return prices[language].symbol + Number(value).toFixed(2); }
 
@@ -337,7 +338,7 @@
       document.getElementById('hero-trial-button').textContent = x.heroTrial;
       document.getElementById('hero-plans-button').textContent = x.heroPlans;
       ['bronze','silver','gold'].forEach(tier => {
-        document.getElementById(tier+'-trial-badge').textContent = x.trialBadge;
+        document.getElementById(tier+'-trial-badge').textContent = getTrialHours(tier) + (language === 'en' ? '-Hour Free Trial' : ' Horas de Prueba Gratis');
       });
       document.getElementById('bronze-card-price').innerHTML = money(prices[language].base.bronze[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
       document.getElementById('silver-card-price').innerHTML = money(prices[language].base.silver[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
@@ -441,7 +442,7 @@
       document.getElementById('summary-monthly-rate').textContent=money(monthlyRate)+' / '+t('monthly');
       document.getElementById('summary-total-price').textContent=money(totalPrice);
       document.getElementById('currency-label').textContent=p.currency;
-      const trialHours = 48;
+      const trialHours = getTrialHours(currentTier);
       document.getElementById('trial-button').textContent = language === 'en'
         ? 'START MY '+trialHours+'-HOUR FREE TRIAL →'
         : 'INICIAR MI PRUEBA GRATIS DE '+trialHours+' HORAS →';
@@ -450,7 +451,7 @@
     function requestTrial() {
       const p=prices[language];
       const price=document.getElementById('summary-total-price').textContent+' '+p.currency;
-      const trialHours = 48;
+      const trialHours = getTrialHours(currentTier);
       const adultContent = document.getElementById('adult-select').value === 'yes';
       const adultText = language === 'en' ? (adultContent ? 'Yes' : 'No') : (adultContent ? 'Sí' : 'No');
       const message=language==='en'
