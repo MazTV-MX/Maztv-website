@@ -82,161 +82,75 @@
       #hero-title { font-size: 2.25rem; }
     }
 
-    /* Unified MazTV visual system: warm, confident, readable, and consistent. */
+    /* One consistent MazTV design system: warm, cinematic, and readable. */
     :root {
-      --maztv-ink: #263442;
-      --maztv-ink-soft: #435363;
-      --maztv-cream: #f3efe7;
-      --maztv-paper: #fffdf8;
-      --maztv-line: #ded8cd;
-      --maztv-coral: #c85f3d;
-      --maztv-coral-dark: #a94c30;
-      --maztv-gold: #b99555;
-      --maztv-sage: #647b6d;
+      --maztv-ink:#263442;
+      --maztv-ink-soft:#435363;
+      --maztv-cream:#e9e1d4;
+      --maztv-paper:#f2eadf;
+      --maztv-line:#c8bca9;
+      --maztv-coral:#d87555;
+      --maztv-coral-dark:#b95740;
+      --maztv-gold:#d0ad6e;
+      --maztv-sage:#78968a;
     }
-    body { background: var(--maztv-cream) !important; color: var(--maztv-ink) !important; }
-    header { background: var(--maztv-ink) !important; border-color: #40505e !important; }
-    header .text-white, header [class*="text-gray-"] { color: #fff !important; }
-    #language-toggle { background: #354656 !important; color: #fff !important; border-color: #687784 !important; }
-    #hero-art { border: 0 !important; background: var(--maztv-ink) !important; box-shadow: 0 14px 32px rgba(38,52,66,.16); }
-    #hero-art img { height: 19rem; object-position: center 42%; }
-    #hero-intro { position: relative; z-index: 2; width: min(94%, 900px); margin: -2.8rem auto 3.5rem; padding: 2rem 1.5rem; background: var(--maztv-paper); border: 1px solid var(--maztv-line); border-radius: 1.5rem; box-shadow: 0 14px 34px rgba(38,52,66,.10); }
-    .maztv-kicker { background: #e8dfd0 !important; border-color: #d8c9b2 !important; color: var(--maztv-ink) !important; }
-    .maztv-accent { color: var(--maztv-coral) !important; }
-    #hero-title { color: var(--maztv-ink) !important; }
-    #hero-copy { color: var(--maztv-ink-soft) !important; }
-    #hero-trial-button, #trial-button { background: var(--maztv-coral) !important; background-image: none !important; color: #fff !important; box-shadow: 0 7px 18px rgba(168,76,48,.20) !important; }
-    #hero-trial-button:hover, #trial-button:hover { background: var(--maztv-coral-dark) !important; }
-    #hero-plans-button { background: transparent !important; border: 2px solid var(--maztv-ink) !important; color: var(--maztv-ink) !important; }
-    #hero-plans-button:hover { background: #e8dfd0 !important; border-color: var(--maztv-coral) !important; }
-    #plans, #installation { background: var(--maztv-paper) !important; border-color: var(--maztv-line) !important; box-shadow: 0 12px 34px rgba(38,52,66,.08) !important; }
-    #plans .text-white, #installation .text-white { color: var(--maztv-ink) !important; }
-    #plans [class~="text-gray-300"], #plans [class~="text-gray-400"], #plans [class~="text-gray-500"],
-    #installation [class~="text-gray-300"], #installation [class~="text-gray-400"], #installation [class~="text-gray-500"] { color: #53616d !important; }
-    #plans .text-cyan-300, #plans .text-cyan-400, #plans .text-cyan-500,
-    #plans .text-blue-400, #plans .text-blue-500 { color: var(--maztv-coral-dark) !important; }
-    #plans [class*="bg-cyan-500"], #plans [class*="bg-blue-500"], #plans [class*="bg-purple-500"],
-    #plans [class*="bg-gradient-to-r"] { background: #e9e0d2 !important; background-image: none !important; }
-    #plans #tier-bronze, #plans #tier-silver, #plans #tier-gold { background: #f8f5ee !important; border-color: var(--maztv-line) !important; }
-    #plans #tier-silver { border: 2px solid var(--maztv-coral) !important; }
-    #plans #popular-badge { background: var(--maztv-coral) !important; color: #fff !important; }
-    #plans .text-emerald-400, #plans .text-emerald-300 { color: #426b52 !important; }
-    #plans .bg-emerald-500\/10 { background: #e5eee5 !important; }
-    #plans select { background: #fff !important; color: var(--maztv-ink) !important; border-color: #c9c1b4 !important; min-height: 50px; }
-    #plans button[id^="term-"] { background: #e9e3d9 !important; color: var(--maztv-ink) !important; }
-    #plans button[id^="term-"].bg-cyan-500 { background: var(--maztv-coral) !important; color: #fff !important; }
-    #plans #summary-tier-name { color: var(--maztv-coral-dark) !important; }
-    footer { background: var(--maztv-ink) !important; color: #fff !important; }
-    footer .text-white, footer [class*="text-gray-"] { color: #fff !important; }
-    button, a[href] { min-height: 44px; }
-    @media (max-width: 640px) {
-      html { font-size: 17px; }
-      #hero-art img { height: 14rem; }
-      #hero-intro { margin-top: -1.5rem; padding: 1.5rem 1rem; }
-      #hero-title { font-size: 2.15rem; line-height: 1.08; }
-    }
-
-    /* Light, airy MazTV direction: bright surfaces, soft color, restrained dark accents. */
-    :root {
-      --maztv-ink: #293b4a;
-      --maztv-ink-soft: #586b78;
-      --maztv-cream: #f7f8f5;
-      --maztv-paper: #ffffff;
-      --maztv-line: #e3e9e7;
-      --maztv-coral: #d66f55;
-      --maztv-coral-dark: #b95740;
-      --maztv-gold: #d2b879;
-      --maztv-sage: #78968a;
-      --maztv-sky: #dcecf0;
-    }
-    body { background: #f7f8f5 !important; color: var(--maztv-ink) !important; }
-    header { background: rgba(255,255,255,.97) !important; border-color: #e3e9e7 !important; box-shadow: 0 3px 18px rgba(41,59,74,.07) !important; }
-    header .text-white, header [class*="text-gray-"] { color: var(--maztv-ink) !important; }
-    #language-toggle { background: #f0f4f2 !important; color: var(--maztv-ink) !important; border-color: #dce5e1 !important; }
-    #whatsapp-label { color: #28734d !important; }
-    #hero-art { background: #e5eff0 !important; box-shadow: 0 14px 32px rgba(41,59,74,.09) !important; border: 1px solid var(--maztv-line) !important; }
-    #hero-art > div { opacity: .12 !important; }
-    #hero-intro { background: rgba(255,255,255,.96) !important; border-color: var(--maztv-line) !important; box-shadow: 0 12px 30px rgba(41,59,74,.07) !important; }
-    .maztv-kicker { background: #edf3ef !important; border-color: #dce8e1 !important; color: var(--maztv-ink) !important; }
-    #plans, #installation { background: #fff !important; border-color: var(--maztv-line) !important; box-shadow: 0 10px 30px rgba(41,59,74,.06) !important; }
-    #plans .text-white, #installation .text-white { color: var(--maztv-ink) !important; }
-    #plans [class~="text-gray-300"], #plans [class~="text-gray-400"], #plans [class~="text-gray-500"],
-    #installation [class~="text-gray-300"], #installation [class~="text-gray-400"], #installation [class~="text-gray-500"] { color: var(--maztv-ink-soft) !important; }
-    #plans [class*="bg-gradient-to-r"], #plans [class*="bg-cyan-500"], #plans [class*="bg-blue-500"], #plans [class*="bg-purple-500"] { background: #f0f5f3 !important; background-image: none !important; }
-    #plans #tier-bronze, #plans #tier-silver, #plans #tier-gold { background: #fbfcfa !important; border-color: var(--maztv-line) !important; }
-    #plans #tier-silver { border: 2px solid var(--maztv-coral) !important; }
-    #plans #tier-gold { border: 1px solid var(--maztv-line) !important; }
-    #plans #popular-badge { background: var(--maztv-coral) !important; color: #fff !important; }
-    #plans button[id^="term-"] { background: #edf2ef !important; color: var(--maztv-ink) !important; }
-    #plans button[id^="term-"].bg-cyan-500 { background: var(--maztv-coral) !important; color: #fff !important; }
-    #plans .border-t.border-gray-800 { border-color: var(--maztv-line) !important; }
-    #installation #install-badge { background: #edf5ef !important; color: #416a50 !important; border-color: #d8e8dc !important; }
-    #installation #install-help-button { background: var(--maztv-sage) !important; color: #fff !important; }
-    .showcase-live { background: linear-gradient(135deg,#dcecf0 0%,#c7e0df 55%,#f3d7c9 100%) !important; }
-    .showcase-movies { background: linear-gradient(135deg,#e9e5ef 0%,#dcd9eb 55%,#f0dfca 100%) !important; }
-    .showcase-sports { background: linear-gradient(135deg,#e2eee7 0%,#cfe2d7 55%,#f0e6cf 100%) !important; }
-    .showcase-art p { color: var(--maztv-ink) !important; }
-    .showcase-art .text-5xl { filter: saturate(.85); }
-    footer { background: #edf2ef !important; border-color: var(--maztv-line) !important; color: var(--maztv-ink-soft) !important; }
-    footer .text-white, footer [class*="text-gray-"] { color: var(--maztv-ink) !important; }
-    #device-highlights > div { background: #fff !important; border-color: var(--maztv-line) !important; }
-    #hero-trial-button, #trial-button { background: var(--maztv-coral) !important; color: #fff !important; }
-    #hero-plans-button { border-color: #9aabb2 !important; color: var(--maztv-ink) !important; }
-  
-    /* Final mobile-first art direction: warm, cinematic, and easy to read. */
-    :root {
-      --maztv-ink:#263442; --maztv-ink-soft:#d7d9d8; --maztv-cream:#e9e1d4;
-      --maztv-paper:#f2eadf; --maztv-line:#c8bca9; --maztv-coral:#d87555;
-      --maztv-coral-dark:#b95740; --maztv-gold:#d0ad6e; --maztv-sage:#78968a;
-    }
-    html { font-size:19px; }
-    body { background:#e9e1d4 !important; color:#263442 !important; font-size:1rem; line-height:1.65; }
-    main { padding-top:1.5rem !important; }
-    header { background:#263442 !important; border-color:#52616b !important; }
+    html { font-size:19px; scroll-behavior:smooth; }
+    body { background:var(--maztv-cream) !important; color:var(--maztv-ink) !important; line-height:1.65; }
+    header { background:var(--maztv-ink) !important; border-color:#52616b !important; box-shadow:0 3px 16px rgba(20,31,40,.16); }
+    header .text-white, header [class*="text-gray-"] { color:#fff !important; }
     .maztv-header-inner { flex-wrap:nowrap; }
     #language-toggle { background:#405362 !important; color:#fff !important; border-color:#82909a !important; }
     #whatsapp-label { color:#bcebd0 !important; }
-    #hero-art { border:0 !important; box-shadow:0 18px 40px rgba(38,52,66,.2); }
-    #hero-art img { filter:saturate(1.08) contrast(1.04); }
-    #hero-intro { max-width:100% !important; background:#263442; color:#fff; border-radius:24px; padding:2rem 1.4rem; margin-top:-1.5rem; position:relative; box-shadow:0 16px 34px rgba(38,52,66,.18); }
+    main { color:var(--maztv-ink); padding-top:1.5rem !important; }
+    .maztv-kicker { background:#435563 !important; color:#fff !important; border:1px solid #667783 !important; border-radius:999px; }
+    .maztv-kicker .text-gray-600 { color:#e1d3b9 !important; }
+    .maztv-accent { color:var(--maztv-coral) !important; }
+    #hero-art { border:0 !important; background:var(--maztv-ink) !important; box-shadow:0 18px 40px rgba(38,52,66,.2); }
+    #hero-art img { height:19rem; object-position:center 42%; filter:saturate(1.08) contrast(1.04); }
+    #hero-intro { position:relative; z-index:2; width:min(94%,900px); max-width:100% !important; margin:-1.5rem auto 3.5rem; padding:2rem 1.4rem; background:var(--maztv-ink) !important; color:#fff; border:1px solid #52616b; border-radius:24px; box-shadow:0 16px 34px rgba(38,52,66,.18); }
     #hero-intro #hero-title { color:#fff !important; font-size:clamp(2.25rem,7vw,4rem) !important; line-height:1.08 !important; }
     #hero-intro #hero-copy { color:#e4e7e7 !important; font-size:1.18rem !important; line-height:1.65 !important; }
-    .maztv-kicker { background:#435563 !important; color:#fff !important; border-color:#667783 !important; font-size:.82rem !important; }
-    .maztv-kicker .text-gray-600 { color:#e1d3b9 !important; }
-    #hero-trial-button,#trial-button,#showcase-cta { background:#d87555 !important; color:#fff !important; }
-    #hero-plans-button { color:#fff !important; border-color:#aeb9bd !important; }
+    #hero-trial-button,#trial-button,#showcase-cta { background:var(--maztv-coral) !important; background-image:none !important; color:#fff !important; box-shadow:0 7px 18px rgba(168,76,48,.2) !important; }
+    #hero-trial-button:hover,#trial-button:hover,#showcase-cta:hover { background:var(--maztv-coral-dark) !important; }
+    #hero-plans-button { color:#fff !important; border:2px solid #aeb9bd !important; }
     #hero-plans-button:hover { background:#405362 !important; }
     #entertainment-showcase { padding:1rem 0 1.5rem; }
-    #showcase-title { color:#263442 !important; font-size:clamp(2rem,6vw,3.2rem) !important; }
-    #showcase-copy { color:#435363 !important; font-size:1.18rem !important; }
-    #entertainment-showcase article { background:#f2eadf !important; border-color:#c8bca9 !important; box-shadow:0 10px 22px rgba(38,52,66,.1); }
-    .showcase-art { min-height:190px !important; }
+    #showcase-title { color:var(--maztv-ink) !important; font-size:clamp(2rem,6vw,3.2rem) !important; }
+    #showcase-copy { color:var(--maztv-ink-soft) !important; font-size:1.18rem !important; }
+    #entertainment-showcase article { background:var(--maztv-paper) !important; border-color:var(--maztv-line) !important; box-shadow:0 10px 22px rgba(38,52,66,.1); transition:transform .18s ease,box-shadow .18s ease; }
+    #entertainment-showcase article:hover { transform:translateY(-3px); box-shadow:0 14px 28px rgba(38,52,66,.12); }
+    .showcase-art { min-height:190px !important; position:relative; overflow:hidden; }
     .showcase-live { background:linear-gradient(135deg,#263442 0%,#496879 58%,#c76d50 100%) !important; }
     .showcase-movies { background:linear-gradient(135deg,#303747 0%,#745a68 58%,#b58d59 100%) !important; }
     .showcase-sports { background:linear-gradient(135deg,#263c3c 0%,#547264 58%,#b58d59 100%) !important; }
-    #entertainment-showcase article h3 { color:#263442 !important; font-size:1.28rem !important; }
-    #entertainment-showcase article p:not(.text-2xl):not(.text-3xl) { color:#435363 !important; font-size:1.08rem !important; }
-    #plans { background:#263442 !important; border:1px solid #52616b !important; color:#fff !important; box-shadow:0 18px 36px rgba(38,52,66,.18) !important; }
+    #entertainment-showcase article h3 { color:var(--maztv-ink) !important; font-size:1.28rem !important; }
+    #entertainment-showcase article p:not(.text-2xl):not(.text-3xl) { color:var(--maztv-ink-soft) !important; font-size:1.08rem !important; }
+    #plans { background:var(--maztv-ink) !important; border:1px solid #52616b !important; color:#fff !important; box-shadow:0 18px 36px rgba(38,52,66,.18) !important; }
     #plans h2,#plans h3,#plans .text-white { color:#fff !important; }
     #plans .text-gray-300,#plans .text-gray-400,#plans .text-gray-500 { color:#d1d8da !important; }
-    #plans #tier-bronze,#plans #tier-silver,#plans #tier-gold { background:#354957 !important; border-color:#667783 !important; }
-    #plans #tier-gold { border:2px solid #d87555 !important; }
-    #plans select { background:#f8f3eb !important; color:#263442 !important; border-color:#b8aa97 !important; font-size:1rem !important; }
+    #plans #tier-bronze,#plans #tier-silver,#plans #tier-gold { background:#354957 !important; border:1px solid #667783 !important; }
+    #plans #tier-gold { border:2px solid var(--maztv-coral) !important; }
+    #plans #popular-badge { background:var(--maztv-coral) !important; color:#fff !important; }
+    #plans select { background:#f8f3eb !important; color:var(--maztv-ink) !important; border-color:#b8aa97 !important; min-height:50px; font-size:1rem !important; }
     #plans button[id^="term-"] { background:#405362 !important; color:#fff !important; font-size:1rem !important; }
-    #plans button[id^="term-"].bg-cyan-500 { background:#d87555 !important; color:#fff !important; }
-    #plans #popular-badge { background:#d87555 !important; color:#fff !important; }
+    #plans button[id^="term-"].bg-cyan-500 { background:var(--maztv-coral) !important; color:#fff !important; }
     #plans #summary-tier-name,#plans #summary-total-price { color:#fff !important; }
     #plans #summary-monthly-rate,#plans #currency-label,#plans #total-order-label { color:#d5dadd !important; }
     #plans .text-xs,#plans .text-sm { font-size:1rem !important; }
     #plans .text-\\[11px\\] { font-size:.95rem !important; }
-    #installation { background:#f2eadf !important; border-color:#c8bca9 !important; color:#263442 !important; }
-    #installation .text-white { color:#263442 !important; }
-    #installation .text-gray-300,#installation .text-gray-400,#installation .text-gray-500 { color:#435363 !important; }
-    #device-highlights > div { background:#f2eadf !important; border-color:#c8bca9 !important; }
-    #device-highlights h4 { color:#263442 !important; font-size:1.15rem !important; }
-    #device-highlights p { color:#435363 !important; font-size:1.05rem !important; }
-    footer { background:#263442 !important; color:#fff !important; }
+    #plans .text-emerald-400,#plans .text-emerald-300 { color:#a9d9b8 !important; }
+    #plans .bg-emerald-500\\/10 { background:#385447 !important; }
+    #installation { background:var(--maztv-paper) !important; border-color:var(--maztv-line) !important; color:var(--maztv-ink) !important; box-shadow:0 12px 34px rgba(38,52,66,.08) !important; }
+    #installation .text-white { color:var(--maztv-ink) !important; }
+    #installation .text-gray-300,#installation .text-gray-400,#installation .text-gray-500 { color:var(--maztv-ink-soft) !important; }
+    #installation #install-badge { background:#e5eee5 !important; color:#416a50 !important; border-color:#d8e8dc !important; }
+    #installation #install-help-button { background:var(--maztv-sage) !important; color:#fff !important; }
+    #device-highlights > div { background:var(--maztv-paper) !important; border-color:var(--maztv-line) !important; }
+    #device-highlights h4 { color:var(--maztv-ink) !important; font-size:1.15rem !important; }
+    #device-highlights p { color:var(--maztv-ink-soft) !important; font-size:1.05rem !important; }
+    footer { background:var(--maztv-ink) !important; color:#fff !important; }
     footer .text-white,footer [class*="text-gray-"] { color:#e7e9e8 !important; }
+    button,a[href] { min-height:44px; }
     @media(max-width:640px) {
       html { font-size:19px; }
       .maztv-header-inner { display:flex !important; flex-wrap:wrap !important; gap:.35rem !important; padding-top:.5rem !important; padding-bottom:.65rem !important; }
@@ -255,9 +169,7 @@
       #hero-intro #hero-copy { font-size:1.12rem !important; }
       #entertainment-showcase article { margin-bottom:.35rem; }
       #plans { padding:1.15rem !important; border-radius:20px !important; }
-      #plans .text-xs,#plans .text-sm { font-size:1rem !important; }
     }
-
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-500 selection:text-black">
@@ -556,9 +468,9 @@
         showcaseMoviesTitle: 'Algo para disfrutar.', showcaseMoviesCopy: 'Una biblioteca de películas y series, cuando quieras.',
         showcaseSportsTitle: 'Sigue toda la acción.', showcaseSportsCopy: 'Deportes y grandes eventos en vivo.',
         showcaseCta: 'Encuentra tu plan MazTV →',
-        featureTitle1: 'Mira en Dispositivos Compatibles', featureCopy1: 'Mira en dispositivos Fire TV y Android compatibles, teléfonos y tabletas.',
-        featureTitle2: 'FIRE TV • ANDROID • MÓVIL', featureCopy2: 'Usa tu suscripción en dispositivos compatibles, en casa o durante tus viajes.',
-        featureTitle3: 'Entretenimiento En Vivo', featureCopy3: 'Disfruta televisión en vivo, deportes y grandes eventos con el apoyo de nuestro equipo.'
+        featureTitle1: 'Fire TV y Fire Stick', featureCopy1: 'Mira MazTV en dispositivos Amazon Fire TV compatibles.',
+        featureTitle2: 'Android TV y Google TV', featureCopy2: 'Usa la app de MazTV en dispositivos Android TV y Google TV compatibles.',
+        featureTitle3: 'Teléfonos y tabletas', featureCopy3: 'Disfruta MazTV en teléfonos y tabletas Android compatibles.'
       }
     };
 
