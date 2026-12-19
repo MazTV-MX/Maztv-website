@@ -361,7 +361,10 @@
         const rate = Number(data?.rates?.CAD);
         if (data?.result === 'success' && Number.isFinite(rate) && rate > 0) {
           cadRate = rate;
-          if (currencyMode === 'CAD') updateCalculator();
+          if (currencyMode === 'CAD') {
+            renderLanguage();
+            updateCalculator();
+          }
         }
       } catch (error) {
         console.warn('MazTV: using the approximate CAD fallback rate.', error);
@@ -502,19 +505,28 @@
     }
 
     function requestTrial() {
-      const p=getPrices();
-      const price=document.getElementById('summary-total-price').textContent+' '+p.currency;
+      const p = getPrices();
+      const displayedTotal = p.base[currentTier][currentTerm] + (Math.max(0, currentScreens - 1) * p.addOn[currentTerm]);
+      const sourcePrices = currencyMode === 'CAD' ? prices.en : p;
+      const sourceCurrency = currencyMode === 'CAD' ? 'USD' : p.currency;
+      const sourceTotal = sourcePrices.base[currentTier][currentTerm] + (Math.max(0, currentScreens - 1) * sourcePrices.addOn[currentTerm]);
+      const displayedPrice = money(displayedTotal) + ' ' + p.currency;
+      const actualPrice = '$' + Number(sourceTotal).toFixed(2) + ' ' + sourceCurrency;
       const trialHours = getTrialHours(currentTier);
       const adultContent = document.getElementById('adult-select').value === 'yes';
       const adultText = language === 'en' ? (adultContent ? 'Yes' : 'No') : (adultContent ? 'Sí' : 'No');
-      const message=language==='en'
-        ? 'Hi MazTV! I’m interested in getting started with the '+trialHours+'-hour free trial.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Adult content: '+adultText+'\n• Screens: '+currentScreens+'\n• Selected term: '+currentTerm+' month(s)\n• Plan price: '+price+'\n\nPlease send me the details to activate my trial.'
-        : 'Hola MazTV! Me interesa comenzar con la prueba gratis de '+trialHours+' horas.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Contenido para adultos: '+adultText+'\n• Pantallas: '+currentScreens+'\n• Duración seleccionada: '+currentTerm+' mes(es)\n• Precio del plan: '+price+'\n\nPor favor envíenme los detalles para activar mi prueba.';
-      window.open('https://wa.me/526692448788?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+      const pricingLines = currencyMode === 'CAD'
+        ? '• Displayed estimate: ' + displayedPrice + ' CAD (approximate display conversion)\\n• Actual subscription price: ' + actualPrice + ' (unchanged; confirm payment details with MazTV)\\n'
+        : '• Plan price: ' + displayedPrice + '\\n';
+      const message = language === 'en'
+        ? 'Hi MazTV! I’m interested in getting started with the ' + trialHours + '-hour free trial.\\n\\n• Plan: ' + currentTier.toUpperCase() + '\\n• Adult content: ' + adultText + '\\n• Screens: ' + currentScreens + '\\n• Selected term: ' + currentTerm + ' month(s)\\n' + pricingLines + '\\nPlease send me the details to activate my trial.'
+        : 'Hola MazTV! Me interesa comenzar con la prueba gratis de ' + trialHours + ' horas.\\n\\n• Plan: ' + currentTier.toUpperCase() + '\\n• Contenido para adultos: ' + adultText + '\\n• Pantallas: ' + currentScreens + '\\n• Duración seleccionada: ' + currentTerm + ' mes(es)\\n' + pricingLines + '\\nPor favor envíenme los detalles para activar mi prueba.';
+      window.open('https://wa.me/526692448788?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
     }
 
     renderLanguage();
     selectTier('silver');
+    refreshCadRate();
     refreshCadRate();
   </script>
 </body>
