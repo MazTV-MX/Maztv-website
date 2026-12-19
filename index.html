@@ -344,7 +344,7 @@
         const usd = prices.en;
         const convert = value => Number((value * cadRate).toFixed(2));
         return {
-          currency: 'CAD', symbol: 'CA\\u0024',
+          currency: 'CAD', symbol: 'CA$',
           base: Object.fromEntries(Object.entries(usd.base).map(([tier, terms]) => [tier, Object.fromEntries(Object.entries(terms).map(([term, value]) => [term, convert(value)]))])),
           addOn: Object.fromEntries(Object.entries(usd.addOn).map(([term, value]) => [term, convert(value)]))
         };
