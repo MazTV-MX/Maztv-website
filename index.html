@@ -462,8 +462,8 @@
       const shown=money(total)+' '+p.currency, actualPrice='$'+Number(actual).toFixed(2)+' '+base.currency;
       const trialHours=getTrialHours(currentTier), adult=document.getElementById('adult-select').value==='yes';
       const adultText=language==='en'?(adult?'Yes':'No'):(adult?'Sí':'No');
-      const pricing=currencyMode==='CAD'?'• Approximate CAD display: '+shown+'\\n• Base subscription price: '+actualPrice+' (payment arranged directly with MazTV)\\n':'• Plan price: '+shown+'\\n';
-      const message=language==='en'?'Hi MazTV! I’m interested in getting started with the '+trialHours+'-hour free trial.\\n\\n• Plan: '+currentTier.toUpperCase()+'\\n• Adult content: '+adultText+'\\n• Screens: '+currentScreens+'\\n• Selected term: '+currentTerm+' month(s)\\n'+pricing+'\\nPlease send me the details to activate my trial.':'Hola MazTV! Me interesa comenzar con la prueba gratis de '+trialHours+' horas.\\n\\n• Plan: '+currentTier.toUpperCase()+'\\n• Contenido para adultos: '+adultText+'\\n• Pantallas: '+currentScreens+'\\n• Duración seleccionada: '+currentTerm+' mes(es)\\n'+pricing+'\\nPor favor envíenme los detalles para activar mi prueba.';
+      const pricing=currencyMode==='CAD'?'• Approximate CAD display: '+shown+'\n• Base subscription price: '+actualPrice+' (payment arranged directly with MazTV)\n':'• Plan price: '+shown+'\n';
+      const message=language==='en'?'Hi MazTV! I’m interested in getting started with the '+trialHours+'-hour free trial.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Adult content: '+adultText+'\n• Screens: '+currentScreens+'\n• Selected term: '+currentTerm+' month(s)\n'+pricing+'\nPlease send me the details to activate my trial.':'Hola MazTV! Me interesa comenzar con la prueba gratis de '+trialHours+' horas.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Contenido para adultos: '+adultText+'\n• Pantallas: '+currentScreens+'\n• Duración seleccionada: '+currentTerm+' mes(es)\n'+pricing+'\nPor favor envíenme los detalles para activar mi prueba.';
       window.open('https://wa.me/526692448788?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
     }
 
