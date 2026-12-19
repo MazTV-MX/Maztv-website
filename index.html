@@ -14,6 +14,25 @@
     .install-card summary { list-style: none; cursor: pointer; }
     .install-card summary::-webkit-details-marker { display: none; }
     .install-card[open] .install-chevron { transform: rotate(180deg); }
+
+    /* MazTV light refresh: brighter surfaces, stronger contrast and easier reading. */
+    html { font-size: 18px; scroll-behavior: smooth; }
+    body { background: #f3f6fb !important; color: #172033 !important; line-height: 1.65; }
+    header { background: rgba(255,255,255,.96) !important; border-color: #dbe3ed !important; box-shadow: 0 2px 12px rgba(15,23,42,.06); }
+    [class*="bg-gray-950"], [class*="bg-gray-900"], [class*="bg-gray-800"] { background-color: #ffffff !important; }
+    [class*="bg-gray-700"] { background-color: #edf2f7 !important; }
+    [class*="border-gray-800"], [class*="border-gray-700"], [class*="border-gray-600"] { border-color: #d7e0eb !important; }
+    .text-white, [class~="text-gray-100"], [class~="text-gray-200"], [class~="text-gray-300"] { color: #172033 !important; }
+    [class~="text-gray-400"], [class~="text-gray-500"], [class~="text-gray-600"] { color: #526174 !important; }
+    [class*="hover:text-white"]:hover { color: #087e9b !important; }
+    select, button { font: inherit; }
+    select { background-color: #fff !important; color: #172033 !important; border-color: #cbd5e1 !important; min-height: 48px; }
+    button, a[href] { min-height: 44px; }
+    #plans, #installation { background: #fff !important; border-color: #dbe3ed !important; box-shadow: 0 12px 36px rgba(15,23,42,.07); }
+    #tier-bronze, #tier-silver, #tier-gold { background: #f8fafc !important; }
+    #tier-silver { border-color: #0891b2 !important; }
+    footer { background: #fff !important; border-color: #dbe3ed !important; }
+    @media (max-width: 640px) { html { font-size: 17px; } main { padding-top: 1.25rem; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-500 selection:text-black">
@@ -138,7 +157,7 @@
           <span class="text-xs text-gray-400" id="summary-monthly-rate">$22.00 / month equivalent</span>
         </div>
         <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-          <div class="text-right"><span class="block text-xs text-gray-500 font-bold uppercase" id="total-order-label">Total Order</span><span id="summary-total-price" class="text-3xl font-black text-white">$22.00</span><span class="text-[10px] text-gray-400 block" id="currency-label">USD</span></div>
+          <div class="text-right"><span class="block text-xs text-gray-500 font-bold uppercase" id="total-order-label">Total Order</span><span id="summary-total-price" class="text-3xl font-black text-white">$22.00</span><span class="text-sm text-gray-500 block font-semibold" id="currency-label">USD</span><span class="text-xs text-gray-500 block" id="cad-note" aria-live="polite"></span></div>
           <button onclick="requestTrial()" class="w-full sm:w-auto bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 text-center text-sm" id="trial-button">START MY 24-HOUR FREE TRIAL →</button>
         </div>
       </div>
@@ -174,6 +193,8 @@
     let currentScreens = 1;
     let currentTerm = 1;
     let language = 'en';
+    let currencyMode = 'USD';
+    let cadRate = 1.38; // Safe fallback; refreshed from a public exchange-rate feed when available.
 
     const prices = {
       en: {
@@ -318,10 +339,16 @@
 
     function getTrialHours(tier) { return ({ bronze: 12, silver: 24, gold: 48 })[tier] || 24; }
     function t(key) { return text[language][key]; }
-    function money(value) { return prices[language].symbol + Number(value).toFixed(2); }
+    function getPrices() {
+      if (currencyMode === 'CAD') {
+        const usd = prices.en;
+        const convert = value => Number((value * cadRate).toFixed(2));
+        return {
+          currency: 'CAD', symbol: 'CA
 
     function toggleLanguage() {
-      language = language === 'en' ? 'es' : 'en';
+      currencyMode = currencyMode === 'USD' ? 'MXN' : currencyMode === 'MXN' ? 'CAD' : 'USD';
+      language = currencyMode === 'MXN' ? 'es' : 'en';
       document.documentElement.lang = language;
       renderLanguage();
       updateCalculator();
@@ -330,8 +357,8 @@
     function renderLanguage() {
       const x = text[language];
       document.getElementById('page-title').textContent = x.pageTitle;
-      document.getElementById('flag-current').textContent = language === 'en' ? '🇺🇸' : '🇲🇽';
-      document.getElementById('language-label').textContent = language === 'en' ? 'EN / USD' : 'ES / MXN';
+      document.getElementById('flag-current').textContent = currencyMode === 'CAD' ? '🇨🇦' : currencyMode === 'MXN' ? '🇲🇽' : '🇺🇸';
+      document.getElementById('language-label').textContent = currencyMode === 'CAD' ? 'EN / CAD' : currencyMode === 'MXN' ? 'ES / MXN' : 'EN / USD';
       document.getElementById('whatsapp-label').textContent = x.whatsapp;
       document.getElementById('server-badge').textContent = x.serverBadge;
       document.getElementById('global-badge').textContent = x.globalBadge;
@@ -342,9 +369,9 @@
       ['bronze','silver','gold'].forEach(tier => {
         document.getElementById(tier+'-trial-badge').textContent = getTrialHours(tier) + (language === 'en' ? '-Hour Free Trial' : ' Horas de Prueba Gratis');
       });
-      document.getElementById('bronze-card-price').innerHTML = money(prices[language].base.bronze[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
-      document.getElementById('silver-card-price').innerHTML = money(prices[language].base.silver[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
-      document.getElementById('gold-card-price').innerHTML = money(prices[language].base.gold[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
+      document.getElementById('bronze-card-price').innerHTML = money(getPrices().base.bronze[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
+      document.getElementById('silver-card-price').innerHTML = money(getPrices().base.silver[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
+      document.getElementById('gold-card-price').innerHTML = money(getPrices().base.gold[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
       document.getElementById('all-plans-label').textContent = x.allPlansLabel;
       document.getElementById('all-plans-sports').textContent = x.allPlansSports;
       document.getElementById('all-plans-movies').textContent = x.allPlansMovies;
@@ -378,7 +405,8 @@
       document.getElementById('gold-feature3').textContent = x.goldFeature3;
       document.getElementById('summary-label').textContent = x.summary;
       document.getElementById('total-order-label').textContent = x.total;
-      document.getElementById('currency-label').textContent = prices[language].currency;
+      document.getElementById('currency-label').textContent = getPrices().currency;
+      document.getElementById('cad-note').textContent = currencyMode === 'CAD' ? 'Approximate CAD pricing; final exchange rate may vary.' : '';
       document.getElementById('trial-button').textContent = x.trial;
       document.getElementById('feature-title1').textContent = x.featureTitle1;
       document.getElementById('feature-copy1').textContent = x.featureCopy1;
@@ -392,7 +420,7 @@
 
     function refreshScreenOptions() {
       const select = document.getElementById('screens-select');
-      const p = prices[language];
+      const p = getPrices();
       select.innerHTML = '';
       select.insertAdjacentHTML('beforeend','<option value="1">1 '+t('screen')+' ('+t('screenIncluded')+')</option>');
       if (currentTier !== 'bronze') {
@@ -433,7 +461,179 @@
       const select=document.getElementById('screens-select');
       currentScreens=parseInt(select.value,10)||1;
       if(currentTier==='bronze') currentScreens=1;
-      const p=prices[language];
+      const p=getPrices();
+      const basePrice=p.base[currentTier][currentTerm];
+      const extraScreens=Math.max(0,currentScreens-1);
+      const totalPrice=basePrice+(extraScreens*p.addOn[currentTerm]);
+      const monthlyRate=(totalPrice/currentTerm).toFixed(2);
+      document.getElementById('summary-tier-name').textContent=text[language][currentTier+'Name']+(language==='en'?' Tier':'');
+      document.getElementById('summary-screens').textContent=currentScreens+' '+(currentScreens>1?t('screens'):t('screen'));
+      document.getElementById('summary-term').textContent=currentTerm+' '+(currentTerm>1?t('months'):t('month'));
+      document.getElementById('summary-monthly-rate').textContent=money(monthlyRate)+' / '+t('monthly');
+      document.getElementById('summary-total-price').textContent=money(totalPrice);
+      document.getElementById('currency-label').textContent=p.currency;
+      document.getElementById('cad-note').textContent = currencyMode === 'CAD' ? 'Approximate CAD pricing; final exchange rate may vary.' : '';
+      const trialHours = getTrialHours(currentTier);
+      document.getElementById('trial-button').textContent = language === 'en'
+        ? 'START MY '+trialHours+'-HOUR FREE TRIAL →'
+        : 'INICIAR MI PRUEBA GRATIS DE '+trialHours+' HORAS →';
+    }
+
+    function requestTrial() {
+      const p=getPrices();
+      const price=document.getElementById('summary-total-price').textContent+' '+p.currency;
+      const trialHours = getTrialHours(currentTier);
+      const adultContent = document.getElementById('adult-select').value === 'yes';
+      const adultText = language === 'en' ? (adultContent ? 'Yes' : 'No') : (adultContent ? 'Sí' : 'No');
+      const message=language==='en'
+        ? 'Hi MazTV! I’m interested in getting started with the '+trialHours+'-hour free trial.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Adult content: '+adultText+'\n• Screens: '+currentScreens+'\n• Selected term: '+currentTerm+' month(s)\n• Plan price: '+price+'\n\nPlease send me the details to activate my trial.'
+        : 'Hola MazTV! Me interesa comenzar con la prueba gratis de '+trialHours+' horas.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Contenido para adultos: '+adultText+'\n• Pantallas: '+currentScreens+'\n• Duración seleccionada: '+currentTerm+' mes(es)\n• Precio del plan: '+price+'\n\nPor favor envíenme los detalles para activar mi prueba.';
+      window.open('https://wa.me/526692448788?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+    }
+
+    renderLanguage();
+    selectTier('silver');
+    refreshCadRate();
+  </script>
+</body>
+</html>,
+          base: Object.fromEntries(Object.entries(usd.base).map(([tier, terms]) => [tier, Object.fromEntries(Object.entries(terms).map(([term, value]) => [term, convert(value)]))])),
+          addOn: Object.fromEntries(Object.entries(usd.addOn).map(([term, value]) => [term, convert(value)]))
+        };
+      }
+      return currencyMode === 'MXN' ? prices.es : prices.en;
+    }
+    function money(value) { return getPrices().symbol + Number(value).toFixed(2); }
+
+    async function refreshCadRate() {
+      try {
+        const response = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Exchange-rate request failed');
+        const data = await response.json();
+        const rate = Number(data?.rates?.CAD);
+        if (data?.result === 'success' && Number.isFinite(rate) && rate > 0) {
+          cadRate = rate;
+          if (currencyMode === 'CAD') updateCalculator();
+        }
+      } catch (error) {
+        console.warn('MazTV: using the approximate CAD fallback rate.', error);
+      }
+    }
+
+    function toggleLanguage() {
+      language = language === 'en' ? 'es' : 'en';
+      document.documentElement.lang = language;
+      renderLanguage();
+      updateCalculator();
+    }
+
+    function renderLanguage() {
+      const x = text[language];
+      document.getElementById('page-title').textContent = x.pageTitle;
+      document.getElementById('flag-current').textContent = language === 'en' ? '🇺🇸' : '🇲🇽';
+      document.getElementById('language-label').textContent = language === 'en' ? 'EN / USD' : 'ES / MXN';
+      document.getElementById('whatsapp-label').textContent = x.whatsapp;
+      document.getElementById('server-badge').textContent = x.serverBadge;
+      document.getElementById('global-badge').textContent = x.globalBadge;
+      document.getElementById('hero-title').innerHTML = x.heroTitle;
+      document.getElementById('hero-copy').textContent = x.heroCopy;
+      document.getElementById('hero-trial-button').textContent = x.heroTrial;
+      document.getElementById('hero-plans-button').textContent = x.heroPlans;
+      ['bronze','silver','gold'].forEach(tier => {
+        document.getElementById(tier+'-trial-badge').textContent = getTrialHours(tier) + (language === 'en' ? '-Hour Free Trial' : ' Horas de Prueba Gratis');
+      });
+      document.getElementById('bronze-card-price').innerHTML = money(getPrices().base.bronze[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
+      document.getElementById('silver-card-price').innerHTML = money(getPrices().base.silver[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
+      document.getElementById('gold-card-price').innerHTML = money(getPrices().base.gold[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
+      document.getElementById('all-plans-label').textContent = x.allPlansLabel;
+      document.getElementById('all-plans-sports').textContent = x.allPlansSports;
+      document.getElementById('all-plans-movies').textContent = x.allPlansMovies;
+      document.getElementById('all-plans-shows').textContent = x.allPlansShows;
+      document.getElementById('builder-title').textContent = x.builderTitle;
+      document.getElementById('builder-copy').textContent = x.builderCopy;
+      document.getElementById('step1-label').textContent = x.step1;
+      document.getElementById('step2-label').textContent = x.step2;
+      document.getElementById('step3-label').textContent = x.step3;
+      document.getElementById('adult-label').textContent = x.adultLabel;
+      document.querySelector('#adult-select option[value="no"]').textContent = x.adultNo;
+      document.querySelector('#adult-select option[value="yes"]').textContent = x.adultYes;
+      document.getElementById('screens-help').textContent = x.screensHelp;
+      document.getElementById('bronze-name').textContent = x.bronzeName;
+      document.getElementById('silver-name').textContent = x.silverName;
+      document.getElementById('gold-name').textContent = x.goldName;
+      document.getElementById('bronze-level').textContent = x.bronzeLevel;
+      document.getElementById('silver-level').textContent = x.silverLevel;
+      document.getElementById('gold-level').textContent = x.goldLevel;
+      document.getElementById('popular-badge').textContent = x.popular;
+      document.getElementById('bronze-feature1').textContent = x.bronzeFeature1;
+      document.getElementById('bronze-feature2').textContent = x.bronzeFeature2;
+      document.getElementById('bronze-feature3').textContent = x.bronzeFeature3;
+      document.getElementById('bronze-note').textContent = x.bronzeNote;
+      document.getElementById('silver-feature1').innerHTML = x.silverFeature1;
+      document.getElementById('silver-feature2').textContent = x.silverFeature2;
+      document.getElementById('silver-feature3').textContent = x.silverFeature3;
+      document.getElementById('silver-note').textContent = x.silverNote;
+      document.getElementById('gold-feature1').innerHTML = x.goldFeature1;
+      document.getElementById('gold-feature2').textContent = x.goldFeature2;
+      document.getElementById('gold-feature3').textContent = x.goldFeature3;
+      document.getElementById('summary-label').textContent = x.summary;
+      document.getElementById('total-order-label').textContent = x.total;
+      document.getElementById('currency-label').textContent = getPrices().currency;
+      document.getElementById('trial-button').textContent = x.trial;
+      document.getElementById('feature-title1').textContent = x.featureTitle1;
+      document.getElementById('feature-copy1').textContent = x.featureCopy1;
+      document.getElementById('feature-title2').textContent = x.featureTitle2;
+      document.getElementById('feature-copy2').textContent = x.featureCopy2;
+      document.getElementById('feature-title3').textContent = x.featureTitle3;
+      document.getElementById('feature-copy3').textContent = x.featureCopy3;
+      [1,3,6,12].forEach(term => { document.getElementById('term-' + term).textContent = x.terms?.[term] || (term + (term === 1 ? ' Mo' : ' Mo')); });
+      renderInstallGuide();
+    }
+
+    function refreshScreenOptions() {
+      const select = document.getElementById('screens-select');
+      const p = getPrices();
+      select.innerHTML = '';
+      select.insertAdjacentHTML('beforeend','<option value="1">1 '+t('screen')+' ('+t('screenIncluded')+')</option>');
+      if (currentTier !== 'bronze') {
+        [2,3,4].forEach(n => {
+          const extra = (n - 1) * p.addOn[currentTerm];
+          select.insertAdjacentHTML('beforeend','<option value="'+n+'">'+n+' '+t('screens')+' (+'+money(extra)+')</option>');
+        });
+        select.disabled = false;
+      } else { select.disabled = true; }
+      select.value = String(currentScreens);
+    }
+
+    function selectTier(tier) {
+      currentTier = tier; currentScreens = 1;
+      ['bronze','silver','gold'].forEach(name => {
+        const el = document.getElementById('tier-'+name);
+        if (name === tier) el.className='cursor-pointer bg-gray-800/80 border-2 border-cyan-500 rounded-2xl p-6 transition-all duration-200 relative glow-cyan';
+        else el.className='cursor-pointer bg-gray-800/40 border-2 border-gray-700/60 hover:border-gray-600 rounded-2xl p-6 transition-all duration-200 relative group';
+      });
+      refreshScreenOptions(); updateCalculator();
+    }
+
+    function selectTerm(term) {
+      currentTerm = term;
+      [1,3,6,12].forEach(t => {
+        const btn=document.getElementById('term-'+t);
+        btn.className=t===term?'py-2 rounded-lg text-xs font-bold text-black bg-cyan-500 transition shadow-lg shadow-cyan-500/20':'py-2 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition';
+      });
+      const badge=document.getElementById('savings-badge');
+      if(term===3){badge.textContent=t('save3');badge.classList.remove('hidden');}
+      else if(term===6){badge.textContent=t('save6');badge.classList.remove('hidden');}
+      else if(term===12){badge.textContent=t('save12');badge.classList.remove('hidden');}
+      else badge.classList.add('hidden');
+      refreshScreenOptions(); updateCalculator();
+    }
+
+    function updateCalculator() {
+      const select=document.getElementById('screens-select');
+      currentScreens=parseInt(select.value,10)||1;
+      if(currentTier==='bronze') currentScreens=1;
+      const p=getPrices();
       const basePrice=p.base[currentTier][currentTerm];
       const extraScreens=Math.max(0,currentScreens-1);
       const totalPrice=basePrice+(extraScreens*p.addOn[currentTerm]);
@@ -451,7 +651,7 @@
     }
 
     function requestTrial() {
-      const p=prices[language];
+      const p=getPrices();
       const price=document.getElementById('summary-total-price').textContent+' '+p.currency;
       const trialHours = getTrialHours(currentTier);
       const adultContent = document.getElementById('adult-select').value === 'yes';
