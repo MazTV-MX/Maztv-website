@@ -63,6 +63,13 @@
     #plans #summary-monthly-rate, #plans #currency-label, #plans #total-order-label { color: #435363 !important; }
     #plans .text-xs, #plans .text-sm { font-size: max(1rem, 1em) !important; }
     #plans .text-\\[11px\\] { font-size: .9rem !important; }
+    .showcase-art { position:relative; isolation:isolate; overflow:hidden; }
+    .showcase-art:after { content:""; position:absolute; inset:0; z-index:-1; opacity:.9; }
+    .showcase-live { background:linear-gradient(135deg,#263442 0%,#496879 52%,#c85f3d 100%); }
+    .showcase-movies { background:linear-gradient(135deg,#263442 0%,#765b67 52%,#b99555 100%); }
+    .showcase-sports { background:linear-gradient(135deg,#263442 0%,#526c5c 52%,#b99555 100%); }
+    #entertainment-showcase article { transition:transform .18s ease,box-shadow .18s ease; }
+    #entertainment-showcase article:hover { transform:translateY(-3px);box-shadow:0 14px 28px rgba(38,52,66,.12); }
     #device-highlights h4 { color: var(--maztv-ink) !important; }
     #device-highlights p { color: var(--maztv-ink-soft) !important; font-size: 1rem !important; }
     #device-highlights > div { background: var(--maztv-paper) !important; border-color: var(--maztv-line) !important; }
@@ -167,6 +174,38 @@
         <a href="#plans" class="w-full sm:w-auto inline-flex items-center justify-center border border-gray-700 hover:border-cyan-500/60 text-white font-bold px-7 py-4 rounded-xl transition text-sm" id="hero-plans-button">VIEW PLANS &amp; PRICES</a>
       </div>
     </div>
+
+    <section id="entertainment-showcase" class="mb-16" aria-labelledby="showcase-title">
+      <div class="max-w-3xl mx-auto text-center mb-8 sm:mb-10">
+        <p class="text-sm sm:text-base font-extrabold uppercase tracking-widest mb-3" style="color:var(--maztv-coral)" id="showcase-kicker">YOUR ENTERTAINMENT, ALL IN ONE PLACE</p>
+        <h2 id="showcase-title" class="text-3xl sm:text-5xl font-black tracking-tight mb-4" style="color:var(--maztv-ink)">Imagine. Find it. Watch it.</h2>
+        <p id="showcase-copy" class="text-lg sm:text-xl leading-relaxed" style="color:var(--maztv-ink-soft)">Movies? Absolutely. TV shows? Anytime. Sports? Bring it on! Enjoy live TV and on-demand entertainment on the screens you use every day.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="overflow-hidden rounded-2xl border shadow-sm" style="background:var(--maztv-paper);border-color:var(--maztv-line)">
+          <div class="showcase-art showcase-live flex flex-col justify-between p-6 sm:p-7" style="min-height:210px">
+            <span class="self-start rounded-full px-3 py-1 text-sm font-extrabold tracking-wider" style="background:#fffdf8;color:#a94c30">LIVE</span>
+            <div><div class="text-5xl mb-2" aria-hidden="true">📡</div><p class="text-2xl sm:text-3xl font-black text-white">LIVE TV</p></div>
+          </div>
+          <div class="p-6"><h3 class="text-xl font-extrabold mb-2" style="color:var(--maztv-ink)" id="showcase-live-title">Live television</h3><p class="text-base leading-relaxed" style="color:var(--maztv-ink-soft)" id="showcase-live-copy">Browse live channels and settle in for the programs you enjoy.</p></div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border shadow-sm" style="background:var(--maztv-paper);border-color:var(--maztv-line)">
+          <div class="showcase-art showcase-movies flex flex-col justify-between p-6 sm:p-7" style="min-height:210px">
+            <span class="self-start rounded-full px-3 py-1 text-sm font-extrabold tracking-wider" style="background:#fffdf8;color:#435363">ON DEMAND</span>
+            <div><div class="text-5xl mb-2" aria-hidden="true">🎬</div><p class="text-2xl sm:text-3xl font-black text-white">MOVIES &amp; SERIES</p></div>
+          </div>
+          <div class="p-6"><h3 class="text-xl font-extrabold mb-2" style="color:var(--maztv-ink)" id="showcase-movies-title">Movies &amp; series</h3><p class="text-base leading-relaxed" style="color:var(--maztv-ink-soft)" id="showcase-movies-copy">Choose something to watch whenever it suits you.</p></div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border shadow-sm" style="background:var(--maztv-paper);border-color:var(--maztv-line)">
+          <div class="showcase-art showcase-sports flex flex-col justify-between p-6 sm:p-7" style="min-height:210px">
+            <span class="self-start rounded-full px-3 py-1 text-sm font-extrabold tracking-wider" style="background:#fffdf8;color:#647b6d">BIG MOMENTS</span>
+            <div><div class="text-5xl mb-2" aria-hidden="true">🏟️</div><p class="text-2xl sm:text-3xl font-black text-white">SPORTS &amp; EVENTS</p></div>
+          </div>
+          <div class="p-6"><h3 class="text-xl font-extrabold mb-2" style="color:var(--maztv-ink)" id="showcase-sports-title">Sports &amp; major events</h3><p class="text-base leading-relaxed" style="color:var(--maztv-ink-soft)" id="showcase-sports-copy">Follow the games and live events that bring everyone together.</p></div>
+        </article>
+      </div>
+      <div class="text-center mt-8"><a href="#plans" id="showcase-cta" class="inline-flex items-center justify-center rounded-xl px-7 py-4 text-base sm:text-lg font-extrabold text-white shadow-md" style="background:var(--maztv-coral);min-height:54px">Find your MazTV plan →</a></div>
+    </section>
 
     <section id="plans" class="bg-gray-900/80 border border-gray-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden backdrop-blur-xl mb-16">
       <!-- Removed the decorative blur that made the plan panel look faded. -->
@@ -349,6 +388,13 @@
         summary: 'Configured Summary', total: 'Total Order', trial: 'START MY 24-HOUR FREE TRIAL →',
         screen: 'Screen', screens: 'Screens', screenIncluded: 'Included', month: 'Month', months: 'Months', monthly: 'month equivalent',
         save3: 'SAVE WITH 3 MONTHS', save6: 'SAVE WITH 6 MONTHS', save12: 'BEST VALUE WITH 12 MONTHS',
+        showcaseKicker: 'YOUR ENTERTAINMENT, ALL IN ONE PLACE',
+        showcaseTitle: 'Imagine. Find it. Watch it.',
+        showcaseCopy: 'Movies? Absolutely. TV shows? Anytime. Sports? Bring it on! Enjoy live TV and on-demand entertainment on the screens you use every day.',
+        showcaseLiveTitle: 'Live television', showcaseLiveCopy: 'Browse live channels and settle in for the programs you enjoy.',
+        showcaseMoviesTitle: 'Movies & series', showcaseMoviesCopy: 'Choose something to watch whenever it suits you.',
+        showcaseSportsTitle: 'Sports & major events', showcaseSportsCopy: 'Follow the games and live events that bring everyone together.',
+        showcaseCta: 'Find your MazTV plan →',
         featureTitle1: 'Fire TV & Fire Stick', featureCopy1: 'Watch MazTV on compatible Amazon Fire TV devices.',
         featureTitle2: 'Android TV & Google TV', featureCopy2: 'Use the MazTV app on supported Android and Google TV devices.',
         featureTitle3: 'Phones & Tablets', featureCopy3: 'Enjoy MazTV on compatible Android phones and tablets.'
@@ -383,6 +429,13 @@
         summary: 'Resumen Configurado', total: 'Total del Pedido', trial: 'INICIAR MI PRUEBA GRATIS DE 24 HORAS →',
         screen: 'Pantalla', screens: 'Pantallas', screenIncluded: 'Incluida', month: 'Mes', months: 'Meses', monthly: 'equivalente mensual',
         save3: 'AHORRA CON 3 MESES', save6: 'AHORRA CON 6 MESES', save12: 'MEJOR VALOR CON 12 MESES',
+        showcaseKicker: 'TU ENTRETENIMIENTO, TODO EN UN SOLO LUGAR',
+        showcaseTitle: 'Imagina. Encuentra. Disfruta.',
+        showcaseCopy: '¿Películas? ¡Por supuesto! ¿Series? Cuando quieras. ¿Deportes? ¡Claro que sí! Disfruta televisión en vivo y entretenimiento a la carta en tus dispositivos.',
+        showcaseLiveTitle: 'Televisión en vivo', showcaseLiveCopy: 'Explora canales en vivo y disfruta tus programas favoritos.',
+        showcaseMoviesTitle: 'Películas y series', showcaseMoviesCopy: 'Elige qué quieres ver cuando más te convenga.',
+        showcaseSportsTitle: 'Deportes y grandes eventos', showcaseSportsCopy: 'Sigue los partidos y eventos en vivo que nos reúnen.',
+        showcaseCta: 'Encuentra tu plan MazTV →',
         featureTitle1: 'Mira en Dispositivos Compatibles', featureCopy1: 'Mira en dispositivos Fire TV y Android compatibles, teléfonos y tabletas.',
         featureTitle2: 'FIRE TV • ANDROID • MÓVIL', featureCopy2: 'Usa tu suscripción en dispositivos compatibles, en casa o durante tus viajes.',
         featureTitle3: 'Entretenimiento En Vivo', featureCopy3: 'Disfruta televisión en vivo, deportes y grandes eventos con el apoyo de nuestro equipo.'
@@ -532,6 +585,16 @@
       document.getElementById('currency-label').textContent = getPrices().currency;
       document.getElementById('cad-note').textContent = currencyMode === 'CAD' ? 'Approximate CAD pricing; final exchange rate may vary.' : '';
       document.getElementById('trial-button').textContent = x.trial;
+      document.getElementById('showcase-kicker').textContent = x.showcaseKicker;
+      document.getElementById('showcase-title').textContent = x.showcaseTitle;
+      document.getElementById('showcase-copy').textContent = x.showcaseCopy;
+      document.getElementById('showcase-live-title').textContent = x.showcaseLiveTitle;
+      document.getElementById('showcase-live-copy').textContent = x.showcaseLiveCopy;
+      document.getElementById('showcase-movies-title').textContent = x.showcaseMoviesTitle;
+      document.getElementById('showcase-movies-copy').textContent = x.showcaseMoviesCopy;
+      document.getElementById('showcase-sports-title').textContent = x.showcaseSportsTitle;
+      document.getElementById('showcase-sports-copy').textContent = x.showcaseSportsCopy;
+      document.getElementById('showcase-cta').textContent = x.showcaseCta;
       document.getElementById('feature-title1').textContent = x.featureTitle1;
       document.getElementById('feature-copy1').textContent = x.featureCopy1;
       document.getElementById('feature-title2').textContent = x.featureTitle2;
