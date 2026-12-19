@@ -10,6 +10,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Outfit', sans-serif; background-color: #0d1117; color: #f3f4f6; }
+    :root{color-scheme:light} html{font-size:18px}
+    body{background:#f3f6fb!important;color:#172033!important;font-size:1.05rem;line-height:1.6}
+    header{background:#fff!important;border-color:#dbe3ed!important;box-shadow:0 2px 14px rgba(15,23,42,.07)}
+    header #language-toggle{background:#eef3f8!important;color:#172033!important;border-color:#cbd5e1!important;font-size:1rem!important;padding:.7rem 1rem!important}
+    header #language-toggle .text-gray-500{color:#475569!important}
+    main [class*="bg-gray-900"],main [class*="bg-gray-800"],main [class*="bg-gray-950"]{background-color:#fff!important}
+    main [class*="text-white"]{color:#172033!important}
+    main [class*="text-gray-300"],main [class*="text-gray-400"],main [class*="text-gray-500"],main [class*="text-gray-600"]{color:#475569!important}
+    main [class*="border-gray-"]{border-color:#d7e0eb!important}
+    main .text-cyan-300,main .text-cyan-400{color:#087e9b!important}
+    main .text-emerald-300,main .text-emerald-400{color:#087a55!important}
+    main .text-amber-400,main .text-yellow-400{color:#9a5b08!important}
+    main .text-xs{font-size:.9rem!important} main .text-sm{font-size:1rem!important} main .text-base{font-size:1.1rem!important}
+    main label{font-size:.95rem!important} main button,main select,header button{min-height:46px}
+    main select{background:#fff!important;color:#172033!important;border-color:#cbd5e1!important;color-scheme:light;font-size:1rem!important}
+    #plans,#installation{box-shadow:0 14px 38px rgba(15,23,42,.08)}
+    footer{background:#eaf0f7!important;border-color:#d7e0eb!important;color:#526174!important}
+    footer .text-gray-400,footer .text-gray-500,footer .text-gray-600{color:#475569!important}
+    #currency-note{font-size:.82rem;line-height:1.35;color:#64748b;margin-top:.2rem}
     .glow-cyan { box-shadow: 0 0 25px -5px rgba(6, 182, 212, 0.25); }
     .install-card summary { list-style: none; cursor: pointer; }
     .install-card summary::-webkit-details-marker { display: none; }
@@ -17,7 +36,7 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-500 selection:text-black">
-  <header style="display:block!important;visibility:visible!important;position:sticky;top:0;z-index:9999;width:100%;min-height:88px;background:#111827;border-bottom:1px solid rgba(255,255,255,.12);" class="border-b border-gray-800/80 bg-gray-900/50 backdrop-blur-md sticky top-0 z-50">
+  <header style="display:block!important;visibility:visible!important;position:sticky;top:0;z-index:9999;width:100%;min-height:88px;background:#ffffff;border-bottom:1px solid #dbe3ed;" class="border-b border-gray-800/80 bg-gray-900/50 backdrop-blur-md sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
       <div class="flex items-center gap-4 min-w-0">
         <a href="/" aria-label="MazTV home" class="flex items-center shrink-0" style="height:76px;min-width:0;text-decoration:none;" title="MazTV home">
@@ -138,7 +157,7 @@
           <span class="text-xs text-gray-400" id="summary-monthly-rate">$22.00 / month equivalent</span>
         </div>
         <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-          <div class="text-right"><span class="block text-xs text-gray-500 font-bold uppercase" id="total-order-label">Total Order</span><span id="summary-total-price" class="text-3xl font-black text-white">$22.00</span><span class="text-[10px] text-gray-400 block" id="currency-label">USD</span></div>
+          <div class="text-right"><span class="block text-xs text-gray-500 font-bold uppercase" id="total-order-label">Total Order</span><span id="summary-total-price" class="text-3xl font-black text-white">$22.00</span><span class="text-[10px] text-gray-400 block" id="currency-label">USD</span><span id="currency-note" hidden>Approximate CAD conversion; the exchange rate refreshes automatically.</span></div>
           <button onclick="requestTrial()" class="w-full sm:w-auto bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 text-center text-sm" id="trial-button">START MY 24-HOUR FREE TRIAL →</button>
         </div>
       </div>
@@ -304,6 +323,20 @@
       }
     };
 
+    prices.ca={currency:'CAD',symbol:'CA$',base:{bronze:{1:20.70,3:55.20,6:96.60,12:165.60},silver:{1:30.36,3:82.80,6:138.00,12:220.80},gold:{1:38.64,3:103.50,6:179.40,12:276.00}},addOn:{1:6.90,3:16.56,6:27.60,12:48.30}};
+    text.ca=text.en; installGuides.ca=installGuides.en;
+    function setCanadianRate(rate){
+      const usd=prices.en,convert=value=>Math.round(value*rate*100)/100;
+      ['bronze','silver','gold'].forEach(tier=>Object.keys(usd.base[tier]).forEach(term=>{prices.ca.base[tier][term]=convert(usd.base[tier][term]);}));
+      Object.keys(usd.addOn).forEach(term=>{prices.ca.addOn[term]=convert(usd.addOn[term]);});
+      if(language==='ca'){renderLanguage();refreshScreenOptions();updateCalculator();}
+    }
+    async function refreshCanadianRate(){
+      try{const response=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});if(!response.ok)throw new Error('Rate request failed');
+        const data=await response.json(),rate=Number(data&&data.rates&&data.rates.CAD);
+        if(data.result==='success'&&Number.isFinite(rate)&&rate>1.1&&rate<2)setCanadianRate(rate);
+      }catch(error){/* Keep the built-in fallback when offline. */}
+    }
     function renderInstallGuide() {
       const g = installGuides[language];
       const key = document.getElementById('device-select')?.value || 'fire';
@@ -321,17 +354,17 @@
     function money(value) { return prices[language].symbol + Number(value).toFixed(2); }
 
     function toggleLanguage() {
-      language = language === 'en' ? 'es' : 'en';
-      document.documentElement.lang = language;
-      renderLanguage();
-      updateCalculator();
+      language = language === 'en' ? 'es' : (language === 'es' ? 'ca' : 'en');
+      document.documentElement.lang = language === 'es' ? 'es-MX' : (language === 'ca' ? 'en-CA' : 'en-US');
+      renderLanguage(); refreshScreenOptions(); updateCalculator();
     }
 
     function renderLanguage() {
       const x = text[language];
       document.getElementById('page-title').textContent = x.pageTitle;
-      document.getElementById('flag-current').textContent = language === 'en' ? '🇺🇸' : '🇲🇽';
-      document.getElementById('language-label').textContent = language === 'en' ? 'EN / USD' : 'ES / MXN';
+      document.getElementById('flag-current').textContent = language === 'es' ? '🇲🇽' : (language === 'ca' ? '🇨🇦' : '🇺🇸');
+      document.getElementById('language-label').textContent = language === 'es' ? 'ES / MXN' : (language === 'ca' ? 'CA / CAD' : 'EN / USD');
+      document.getElementById('currency-note').hidden = language !== 'ca';
       document.getElementById('whatsapp-label').textContent = x.whatsapp;
       document.getElementById('server-badge').textContent = x.serverBadge;
       document.getElementById('global-badge').textContent = x.globalBadge;
@@ -340,7 +373,7 @@
       document.getElementById('hero-trial-button').textContent = x.heroTrial;
       document.getElementById('hero-plans-button').textContent = x.heroPlans;
       ['bronze','silver','gold'].forEach(tier => {
-        document.getElementById(tier+'-trial-badge').textContent = getTrialHours(tier) + (language === 'en' ? '-Hour Free Trial' : ' Horas de Prueba Gratis');
+        document.getElementById(tier+'-trial-badge').textContent = getTrialHours(tier) + (language !== 'es' ? '-Hour Free Trial' : ' Horas de Prueba Gratis');
       });
       document.getElementById('bronze-card-price').innerHTML = money(prices[language].base.bronze[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
       document.getElementById('silver-card-price').innerHTML = money(prices[language].base.silver[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
@@ -438,14 +471,14 @@
       const extraScreens=Math.max(0,currentScreens-1);
       const totalPrice=basePrice+(extraScreens*p.addOn[currentTerm]);
       const monthlyRate=(totalPrice/currentTerm).toFixed(2);
-      document.getElementById('summary-tier-name').textContent=text[language][currentTier+'Name']+(language==='en'?' Tier':'');
+      document.getElementById('summary-tier-name').textContent=text[language][currentTier+'Name']+(language!=='es'?' Tier':'');
       document.getElementById('summary-screens').textContent=currentScreens+' '+(currentScreens>1?t('screens'):t('screen'));
       document.getElementById('summary-term').textContent=currentTerm+' '+(currentTerm>1?t('months'):t('month'));
       document.getElementById('summary-monthly-rate').textContent=money(monthlyRate)+' / '+t('monthly');
       document.getElementById('summary-total-price').textContent=money(totalPrice);
       document.getElementById('currency-label').textContent=p.currency;
       const trialHours = getTrialHours(currentTier);
-      document.getElementById('trial-button').textContent = language === 'en'
+      document.getElementById('trial-button').textContent = language !== 'es'
         ? 'START MY '+trialHours+'-HOUR FREE TRIAL →'
         : 'INICIAR MI PRUEBA GRATIS DE '+trialHours+' HORAS →';
     }
@@ -455,15 +488,17 @@
       const price=document.getElementById('summary-total-price').textContent+' '+p.currency;
       const trialHours = getTrialHours(currentTier);
       const adultContent = document.getElementById('adult-select').value === 'yes';
-      const adultText = language === 'en' ? (adultContent ? 'Yes' : 'No') : (adultContent ? 'Sí' : 'No');
-      const message=language==='en'
+      const adultText = language !== 'es' ? (adultContent ? 'Yes' : 'No') : (adultContent ? 'Sí' : 'No');
+      const message=language!=='es'
         ? 'Hi MazTV! I’m interested in getting started with the '+trialHours+'-hour free trial.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Adult content: '+adultText+'\n• Screens: '+currentScreens+'\n• Selected term: '+currentTerm+' month(s)\n• Plan price: '+price+'\n\nPlease send me the details to activate my trial.'
         : 'Hola MazTV! Me interesa comenzar con la prueba gratis de '+trialHours+' horas.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Contenido para adultos: '+adultText+'\n• Pantallas: '+currentScreens+'\n• Duración seleccionada: '+currentTerm+' mes(es)\n• Precio del plan: '+price+'\n\nPor favor envíenme los detalles para activar mi prueba.';
       window.open('https://wa.me/526692448788?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
     }
 
+    setCanadianRate(1.38);
     renderLanguage();
     selectTier('silver');
+    refreshCanadianRate();
   </script>
 </body>
 </html>
