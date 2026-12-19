@@ -135,6 +135,53 @@
       #hero-intro { margin-top: -1.5rem; padding: 1.5rem 1rem; }
       #hero-title { font-size: 2.15rem; line-height: 1.08; }
     }
+
+    /* Light, airy MazTV direction: bright surfaces, soft color, restrained dark accents. */
+    :root {
+      --maztv-ink: #293b4a;
+      --maztv-ink-soft: #586b78;
+      --maztv-cream: #f7f8f5;
+      --maztv-paper: #ffffff;
+      --maztv-line: #e3e9e7;
+      --maztv-coral: #d66f55;
+      --maztv-coral-dark: #b95740;
+      --maztv-gold: #d2b879;
+      --maztv-sage: #78968a;
+      --maztv-sky: #dcecf0;
+    }
+    body { background: #f7f8f5 !important; color: var(--maztv-ink) !important; }
+    header { background: rgba(255,255,255,.97) !important; border-color: #e3e9e7 !important; box-shadow: 0 3px 18px rgba(41,59,74,.07) !important; }
+    header .text-white, header [class*="text-gray-"] { color: var(--maztv-ink) !important; }
+    #language-toggle { background: #f0f4f2 !important; color: var(--maztv-ink) !important; border-color: #dce5e1 !important; }
+    #whatsapp-label { color: #28734d !important; }
+    #hero-art { background: #e5eff0 !important; box-shadow: 0 14px 32px rgba(41,59,74,.09) !important; border: 1px solid var(--maztv-line) !important; }
+    #hero-art > div { opacity: .12 !important; }
+    #hero-intro { background: rgba(255,255,255,.96) !important; border-color: var(--maztv-line) !important; box-shadow: 0 12px 30px rgba(41,59,74,.07) !important; }
+    .maztv-kicker { background: #edf3ef !important; border-color: #dce8e1 !important; color: var(--maztv-ink) !important; }
+    #plans, #installation { background: #fff !important; border-color: var(--maztv-line) !important; box-shadow: 0 10px 30px rgba(41,59,74,.06) !important; }
+    #plans .text-white, #installation .text-white { color: var(--maztv-ink) !important; }
+    #plans [class~="text-gray-300"], #plans [class~="text-gray-400"], #plans [class~="text-gray-500"],
+    #installation [class~="text-gray-300"], #installation [class~="text-gray-400"], #installation [class~="text-gray-500"] { color: var(--maztv-ink-soft) !important; }
+    #plans [class*="bg-gradient-to-r"], #plans [class*="bg-cyan-500"], #plans [class*="bg-blue-500"], #plans [class*="bg-purple-500"] { background: #f0f5f3 !important; background-image: none !important; }
+    #plans #tier-bronze, #plans #tier-silver, #plans #tier-gold { background: #fbfcfa !important; border-color: var(--maztv-line) !important; }
+    #plans #tier-silver { border: 2px solid var(--maztv-coral) !important; }
+    #plans #tier-gold { border: 1px solid var(--maztv-line) !important; }
+    #plans #popular-badge { background: var(--maztv-coral) !important; color: #fff !important; }
+    #plans button[id^="term-"] { background: #edf2ef !important; color: var(--maztv-ink) !important; }
+    #plans button[id^="term-"].bg-cyan-500 { background: var(--maztv-coral) !important; color: #fff !important; }
+    #plans .border-t.border-gray-800 { border-color: var(--maztv-line) !important; }
+    #installation #install-badge { background: #edf5ef !important; color: #416a50 !important; border-color: #d8e8dc !important; }
+    #installation #install-help-button { background: var(--maztv-sage) !important; color: #fff !important; }
+    .showcase-live { background: linear-gradient(135deg,#dcecf0 0%,#c7e0df 55%,#f3d7c9 100%) !important; }
+    .showcase-movies { background: linear-gradient(135deg,#e9e5ef 0%,#dcd9eb 55%,#f0dfca 100%) !important; }
+    .showcase-sports { background: linear-gradient(135deg,#e2eee7 0%,#cfe2d7 55%,#f0e6cf 100%) !important; }
+    .showcase-art p { color: var(--maztv-ink) !important; }
+    .showcase-art .text-5xl { filter: saturate(.85); }
+    footer { background: #edf2ef !important; border-color: var(--maztv-line) !important; color: var(--maztv-ink-soft) !important; }
+    footer .text-white, footer [class*="text-gray-"] { color: var(--maztv-ink) !important; }
+    #device-highlights > div { background: #fff !important; border-color: var(--maztv-line) !important; }
+    #hero-trial-button, #trial-button { background: var(--maztv-coral) !important; color: #fff !important; }
+    #hero-plans-button { border-color: #9aabb2 !important; color: var(--maztv-ink) !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-500 selection:text-black">
