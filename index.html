@@ -506,7 +506,7 @@
         goldFeature1: '<strong>Our recommended entertainment plan</strong>', goldFeature2: 'Expanded entertainment selection', goldFeature3: 'All Movies & Catch-Up TV',
         goldNote: 'Best for multi-room & global power users.',
         summary: 'Configured Summary', total: 'Total Order', trial: 'START MY 24-HOUR FREE TRIAL →',
-        screen: 'Screen', screens: 'Screens', screenIncluded: 'Included', month: 'Month', months: 'Months', monthly: 'month equivalent',
+        screen: 'Screen', screens: 'Screens', screenIncluded: 'Included', screenIncludedBadge: '1 Screen Included', month: 'Month', months: 'Months', monthly: 'month equivalent',
         save3: 'SAVE WITH 3 MONTHS', save6: 'SAVE WITH 6 MONTHS', save12: 'BEST VALUE WITH 12 MONTHS',
         showcaseKicker: 'YOUR ENTERTAINMENT, ALL IN ONE PLACE',
         showcaseTitle: 'Imagine. Find it. Watch it.',
@@ -547,7 +547,7 @@
         goldFeature1: '<strong>Nuestro plan de entretenimiento recomendado</strong>', goldFeature2: 'Más opciones de entretenimiento', goldFeature3: 'Películas, series y opciones de catch-up',
         goldNote: 'Ideal para varias habitaciones y usuarios intensivos.',
         summary: 'Resumen Configurado', total: 'Total del Pedido', trial: 'INICIAR MI PRUEBA GRATIS DE 24 HORAS →',
-        screen: 'Pantalla', screens: 'Pantallas', screenIncluded: 'Incluida', month: 'Mes', months: 'Meses', monthly: 'equivalente mensual',
+        screen: 'Pantalla', screens: 'Pantallas', screenIncluded: 'Incluida', screenIncludedBadge: '1 Pantalla Incluida', month: 'Mes', months: 'Meses', monthly: 'equivalente mensual',
         save3: 'AHORRA CON 3 MESES', save6: 'AHORRA CON 6 MESES', save12: 'MEJOR VALOR CON 12 MESES',
         showcaseKicker: 'TU ENTRETENIMIENTO, TODO EN UN SOLO LUGAR',
         showcaseTitle: 'Imagina. Encuentra. Disfruta.',
@@ -689,6 +689,17 @@
       document.getElementById('silver-level').textContent = x.silverLevel;
       document.getElementById('gold-level').textContent = x.goldLevel;
       document.getElementById('popular-badge').textContent = x.popular;
+      ['bronze','silver','gold'].forEach(tier => {
+        const screenBadge = document.getElementById(tier+'-screen-label');
+        if (screenBadge) screenBadge.textContent = x.screenIncludedBadge;
+      });
+      const savingsBadge = document.getElementById('savings-badge');
+      if (savingsBadge && currentTerm > 1) {
+        savingsBadge.textContent = x['save'+currentTerm];
+        savingsBadge.classList.remove('hidden');
+      } else if (savingsBadge) {
+        savingsBadge.classList.add('hidden');
+      }
       document.getElementById('bronze-feature1').textContent = x.bronzeFeature1;
       document.getElementById('bronze-feature2').textContent = x.bronzeFeature2;
       document.getElementById('bronze-feature3').textContent = x.bronzeFeature3;
