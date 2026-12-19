@@ -40,6 +40,20 @@
       #important-title{font-size:1.65rem}
       #important-copy{font-size:1.12rem;line-height:1.8}
     }
+
+    /* MazTV light refresh: retain the bilingual guide and improve readability. */
+    html { font-size: 18px; }
+    body { background: #f3f6fb !important; color: #172033 !important; line-height: 1.65; }
+    header { background: rgba(255,255,255,.97) !important; border-color: #dbe3ed !important; box-shadow: 0 2px 12px rgba(15,23,42,.06); }
+    [class*="bg-gray-950"], [class*="bg-gray-900"], [class*="bg-gray-800"] { background-color: #fff !important; }
+    [class*="bg-gray-700"] { background-color: #edf2f7 !important; }
+    [class*="border-gray-800"], [class*="border-gray-700"], [class*="border-gray-600"] { border-color: #d7e0eb !important; }
+    .text-white, [class~="text-gray-100"], [class~="text-gray-200"], [class~="text-gray-300"] { color: #172033 !important; }
+    [class~="text-gray-400"], [class~="text-gray-500"], [class~="text-gray-600"] { color: #526174 !important; }
+    select { color-scheme: light !important; background: #fff !important; color: #172033 !important; border-color: #cbd5e1 !important; min-height: 52px; font-size: 1.05rem !important; }
+    button, a[href] { min-height: 46px; }
+    section.rounded-3xl { background: #fff !important; border-color: #dbe3ed !important; box-shadow: 0 12px 36px rgba(15,23,42,.06); }
+    @media (max-width: 640px) { html { font-size: 17px; } }
   </style>
 </head>
 <body class="min-h-screen antialiased">
