@@ -14,6 +14,111 @@
     .install-card summary { list-style: none; cursor: pointer; }
     .install-card summary::-webkit-details-marker { display: none; }
     .install-card[open] .install-chevron { transform: rotate(180deg); }
+
+    /* MazTV balanced entertainment theme: warm surfaces, deep readable type, confident accents. */
+    :root {
+      --maztv-ink: #263442;
+      --maztv-ink-soft: #435363;
+      --maztv-cream: #f3efe7;
+      --maztv-paper: #fffdf8;
+      --maztv-line: #ded8cd;
+      --maztv-coral: #c85f3d;
+      --maztv-coral-dark: #a94c30;
+      --maztv-gold: #b99555;
+      --maztv-sage: #647b6d;
+    }
+    html { font-size: 18px; scroll-behavior: smooth; }
+    body { background: var(--maztv-cream) !important; color: var(--maztv-ink) !important; line-height: 1.65; }
+    header { background: var(--maztv-ink) !important; border-color: #40505e !important; box-shadow: 0 3px 16px rgba(20,31,40,.16); }
+    header .text-white, header [class*="text-gray-"] { color: #fff !important; }
+    #language-toggle { background: #354656 !important; color: #fff !important; border-color: #687784 !important; }
+    #whatsapp-label { color: #a7e6c1 !important; }
+    main { color: var(--maztv-ink); }
+    .maztv-kicker { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; background: #e8dfd0; border: 1px solid #d8c9b2; color: var(--maztv-ink); border-radius: 999px; padding: .45rem 1rem; margin-bottom: 1.1rem; font-size: .78rem; font-weight: 800; letter-spacing: .04em; }
+    .maztv-accent { color: var(--maztv-coral); }
+    #hero-title { color: var(--maztv-ink) !important; line-height: 1.08; }
+    #hero-copy { color: var(--maztv-ink-soft) !important; }
+    #hero-trial-button, #trial-button { background: var(--maztv-coral) !important; background-image: none !important; color: #fff !important; box-shadow: 0 7px 18px rgba(168,76,48,.2) !important; }
+    #hero-trial-button:hover, #trial-button:hover { background: var(--maztv-coral-dark) !important; }
+    #hero-plans-button { background: transparent !important; border: 2px solid var(--maztv-ink) !important; color: var(--maztv-ink) !important; }
+    #hero-plans-button:hover { background: #e8dfd0 !important; border-color: var(--maztv-coral) !important; }
+    #plans, #installation { background: var(--maztv-paper) !important; border-color: var(--maztv-line) !important; box-shadow: 0 12px 34px rgba(38,52,66,.08); }
+    #plans .text-white, #installation .text-white { color: var(--maztv-ink) !important; }
+    #plans [class~="text-gray-300"], #plans [class~="text-gray-400"], #plans [class~="text-gray-500"],
+    #installation [class~="text-gray-300"], #installation [class~="text-gray-400"], #installation [class~="text-gray-500"] { color: #53616d !important; }
+    #plans .text-cyan-300, #plans .text-cyan-400, #plans .text-cyan-500 { color: var(--maztv-coral-dark) !important; }
+    #plans [class*="bg-cyan-500"], #plans [class*="bg-gradient-to-r"] { background: #e9e0d2 !important; background-image: none !important; }
+    #plans #tier-bronze, #plans #tier-silver, #plans #tier-gold { background: #f8f5ee !important; border-color: var(--maztv-line) !important; }
+    #plans #tier-gold { border: 2px solid var(--maztv-coral) !important; }
+    #plans #popular-badge { background: var(--maztv-coral) !important; color: #fff !important; }
+    #plans .text-emerald-400, #plans .text-emerald-300 { color: #426b52 !important; }
+    #plans .bg-emerald-500\/10 { background: #e5eee5 !important; }
+    #plans select { background: #fff !important; color: var(--maztv-ink) !important; border-color: #c9c1b4 !important; min-height: 50px; }
+    #plans button[id^="term-"] { background: #e9e3d9 !important; color: var(--maztv-ink) !important; }
+    #plans button[id^="term-"].bg-cyan-500 { background: var(--maztv-coral) !important; color: #fff !important; }
+    #plans #summary-tier-name { color: var(--maztv-coral-dark) !important; }
+    footer { background: var(--maztv-ink) !important; color: #fff !important; }
+    footer .text-white, footer [class*="text-gray-"] { color: #fff !important; }
+    button, a[href] { min-height: 44px; }
+    @media (max-width: 640px) {
+      html { font-size: 17px; }
+      main { padding-top: 1.25rem; }
+      #hero-title { font-size: 2.25rem; }
+    }
+
+    /* Unified MazTV visual system: warm, confident, readable, and consistent. */
+    :root {
+      --maztv-ink: #263442;
+      --maztv-ink-soft: #435363;
+      --maztv-cream: #f3efe7;
+      --maztv-paper: #fffdf8;
+      --maztv-line: #ded8cd;
+      --maztv-coral: #c85f3d;
+      --maztv-coral-dark: #a94c30;
+      --maztv-gold: #b99555;
+      --maztv-sage: #647b6d;
+    }
+    body { background: var(--maztv-cream) !important; color: var(--maztv-ink) !important; }
+    header { background: var(--maztv-ink) !important; border-color: #40505e !important; }
+    header .text-white, header [class*="text-gray-"] { color: #fff !important; }
+    #language-toggle { background: #354656 !important; color: #fff !important; border-color: #687784 !important; }
+    #hero-art { border: 0 !important; background: var(--maztv-ink) !important; box-shadow: 0 14px 32px rgba(38,52,66,.16); }
+    #hero-art img { height: 19rem; object-position: center 42%; }
+    #hero-intro { position: relative; z-index: 2; width: min(94%, 900px); margin: -2.8rem auto 3.5rem; padding: 2rem 1.5rem; background: var(--maztv-paper); border: 1px solid var(--maztv-line); border-radius: 1.5rem; box-shadow: 0 14px 34px rgba(38,52,66,.10); }
+    .maztv-kicker { background: #e8dfd0 !important; border-color: #d8c9b2 !important; color: var(--maztv-ink) !important; }
+    .maztv-accent { color: var(--maztv-coral) !important; }
+    #hero-title { color: var(--maztv-ink) !important; }
+    #hero-copy { color: var(--maztv-ink-soft) !important; }
+    #hero-trial-button, #trial-button { background: var(--maztv-coral) !important; background-image: none !important; color: #fff !important; box-shadow: 0 7px 18px rgba(168,76,48,.20) !important; }
+    #hero-trial-button:hover, #trial-button:hover { background: var(--maztv-coral-dark) !important; }
+    #hero-plans-button { background: transparent !important; border: 2px solid var(--maztv-ink) !important; color: var(--maztv-ink) !important; }
+    #hero-plans-button:hover { background: #e8dfd0 !important; border-color: var(--maztv-coral) !important; }
+    #plans, #installation { background: var(--maztv-paper) !important; border-color: var(--maztv-line) !important; box-shadow: 0 12px 34px rgba(38,52,66,.08) !important; }
+    #plans .text-white, #installation .text-white { color: var(--maztv-ink) !important; }
+    #plans [class~="text-gray-300"], #plans [class~="text-gray-400"], #plans [class~="text-gray-500"],
+    #installation [class~="text-gray-300"], #installation [class~="text-gray-400"], #installation [class~="text-gray-500"] { color: #53616d !important; }
+    #plans .text-cyan-300, #plans .text-cyan-400, #plans .text-cyan-500,
+    #plans .text-blue-400, #plans .text-blue-500 { color: var(--maztv-coral-dark) !important; }
+    #plans [class*="bg-cyan-500"], #plans [class*="bg-blue-500"], #plans [class*="bg-purple-500"],
+    #plans [class*="bg-gradient-to-r"] { background: #e9e0d2 !important; background-image: none !important; }
+    #plans #tier-bronze, #plans #tier-silver, #plans #tier-gold { background: #f8f5ee !important; border-color: var(--maztv-line) !important; }
+    #plans #tier-silver { border: 2px solid var(--maztv-coral) !important; }
+    #plans #popular-badge { background: var(--maztv-coral) !important; color: #fff !important; }
+    #plans .text-emerald-400, #plans .text-emerald-300 { color: #426b52 !important; }
+    #plans .bg-emerald-500\/10 { background: #e5eee5 !important; }
+    #plans select { background: #fff !important; color: var(--maztv-ink) !important; border-color: #c9c1b4 !important; min-height: 50px; }
+    #plans button[id^="term-"] { background: #e9e3d9 !important; color: var(--maztv-ink) !important; }
+    #plans button[id^="term-"].bg-cyan-500 { background: var(--maztv-coral) !important; color: #fff !important; }
+    #plans #summary-tier-name { color: var(--maztv-coral-dark) !important; }
+    footer { background: var(--maztv-ink) !important; color: #fff !important; }
+    footer .text-white, footer [class*="text-gray-"] { color: #fff !important; }
+    button, a[href] { min-height: 44px; }
+    @media (max-width: 640px) {
+      html { font-size: 17px; }
+      #hero-art img { height: 14rem; }
+      #hero-intro { margin-top: -1.5rem; padding: 1.5rem 1rem; }
+      #hero-title { font-size: 2.15rem; line-height: 1.08; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-500 selection:text-black">
@@ -37,17 +142,17 @@
 
   <main class="max-w-6xl mx-auto px-4 py-8 sm:py-12 flex-grow w-full">
 
-    <section class="relative w-full overflow-hidden rounded-3xl border border-gray-800 mb-10 sm:mb-14 bg-gray-900">
+    <section id="hero-art" class="relative w-full overflow-hidden rounded-3xl border border-gray-800 mb-10 sm:mb-14 bg-gray-900">
       <img src="https://cdn.jsdelivr.net/gh/MazTV-MX/Maztv-website@main/maztvhero2.webp" alt="MazTV home entertainment hero" class="block w-full h-56 sm:h-80 md:h-[26rem] object-cover object-center" fetchpriority="high" />
       <div class="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-gray-950/20 to-transparent pointer-events-none"></div>
     </section>
 
-    <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-      <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 border border-cyan-500/20 rounded-full px-4 py-1.5 mb-6 text-xs sm:text-sm font-medium text-cyan-300">
-        <span id="server-badge">⚡ UPGRADED HIGH-SPEED SERVERS</span><span class="text-gray-600">•</span><span id="global-badge">Works Globally Anywhere</span>
+    <div id="hero-intro" class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+      <div class="maztv-kicker">
+        <span id="server-badge">LIVE TV • ON-DEMAND ENTERTAINMENT</span><span class="text-gray-600">•</span><span id="global-badge">FIRE TV • ANDROID • MOBILE</span>
       </div>
-      <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white mb-4 leading-none" id="hero-title">Live TV, Movies &amp; Shows <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Your Way</span></h1>
-      <p class="text-gray-300 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto" id="hero-copy">Thousands of live TV channels, movies, and shows on the devices you already own.</p>
+      <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white mb-4 leading-none" id="hero-title">Live TV, Movies, Series &amp; Sports <span class="maztv-accent">All in One Place.</span></h1>
+      <p class="text-gray-300 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto" id="hero-copy">Enjoy live channels, movies and TV series on demand, plus sports and big events — on your Fire TV, Android device, phone or tablet.</p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-7">
         <a href="#plans" class="w-full sm:w-auto inline-flex items-center justify-center bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 text-sm" id="hero-trial-button">VIEW FREE TRIAL OPTIONS →</a>
         <a href="#plans" class="w-full sm:w-auto inline-flex items-center justify-center border border-gray-700 hover:border-cyan-500/60 text-white font-bold px-7 py-4 rounded-xl transition text-sm" id="hero-plans-button">VIEW PLANS &amp; PRICES</a>
@@ -66,16 +171,16 @@
         <div class="mb-8 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 border border-cyan-400/25 rounded-2xl p-5 sm:p-6 text-center">
           <div class="text-xs sm:text-sm font-black uppercase tracking-[0.18em] text-cyan-300 mb-3" id="all-plans-label">ALL PLANS INCLUDE</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 text-sm sm:text-base font-semibold text-white">
-            <div><span class="text-cyan-400 mr-1">✓</span><span id="all-plans-sports">All sports</span></div>
-            <div><span class="text-cyan-400 mr-1">✓</span><span id="all-plans-movies">All movies, including movies still in theaters</span></div>
-            <div><span class="text-cyan-400 mr-1">✓</span><span id="all-plans-shows">All your favorite shows from HBO, Apple TV+, Netflix, Hulu &amp; more</span></div>
+            <div><span class="text-cyan-400 mr-1">✓</span><span id="all-plans-sports">Live sports & major events</span></div>
+            <div><span class="text-cyan-400 mr-1">✓</span><span id="all-plans-movies">Movies and series on demand</span></div>
+            <div><span class="text-cyan-400 mr-1">✓</span><span id="all-plans-shows">A library of movies and TV series to explore</span></div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div id="tier-bronze" onclick="selectTier('bronze')" class="cursor-pointer bg-gray-800/40 border-2 border-gray-700/60 hover:border-amber-600/50 rounded-2xl p-6 transition-all duration-200 relative group">
             <div class="flex justify-between items-start mb-4"><div><span class="text-xs font-bold text-amber-500 uppercase tracking-widest" id="bronze-level">Good</span><h3 id="bronze-name" class="text-xl font-bold text-white">Bronze</h3></div><span id="bronze-screen-label" class="text-xs bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2.5 py-1 rounded-md font-semibold">1 Screen</span></div>
-            <ul class="text-sm text-gray-300 space-y-2 mb-4"><li class="flex items-center"><span class="text-emerald-400 mr-2">✓</span><span id="bronze-feature1">Standard HD Streams</span></li><li class="flex items-center"><span class="text-emerald-400 mr-2">✓</span><span id="bronze-feature2">Core US &amp; Canadian Channels</span></li><li class="flex items-center"><span class="text-emerald-400 mr-2">✓</span><span id="bronze-feature3">All Movies &amp; Series</span></li></ul>
+            <ul class="text-sm text-gray-300 space-y-2 mb-4"><li class="flex items-center"><span class="text-emerald-400 mr-2">✓</span><span id="bronze-feature1">Live TV and on-demand entertainment</span></li><li class="flex items-center"><span class="text-emerald-400 mr-2">✓</span><span id="bronze-feature2">US and Canadian channel selection</span></li><li class="flex items-center"><span class="text-emerald-400 mr-2">✓</span><span id="bronze-feature3">Movies and series on demand</span></li></ul>
             <div class="mt-5 pt-4 border-t border-gray-700/70">
               <div class="text-3xl font-black text-white" id="bronze-card-price">$15.00<span class="text-sm font-semibold text-gray-400">/mo</span></div>
               <div class="mt-2 inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300" id="bronze-trial-badge">24-Hour Free Trial</div>
@@ -83,10 +188,10 @@
             <p class="text-[11px] text-gray-500 italic" id="bronze-note">Best for solo viewers &amp; mobile access.</p>
           </div>
 
-          <div id="tier-silver" onclick="selectTier('silver')" class="cursor-pointer bg-gray-800/40 border-2 border-cyan-500/80 rounded-2xl p-6 transition-all duration-200 relative glow-cyan">
-            <div class="absolute -top-3 right-4 bg-cyan-500 text-black font-extrabold text-[10px] uppercase px-3 py-0.5 rounded-full shadow-md" id="popular-badge">Most Popular</div>
+          <div id="tier-silver" onclick="selectTier('silver')" class="cursor-pointer bg-gray-800/40 border-2 border-gray-700/60 rounded-2xl p-6 transition-all duration-200 relative">
+            <div class="absolute -top-3 right-4 bg-cyan-500 text-black font-extrabold text-[10px] uppercase px-3 py-0.5 rounded-full shadow-md" id="popular-badge">Recommended</div>
             <div class="flex justify-between items-start mb-4"><div><span class="text-xs font-bold text-cyan-400 uppercase tracking-widest" id="silver-level">Better</span><h3 id="silver-name" class="text-xl font-bold text-white">Silver</h3></div><span id="silver-screen-label" class="text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 px-2.5 py-1 rounded-md font-semibold">1 Screen Included</span></div>
-            <ul class="text-sm text-gray-300 space-y-2 mb-4"><li class="flex items-center"><span class="text-cyan-400 mr-2">✓</span><span id="silver-feature1"><strong>Upgraded High-Speed Servers</strong></span></li><li class="flex items-center"><span class="text-cyan-400 mr-2">✓</span><span id="silver-feature2">Expanded Global &amp; Sports Channels</span></li><li class="flex items-center"><span class="text-cyan-400 mr-2">✓</span><span id="silver-feature3">All Movies &amp; Series</span></li></ul>
+            <ul class="text-sm text-gray-300 space-y-2 mb-4"><li class="flex items-center"><span class="text-cyan-400 mr-2">✓</span><span id="silver-feature1"><strong>Expanded entertainment selection</strong></span></li><li class="flex items-center"><span class="text-cyan-400 mr-2">✓</span><span id="silver-feature2">Live channels, sports and major events</span></li><li class="flex items-center"><span class="text-cyan-400 mr-2">✓</span><span id="silver-feature3">Movies and series on demand</span></li></ul>
             <div class="mt-5 pt-4 border-t border-gray-700/70">
               <div class="text-3xl font-black text-white" id="silver-card-price">$22.00<span class="text-sm font-semibold text-gray-400">/mo</span></div>
               <div class="mt-2 inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300" id="silver-trial-badge">48-Hour Free Trial</div>
@@ -94,9 +199,10 @@
             <p class="text-[11px] text-gray-400 italic" id="silver-note">Best for living rooms &amp; sports priority.</p>
           </div>
 
-          <div id="tier-gold" onclick="selectTier('gold')" class="cursor-pointer bg-gray-800/40 border-2 border-gray-700/60 hover:border-yellow-500/50 rounded-2xl p-6 transition-all duration-200 relative group">
+          <div id="tier-gold" onclick="selectTier('gold')" class="cursor-pointer bg-gray-800/80 border-2 border-orange-600 rounded-2xl p-6 transition-all duration-200 relative">
+            <div class="absolute -top-3 right-4 bg-orange-600 text-white font-extrabold text-[10px] uppercase px-3 py-0.5 rounded-full shadow-md" id="popular-badge">Recommended</div>
             <div class="flex justify-between items-start mb-4"><div><span class="text-xs font-bold text-yellow-500 uppercase tracking-widest" id="gold-level">Best</span><h3 id="gold-name" class="text-xl font-bold text-white">Gold</h3></div><span id="gold-screen-label" class="text-xs bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 px-2.5 py-1 rounded-md font-semibold">1 Screen Included</span></div>
-            <ul class="text-xs text-gray-400 space-y-2 mb-4"><li class="flex items-center"><span class="text-yellow-400 mr-2">✓</span><span id="gold-feature1"><strong>VIP Direct Route Servers</strong></span></li><li class="flex items-center"><span class="text-yellow-400 mr-2">✓</span><span id="gold-feature2">Complete Worldwide Vault</span></li><li class="flex items-center"><span class="text-yellow-400 mr-2">✓</span><span id="gold-feature3">All Movies &amp; Catch-Up TV</span></li></ul>
+            <ul class="text-xs text-gray-400 space-y-2 mb-4"><li class="flex items-center"><span class="text-yellow-400 mr-2">✓</span><span id="gold-feature1"><strong>Our recommended entertainment plan</strong></span></li><li class="flex items-center"><span class="text-yellow-400 mr-2">✓</span><span id="gold-feature2">Expanded entertainment selection</span></li><li class="flex items-center"><span class="text-yellow-400 mr-2">✓</span><span id="gold-feature3">Movies, series and catch-up options</span></li></ul>
             <div class="mt-5 pt-4 border-t border-gray-700/70">
               <div class="text-3xl font-black text-white" id="gold-card-price">$28.00<span class="text-sm font-semibold text-gray-400">/mo</span></div>
               <div class="mt-2 inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300" id="gold-trial-badge">48-Hour Free Trial</div>
@@ -138,7 +244,7 @@
           <span class="text-xs text-gray-400" id="summary-monthly-rate">$22.00 / month equivalent</span>
         </div>
         <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-          <div class="text-right"><span class="block text-xs text-gray-500 font-bold uppercase" id="total-order-label">Total Order</span><span id="summary-total-price" class="text-3xl font-black text-white">$22.00</span><span class="text-[10px] text-gray-400 block" id="currency-label">USD</span></div>
+          <div class="text-right"><span class="block text-xs text-gray-500 font-bold uppercase" id="total-order-label">Total Order</span><span id="summary-total-price" class="text-3xl font-black text-white">$22.00</span><span class="text-sm text-gray-500 block font-semibold" id="currency-label">USD</span><span class="text-xs text-gray-500 block" id="cad-note" aria-live="polite"></span></div>
           <button onclick="requestTrial()" class="w-full sm:w-auto bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 text-center text-sm" id="trial-button">START MY 24-HOUR FREE TRIAL →</button>
         </div>
       </div>
@@ -156,9 +262,9 @@
     </section>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center sm:text-left">
-      <div class="bg-gray-900/40 border border-gray-800/80 p-6 rounded-2xl"><div class="text-cyan-400 text-2xl mb-3">📱</div><h4 class="text-white font-bold mb-1" id="feature-title1">No Hardware Required</h4><p class="text-xs text-gray-400 leading-relaxed" id="feature-copy1">Runs natively on Smart TVs (Samsung, LG, Android TV), Fire Sticks, tablets, and phones.</p></div>
-      <div class="bg-gray-900/40 border border-gray-800/80 p-6 rounded-2xl"><div class="text-cyan-400 text-2xl mb-3">🌎</div><h4 class="text-white font-bold mb-1" id="feature-title2">Works Globally</h4><p class="text-xs text-gray-400 leading-relaxed" id="feature-copy2">Take your subscription with you anywhere in the world when traveling or returning home.</p></div>
-      <div class="bg-gray-900/40 border border-gray-800/80 p-6 rounded-2xl"><div class="text-cyan-400 text-2xl mb-3">⚡</div><h4 class="text-white font-bold mb-1" id="feature-title3">Anti-Buffering Tech</h4><p class="text-xs text-gray-400 leading-relaxed" id="feature-copy3">Dedicated high-speed server infrastructure tuned specifically for live sports events.</p></div>
+      <div class="bg-gray-900/40 border border-gray-800/80 p-6 rounded-2xl"><div class="text-cyan-400 text-2xl mb-3">📱</div><h4 class="text-white font-bold mb-1" id="feature-title1">Watch on Compatible Devices</h4><p class="text-xs text-gray-400 leading-relaxed" id="feature-copy1">Watch on compatible Fire TV and Android devices, phones and tablets.</p></div>
+      <div class="bg-gray-900/40 border border-gray-800/80 p-6 rounded-2xl"><div class="text-cyan-400 text-2xl mb-3">🌎</div><h4 class="text-white font-bold mb-1" id="feature-title2">Watch on Supported Devices</h4><p class="text-xs text-gray-400 leading-relaxed" id="feature-copy2">Use your subscription on supported devices at home or while traveling.</p></div>
+      <div class="bg-gray-900/40 border border-gray-800/80 p-6 rounded-2xl"><div class="text-cyan-400 text-2xl mb-3">⚡</div><h4 class="text-white font-bold mb-1" id="feature-title3">Made for Live Entertainment</h4><p class="text-xs text-gray-400 leading-relaxed" id="feature-copy3">Enjoy live television, sports and major events with help from our support team.</p></div>
     </div>
   </main>
 
@@ -174,6 +280,8 @@
     let currentScreens = 1;
     let currentTerm = 1;
     let language = 'en';
+    let currencyMode = 'USD';
+    let cadRate = 1.38; // Safe fallback; refreshed from a public exchange-rate feed when available.
 
     const prices = {
       en: {
@@ -200,19 +308,19 @@
 
     const text = {
       en: {
-        pageTitle: 'MazTV — Entertainment Your Way',
+        pageTitle: 'MazTV — Live TV, Movies, Series & Sports',
         whatsapp: 'WhatsApp Direct',
-        serverBadge: '⚡ UPGRADED HIGH-SPEED SERVERS',
-        globalBadge: 'Works Globally Anywhere',
-        heroTitle: 'Entertainment <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Your Way</span>',
-        heroCopy: 'Thousands of live TV channels, movies, and shows on the devices you already own.',
-        heroTrial: 'VIEW FREE TRIAL OPTIONS →',
-        heroPlans: 'VIEW PLANS & PRICES',
+        serverBadge: 'LIVE TV • ON-DEMAND ENTERTAINMENT',
+        globalBadge: 'FIRE TV • ANDROID • MOBILE',
+        heroTitle: 'Live TV, Movies, Series &amp; Sports <span class="maztv-accent">All in One Place.</span>',
+        heroCopy: 'Enjoy live channels, movies and TV series on demand, plus sports and big events — on your Fire TV, Android device, phone or tablet.',
+        heroTrial: 'DISCOVER MAZTV →',
+        heroPlans: 'HOW IT WORKS',
         trialBadge: '24-Hour Free Trial',
         allPlansLabel: 'ALL PLANS INCLUDE',
-        allPlansSports: 'All sports',
-        allPlansMovies: 'All movies, including movies still in theaters',
-        allPlansShows: 'All your favorite shows from HBO, Apple TV+, Netflix, Hulu & more',
+        allPlansSports: 'Live sports & major events',
+        allPlansMovies: 'Movies and series on demand',
+        allPlansShows: 'A library of movies and TV series to explore',
         builderTitle: 'Design Your Own Plan',
         builderCopy: 'Select your server performance tier, simultaneous screens, and term length.',
         step1: 'Step 1: Choose Your Server Tier',
@@ -220,32 +328,33 @@
         step3: 'Step 3: Select Plan Duration', adultLabel: 'Adult Content — No Extra Charge', adultNo: 'No', adultYes: 'Yes — No Extra Charge',
         screensHelp: '*Install app on unlimited devices. This controls how many screens watch at the exact same time.',
         bronzeName: 'Bronze', silverName: 'Silver', goldName: 'Gold',
-        bronzeLevel: 'Good', silverLevel: 'Better', goldLevel: 'Best', popular: 'Most Popular',
-        bronzeFeature1: 'Standard HD Streams', bronzeFeature2: 'Core US & Canadian Channels', bronzeFeature3: 'All Movies & Series',
+        bronzeLevel: 'Good', silverLevel: 'Better', goldLevel: 'Best', popular: 'Recommended',
+        bronzeFeature1: 'Live TV and on-demand entertainment', bronzeFeature2: 'Core US & Canadian Channels', bronzeFeature3: 'All Movies & Series',
         bronzeNote: 'Best for solo viewers & mobile access.',
-        silverFeature1: '<strong>Upgraded High-Speed Servers</strong>', silverFeature2: 'Expanded Global & Sports Channels', silverFeature3: 'All Movies & Series',
+        silverFeature1: '<strong>Expanded entertainment selection</strong>', silverFeature2: 'Expanded Global & Sports Channels', silverFeature3: 'All Movies & Series',
         silverNote: 'Best for living rooms & sports priority.',
-        goldFeature1: '<strong>VIP Direct Route Servers</strong>', goldFeature2: 'Complete Worldwide Vault', goldFeature3: 'All Movies & Catch-Up TV',
+        goldFeature1: '<strong>Our recommended entertainment plan</strong>', goldFeature2: 'Expanded entertainment selection', goldFeature3: 'All Movies & Catch-Up TV',
         goldNote: 'Best for multi-room & global power users.',
         summary: 'Configured Summary', total: 'Total Order', trial: 'START MY 24-HOUR FREE TRIAL →',
         screen: 'Screen', screens: 'Screens', screenIncluded: 'Included', month: 'Month', months: 'Months', monthly: 'month equivalent',
         save3: 'SAVE WITH 3 MONTHS', save6: 'SAVE WITH 6 MONTHS', save12: 'BEST VALUE WITH 12 MONTHS',
-        featureTitle1: 'No Hardware Required', featureCopy1: 'Runs natively on Smart TVs (Samsung, LG, Android TV), Fire Sticks, tablets, and phones.',
-        featureTitle2: 'Works Globally', featureCopy2: 'Take your subscription with you anywhere in the world when traveling or returning home.',
-        featureTitle3: 'Anti-Buffering Tech', featureCopy3: 'Dedicated high-speed server infrastructure tuned specifically for live sports events.'
+        featureTitle1: 'Watch on Compatible Devices', featureCopy1: 'Watch on compatible Fire TV and Android devices, phones and tablets.',
+        featureTitle2: 'Watch on Supported Devices', featureCopy2: 'Use your subscription on supported devices at home or while traveling.',
+        featureTitle3: 'Made for Live Entertainment', featureCopy3: 'Enjoy live television, sports and major events with help from our support team.'
       },
       es: {
-        pageTitle: 'MazTV — Entretenimiento A Tu Manera',
+        pageTitle: 'MazTV — TV en Vivo, Películas, Series y Deportes',
         whatsapp: 'WhatsApp Directo',
-        serverBadge: '⚡ SERVIDORES DE ALTA VELOCIDAD MEJORADOS',
-        globalBadge: 'Funciona En Todo El Mundo',
-        heroTitle: 'Entretenimiento <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">A Tu Manera</span>',
-        heroCopy: 'Deportes en vivo, películas, series y entretenimiento en tus Smart TVs y dispositivos móviles.',
-        heroTrial: 'VER OPCIONES DE PRUEBA GRATIS →',
+        serverBadge: 'TV EN VIVO • ENTRETENIMIENTO A DEMANDA',
+        globalBadge: 'FIRE TV • ANDROID • MÓVIL',
+        heroTitle: 'TV en Vivo, Películas, Series y Deportes <span class="maztv-accent">Todo en un Solo Lugar.</span>',
+        heroCopy: 'Disfruta canales en vivo, películas y series bajo demanda, además de deportes y grandes eventos, en Fire TV, Android, celular o tableta.',
+        heroTrial: 'DESCUBRE MAZTV →',
+        heroPlans: 'CÓMO FUNCIONA',
         allPlansLabel: 'TODOS LOS PLANES INCLUYEN',
         allPlansSports: 'Todos los deportes',
-        allPlansMovies: 'Todas las películas, incluso películas que todavía están en cines',
-        allPlansShows: 'Tus series favoritas de HBO, Apple TV+, Netflix, Hulu y más',
+        allPlansMovies: 'Películas y series bajo demanda',
+        allPlansShows: 'Una biblioteca de películas y series para descubrir',
         builderTitle: 'Diseña Tu Propio Plan',
         builderCopy: 'Selecciona tu nivel de servidor, pantallas simultáneas y duración.',
         step1: 'Paso 1: Elige Tu Nivel de Servidor',
@@ -253,19 +362,19 @@
         step3: 'Paso 3: Elige La Duración', adultLabel: 'Contenido para adultos', adultNo: 'No', adultYes: 'Sí',
         screensHelp: '*Instala la app en dispositivos ilimitados. Esto controla cuántas pantallas pueden ver al mismo tiempo.',
         bronzeName: 'Bronce', silverName: 'Plata', goldName: 'Oro',
-        bronzeLevel: 'Bueno', silverLevel: 'Mejor', goldLevel: 'Máximo', popular: 'Más Popular',
+        bronzeLevel: 'Bueno', silverLevel: 'Mejor', goldLevel: 'Máximo', popular: 'Recomendado',
         bronzeFeature1: 'Streams HD Estándar', bronzeFeature2: 'Canales Principales de EE. UU. y Canadá', bronzeFeature3: 'Todas Las Películas y Series',
         bronzeNote: 'Ideal para una persona y acceso móvil.',
-        silverFeature1: '<strong>Servidores Mejorados de Alta Velocidad</strong>', silverFeature2: 'Más Canales Globales y Deportes', silverFeature3: 'Todas Las Películas y Series',
+        silverFeature1: '<strong>Más opciones de entretenimiento</strong>', silverFeature2: 'Canales en vivo, deportes y grandes eventos', silverFeature3: 'Todas Las Películas y Series',
         silverNote: 'Ideal para sala y prioridad en deportes.',
-        goldFeature1: '<strong>Servidores VIP de Ruta Directa</strong>', goldFeature2: 'Catálogo Mundial Completo', goldFeature3: 'Todas Las Películas y TV de Catch-Up',
+        goldFeature1: '<strong>Nuestro plan de entretenimiento recomendado</strong>', goldFeature2: 'Más opciones de entretenimiento', goldFeature3: 'Películas, series y opciones de catch-up',
         goldNote: 'Ideal para varias habitaciones y usuarios intensivos.',
         summary: 'Resumen Configurado', total: 'Total del Pedido', trial: 'INICIAR MI PRUEBA GRATIS DE 24 HORAS →',
         screen: 'Pantalla', screens: 'Pantallas', screenIncluded: 'Incluida', month: 'Mes', months: 'Meses', monthly: 'equivalente mensual',
         save3: 'AHORRA CON 3 MESES', save6: 'AHORRA CON 6 MESES', save12: 'MEJOR VALOR CON 12 MESES',
-        featureTitle1: 'Sin Hardware Necesario', featureCopy1: 'Funciona directamente en Smart TVs, Fire Sticks, tablets y teléfonos.',
-        featureTitle2: 'Funciona En Todo El Mundo', featureCopy2: 'Lleva tu suscripción contigo a cualquier parte del mundo.',
-        featureTitle3: 'Tecnología Anti-Buffering', featureCopy3: 'Infraestructura de servidores de alta velocidad optimizada para deportes en vivo.'
+        featureTitle1: 'Mira en Dispositivos Compatibles', featureCopy1: 'Mira en dispositivos Fire TV y Android compatibles, teléfonos y tabletas.',
+        featureTitle2: 'FIRE TV • ANDROID • MÓVIL', featureCopy2: 'Usa tu suscripción en dispositivos compatibles, en casa o durante tus viajes.',
+        featureTitle3: 'Entretenimiento En Vivo', featureCopy3: 'Disfruta televisión en vivo, deportes y grandes eventos con el apoyo de nuestro equipo.'
       }
     };
 
@@ -318,10 +427,41 @@
 
     function getTrialHours(tier) { return ({ bronze: 12, silver: 24, gold: 48 })[tier] || 24; }
     function t(key) { return text[language][key]; }
-    function money(value) { return prices[language].symbol + Number(value).toFixed(2); }
+    function getPrices() {
+      if (currencyMode === 'CAD') {
+        const usd = prices.en;
+        const convert = value => Number((value * cadRate).toFixed(2));
+        return {
+          currency: 'CAD', symbol: 'CA$',
+          base: Object.fromEntries(Object.entries(usd.base).map(([tier, terms]) => [tier, Object.fromEntries(Object.entries(terms).map(([term, value]) => [term, convert(value)]))])),
+          addOn: Object.fromEntries(Object.entries(usd.addOn).map(([term, value]) => [term, convert(value)]))
+        };
+      }
+      return currencyMode === 'MXN' ? prices.es : prices.en;
+    }
+    function money(value) { return getPrices().symbol + Number(value).toFixed(2); }
+
+    async function refreshCadRate() {
+      try {
+        const response = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Exchange-rate request failed');
+        const data = await response.json();
+        const rate = Number(data?.rates?.CAD);
+        if (data?.result === 'success' && Number.isFinite(rate) && rate > 0) {
+          cadRate = rate;
+          if (currencyMode === 'CAD') {
+            renderLanguage();
+            updateCalculator();
+          }
+        }
+      } catch (error) {
+        console.warn('MazTV: using the approximate CAD fallback rate.', error);
+      }
+    }
 
     function toggleLanguage() {
-      language = language === 'en' ? 'es' : 'en';
+      currencyMode = currencyMode === 'USD' ? 'MXN' : currencyMode === 'MXN' ? 'CAD' : 'USD';
+      language = currencyMode === 'MXN' ? 'es' : 'en';
       document.documentElement.lang = language;
       renderLanguage();
       updateCalculator();
@@ -330,8 +470,8 @@
     function renderLanguage() {
       const x = text[language];
       document.getElementById('page-title').textContent = x.pageTitle;
-      document.getElementById('flag-current').textContent = language === 'en' ? '🇺🇸' : '🇲🇽';
-      document.getElementById('language-label').textContent = language === 'en' ? 'EN / USD' : 'ES / MXN';
+      document.getElementById('flag-current').textContent = currencyMode === 'CAD' ? '🇨🇦' : currencyMode === 'MXN' ? '🇲🇽' : '🇺🇸';
+      document.getElementById('language-label').textContent = currencyMode === 'CAD' ? 'EN / CAD' : currencyMode === 'MXN' ? 'ES / MXN' : 'EN / USD';
       document.getElementById('whatsapp-label').textContent = x.whatsapp;
       document.getElementById('server-badge').textContent = x.serverBadge;
       document.getElementById('global-badge').textContent = x.globalBadge;
@@ -342,9 +482,9 @@
       ['bronze','silver','gold'].forEach(tier => {
         document.getElementById(tier+'-trial-badge').textContent = getTrialHours(tier) + (language === 'en' ? '-Hour Free Trial' : ' Horas de Prueba Gratis');
       });
-      document.getElementById('bronze-card-price').innerHTML = money(prices[language].base.bronze[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
-      document.getElementById('silver-card-price').innerHTML = money(prices[language].base.silver[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
-      document.getElementById('gold-card-price').innerHTML = money(prices[language].base.gold[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
+      document.getElementById('bronze-card-price').innerHTML = money(getPrices().base.bronze[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
+      document.getElementById('silver-card-price').innerHTML = money(getPrices().base.silver[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
+      document.getElementById('gold-card-price').innerHTML = money(getPrices().base.gold[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
       document.getElementById('all-plans-label').textContent = x.allPlansLabel;
       document.getElementById('all-plans-sports').textContent = x.allPlansSports;
       document.getElementById('all-plans-movies').textContent = x.allPlansMovies;
@@ -378,7 +518,8 @@
       document.getElementById('gold-feature3').textContent = x.goldFeature3;
       document.getElementById('summary-label').textContent = x.summary;
       document.getElementById('total-order-label').textContent = x.total;
-      document.getElementById('currency-label').textContent = prices[language].currency;
+      document.getElementById('currency-label').textContent = getPrices().currency;
+      document.getElementById('cad-note').textContent = currencyMode === 'CAD' ? 'Approximate CAD pricing; final exchange rate may vary.' : '';
       document.getElementById('trial-button').textContent = x.trial;
       document.getElementById('feature-title1').textContent = x.featureTitle1;
       document.getElementById('feature-copy1').textContent = x.featureCopy1;
@@ -392,7 +533,7 @@
 
     function refreshScreenOptions() {
       const select = document.getElementById('screens-select');
-      const p = prices[language];
+      const p = getPrices();
       select.innerHTML = '';
       select.insertAdjacentHTML('beforeend','<option value="1">1 '+t('screen')+' ('+t('screenIncluded')+')</option>');
       if (currentTier !== 'bronze') {
@@ -409,7 +550,7 @@
       currentTier = tier; currentScreens = 1;
       ['bronze','silver','gold'].forEach(name => {
         const el = document.getElementById('tier-'+name);
-        if (name === tier) el.className='cursor-pointer bg-gray-800/80 border-2 border-cyan-500 rounded-2xl p-6 transition-all duration-200 relative glow-cyan';
+        if (name === tier) el.className='cursor-pointer bg-gray-800/80 border-2 border-orange-600 rounded-2xl p-6 transition-all duration-200 relative';
         else el.className='cursor-pointer bg-gray-800/40 border-2 border-gray-700/60 hover:border-gray-600 rounded-2xl p-6 transition-all duration-200 relative group';
       });
       refreshScreenOptions(); updateCalculator();
@@ -433,7 +574,7 @@
       const select=document.getElementById('screens-select');
       currentScreens=parseInt(select.value,10)||1;
       if(currentTier==='bronze') currentScreens=1;
-      const p=prices[language];
+      const p=getPrices();
       const basePrice=p.base[currentTier][currentTerm];
       const extraScreens=Math.max(0,currentScreens-1);
       const totalPrice=basePrice+(extraScreens*p.addOn[currentTerm]);
@@ -444,6 +585,7 @@
       document.getElementById('summary-monthly-rate').textContent=money(monthlyRate)+' / '+t('monthly');
       document.getElementById('summary-total-price').textContent=money(totalPrice);
       document.getElementById('currency-label').textContent=p.currency;
+      document.getElementById('cad-note').textContent = currencyMode === 'CAD' ? 'Approximate CAD pricing; final exchange rate may vary.' : '';
       const trialHours = getTrialHours(currentTier);
       document.getElementById('trial-button').textContent = language === 'en'
         ? 'START MY '+trialHours+'-HOUR FREE TRIAL →'
@@ -451,19 +593,28 @@
     }
 
     function requestTrial() {
-      const p=prices[language];
-      const price=document.getElementById('summary-total-price').textContent+' '+p.currency;
+      const p = getPrices();
+      const displayedTotal = p.base[currentTier][currentTerm] + (Math.max(0, currentScreens - 1) * p.addOn[currentTerm]);
+      const sourcePrices = currencyMode === 'CAD' ? prices.en : p;
+      const sourceCurrency = currencyMode === 'CAD' ? 'USD' : p.currency;
+      const sourceTotal = sourcePrices.base[currentTier][currentTerm] + (Math.max(0, currentScreens - 1) * sourcePrices.addOn[currentTerm]);
+      const displayedPrice = money(displayedTotal) + ' ' + p.currency;
+      const actualPrice = '$' + Number(sourceTotal).toFixed(2) + ' ' + sourceCurrency;
       const trialHours = getTrialHours(currentTier);
       const adultContent = document.getElementById('adult-select').value === 'yes';
       const adultText = language === 'en' ? (adultContent ? 'Yes' : 'No') : (adultContent ? 'Sí' : 'No');
-      const message=language==='en'
-        ? 'Hi MazTV! I’m interested in getting started with the '+trialHours+'-hour free trial.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Adult content: '+adultText+'\n• Screens: '+currentScreens+'\n• Selected term: '+currentTerm+' month(s)\n• Plan price: '+price+'\n\nPlease send me the details to activate my trial.'
-        : 'Hola MazTV! Me interesa comenzar con la prueba gratis de '+trialHours+' horas.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Contenido para adultos: '+adultText+'\n• Pantallas: '+currentScreens+'\n• Duración seleccionada: '+currentTerm+' mes(es)\n• Precio del plan: '+price+'\n\nPor favor envíenme los detalles para activar mi prueba.';
-      window.open('https://wa.me/526692448788?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+      const pricingLines = currencyMode === 'CAD'
+        ? '• Displayed estimate: ' + displayedPrice + ' CAD (approximate display conversion)\\n• Actual subscription price: ' + actualPrice + ' (unchanged; confirm payment details with MazTV)\\n'
+        : '• Plan price: ' + displayedPrice + '\\n';
+      const message = language === 'en'
+        ? 'Hi MazTV! I’m interested in getting started with the ' + trialHours + '-hour free trial.\\n\\n• Plan: ' + currentTier.toUpperCase() + '\\n• Adult content: ' + adultText + '\\n• Screens: ' + currentScreens + '\\n• Selected term: ' + currentTerm + ' month(s)\\n' + pricingLines + '\\nPlease send me the details to activate my trial.'
+        : 'Hola MazTV! Me interesa comenzar con la prueba gratis de ' + trialHours + ' horas.\\n\\n• Plan: ' + currentTier.toUpperCase() + '\\n• Contenido para adultos: ' + adultText + '\\n• Pantallas: ' + currentScreens + '\\n• Duración seleccionada: ' + currentTerm + ' mes(es)\\n' + pricingLines + '\\nPor favor envíenme los detalles para activar mi prueba.';
+      window.open('https://wa.me/526692448788?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
     }
 
     renderLanguage();
-    selectTier('silver');
+    selectTier('gold');
+    refreshCadRate();
   </script>
 </body>
 </html>

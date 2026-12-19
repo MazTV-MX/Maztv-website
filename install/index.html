@@ -40,6 +40,45 @@
       #important-title{font-size:1.65rem}
       #important-copy{font-size:1.12rem;line-height:1.8}
     }
+
+    /* Unified MazTV warm theme — strong contrast without a stark white page. */
+    :root {
+      --maztv-ink: #263442;
+      --maztv-ink-soft: #435363;
+      --maztv-cream: #f3efe7;
+      --maztv-paper: #fffdf8;
+      --maztv-line: #ded8cd;
+      --maztv-coral: #c85f3d;
+      --maztv-coral-dark: #a94c30;
+      --maztv-gold: #b99555;
+    }
+    html { font-size: 18px; }
+    body { background: var(--maztv-cream) !important; color: var(--maztv-ink) !important; line-height: 1.65; }
+    header { background: var(--maztv-ink) !important; border-color: #40505e !important; box-shadow: 0 3px 16px rgba(38,52,66,.14); }
+    header .text-white, header [class*="text-gray-"] { color: #fff !important; }
+    header .text-cyan-300 { color: #f0c98d !important; }
+    [class*="bg-gray-950"], [class*="bg-gray-900"], [class*="bg-gray-800"] { background-color: var(--maztv-paper) !important; }
+    [class*="bg-gray-700"] { background-color: #eee7dc !important; }
+    [class*="border-gray-800"], [class*="border-gray-700"], [class*="border-gray-600"] { border-color: var(--maztv-line) !important; }
+    .text-white, [class~="text-gray-100"], [class~="text-gray-200"], [class~="text-gray-300"] { color: var(--maztv-ink) !important; }
+    [class~="text-gray-400"], [class~="text-gray-500"], [class~="text-gray-600"] { color: #53616d !important; }
+    .text-cyan-300, .text-cyan-200, .text-cyan-400 { color: var(--maztv-coral-dark) !important; }
+    .text-amber-200 { color: #765a2b !important; }
+    .text-emerald-300 { color: #426b52 !important; }
+    .bg-cyan-500\/5, .bg-cyan-500\/10 { background: #f3e8df !important; }
+    .border-cyan-500\/25 { border-color: #e3c4b4 !important; }
+    .bg-amber-500\/5 { background: #f3ecdf !important; }
+    .border-amber-400\/25 { border-color: #e1d1b4 !important; }
+    .bg-emerald-500\/10 { background: #e5eee5 !important; }
+    .border-emerald-500\/25 { border-color: #c9ddcb !important; }
+    select { color-scheme: light !important; background: #fff !important; color: var(--maztv-ink) !important; border-color: #c9c1b4 !important; min-height: 52px; font-size: 1.05rem !important; }
+    button, a[href] { min-height: 46px; }
+    #guide .rounded-xl { border-radius: 1rem; }
+    section.rounded-3xl { background: var(--maztv-paper) !important; border-color: var(--maztv-line) !important; box-shadow: 0 12px 36px rgba(38,52,66,.08); }
+    .guide-step:before { background: #f3e8df !important; border-color: #e3c4b4 !important; color: var(--maztv-coral-dark) !important; }
+    a.text-cyan-300, #back-link { color: var(--maztv-coral-dark) !important; }
+    #help-button { background: var(--maztv-coral) !important; color: #fff !important; }
+    @media (max-width: 640px) { html { font-size: 17px; } }
   </style>
 </head>
 <body class="min-h-screen antialiased">
