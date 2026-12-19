@@ -27,7 +27,7 @@
       --maztv-gold: #b99555;
       --maztv-sage: #647b6d;
     }
-    html { font-size: 18px; scroll-behavior: smooth; }
+    html { font-size: 19px; scroll-behavior: smooth; }
     body { background: var(--maztv-cream) !important; color: var(--maztv-ink) !important; line-height: 1.65; }
     header { background: var(--maztv-ink) !important; border-color: #40505e !important; box-shadow: 0 3px 16px rgba(20,31,40,.16); }
     header .text-white, header [class*="text-gray-"] { color: #fff !important; }
@@ -57,83 +57,134 @@
     #plans button[id^="term-"] { background: #e9e3d9 !important; color: var(--maztv-ink) !important; }
     #plans button[id^="term-"].bg-cyan-500 { background: var(--maztv-coral) !important; color: #fff !important; }
     #plans #summary-tier-name { color: var(--maztv-coral-dark) !important; }
+    #plans .border-t.border-gray-800 { border-color: var(--maztv-line) !important; }
+    #plans .text-right { color: var(--maztv-ink) !important; }
+    #plans #summary-total-price { color: var(--maztv-ink) !important; }
+    #plans #summary-monthly-rate, #plans #currency-label, #plans #total-order-label { color: #435363 !important; }
+    #plans .text-xs, #plans .text-sm { font-size: max(1rem, 1em) !important; }
+    #plans .text-\\[11px\\] { font-size: .9rem !important; }
+    .showcase-art { position:relative; isolation:isolate; overflow:hidden; }
+    .showcase-art:after { content:""; position:absolute; inset:0; z-index:-1; opacity:.9; }
+    .showcase-live { background:linear-gradient(135deg,#263442 0%,#496879 52%,#c85f3d 100%); }
+    .showcase-movies { background:linear-gradient(135deg,#263442 0%,#765b67 52%,#b99555 100%); }
+    .showcase-sports { background:linear-gradient(135deg,#263442 0%,#526c5c 52%,#b99555 100%); }
+    #entertainment-showcase article { transition:transform .18s ease,box-shadow .18s ease; }
+    #entertainment-showcase article:hover { transform:translateY(-3px);box-shadow:0 14px 28px rgba(38,52,66,.12); }
+    #device-highlights h4 { color: var(--maztv-ink) !important; }
+    #device-highlights p { color: var(--maztv-ink-soft) !important; font-size: 1rem !important; }
+    #device-highlights > div { background: var(--maztv-paper) !important; border-color: var(--maztv-line) !important; }
     footer { background: var(--maztv-ink) !important; color: #fff !important; }
     footer .text-white, footer [class*="text-gray-"] { color: #fff !important; }
     button, a[href] { min-height: 44px; }
     @media (max-width: 640px) {
-      html { font-size: 17px; }
+      html { font-size: 18px; }
       main { padding-top: 1.25rem; }
       #hero-title { font-size: 2.25rem; }
     }
 
-    /* Unified MazTV visual system: warm, confident, readable, and consistent. */
+    /* One consistent MazTV design system: warm, cinematic, and readable. */
     :root {
-      --maztv-ink: #263442;
-      --maztv-ink-soft: #435363;
-      --maztv-cream: #f3efe7;
-      --maztv-paper: #fffdf8;
-      --maztv-line: #ded8cd;
-      --maztv-coral: #c85f3d;
-      --maztv-coral-dark: #a94c30;
-      --maztv-gold: #b99555;
-      --maztv-sage: #647b6d;
+      --maztv-ink:#263442;
+      --maztv-ink-soft:#435363;
+      --maztv-cream:#e9e1d4;
+      --maztv-paper:#f2eadf;
+      --maztv-line:#c8bca9;
+      --maztv-coral:#d87555;
+      --maztv-coral-dark:#b95740;
+      --maztv-gold:#d0ad6e;
+      --maztv-sage:#78968a;
     }
-    body { background: var(--maztv-cream) !important; color: var(--maztv-ink) !important; }
-    header { background: var(--maztv-ink) !important; border-color: #40505e !important; }
-    header .text-white, header [class*="text-gray-"] { color: #fff !important; }
-    #language-toggle { background: #354656 !important; color: #fff !important; border-color: #687784 !important; }
-    #hero-art { border: 0 !important; background: var(--maztv-ink) !important; box-shadow: 0 14px 32px rgba(38,52,66,.16); }
-    #hero-art img { height: 19rem; object-position: center 42%; }
-    #hero-intro { position: relative; z-index: 2; width: min(94%, 900px); margin: -2.8rem auto 3.5rem; padding: 2rem 1.5rem; background: var(--maztv-paper); border: 1px solid var(--maztv-line); border-radius: 1.5rem; box-shadow: 0 14px 34px rgba(38,52,66,.10); }
-    .maztv-kicker { background: #e8dfd0 !important; border-color: #d8c9b2 !important; color: var(--maztv-ink) !important; }
-    .maztv-accent { color: var(--maztv-coral) !important; }
-    #hero-title { color: var(--maztv-ink) !important; }
-    #hero-copy { color: var(--maztv-ink-soft) !important; }
-    #hero-trial-button, #trial-button { background: var(--maztv-coral) !important; background-image: none !important; color: #fff !important; box-shadow: 0 7px 18px rgba(168,76,48,.20) !important; }
-    #hero-trial-button:hover, #trial-button:hover { background: var(--maztv-coral-dark) !important; }
-    #hero-plans-button { background: transparent !important; border: 2px solid var(--maztv-ink) !important; color: var(--maztv-ink) !important; }
-    #hero-plans-button:hover { background: #e8dfd0 !important; border-color: var(--maztv-coral) !important; }
-    #plans, #installation { background: var(--maztv-paper) !important; border-color: var(--maztv-line) !important; box-shadow: 0 12px 34px rgba(38,52,66,.08) !important; }
-    #plans .text-white, #installation .text-white { color: var(--maztv-ink) !important; }
-    #plans [class~="text-gray-300"], #plans [class~="text-gray-400"], #plans [class~="text-gray-500"],
-    #installation [class~="text-gray-300"], #installation [class~="text-gray-400"], #installation [class~="text-gray-500"] { color: #53616d !important; }
-    #plans .text-cyan-300, #plans .text-cyan-400, #plans .text-cyan-500,
-    #plans .text-blue-400, #plans .text-blue-500 { color: var(--maztv-coral-dark) !important; }
-    #plans [class*="bg-cyan-500"], #plans [class*="bg-blue-500"], #plans [class*="bg-purple-500"],
-    #plans [class*="bg-gradient-to-r"] { background: #e9e0d2 !important; background-image: none !important; }
-    #plans #tier-bronze, #plans #tier-silver, #plans #tier-gold { background: #f8f5ee !important; border-color: var(--maztv-line) !important; }
-    #plans #tier-silver { border: 2px solid var(--maztv-coral) !important; }
-    #plans #popular-badge { background: var(--maztv-coral) !important; color: #fff !important; }
-    #plans .text-emerald-400, #plans .text-emerald-300 { color: #426b52 !important; }
-    #plans .bg-emerald-500\/10 { background: #e5eee5 !important; }
-    #plans select { background: #fff !important; color: var(--maztv-ink) !important; border-color: #c9c1b4 !important; min-height: 50px; }
-    #plans button[id^="term-"] { background: #e9e3d9 !important; color: var(--maztv-ink) !important; }
-    #plans button[id^="term-"].bg-cyan-500 { background: var(--maztv-coral) !important; color: #fff !important; }
-    #plans #summary-tier-name { color: var(--maztv-coral-dark) !important; }
-    footer { background: var(--maztv-ink) !important; color: #fff !important; }
-    footer .text-white, footer [class*="text-gray-"] { color: #fff !important; }
-    button, a[href] { min-height: 44px; }
-    @media (max-width: 640px) {
-      html { font-size: 17px; }
-      #hero-art img { height: 14rem; }
-      #hero-intro { margin-top: -1.5rem; padding: 1.5rem 1rem; }
-      #hero-title { font-size: 2.15rem; line-height: 1.08; }
+    html { font-size:19px; scroll-behavior:smooth; }
+    body { background:var(--maztv-cream) !important; color:var(--maztv-ink) !important; line-height:1.65; }
+    header { background:var(--maztv-ink) !important; border-color:#52616b !important; box-shadow:0 3px 16px rgba(20,31,40,.16); }
+    header .text-white, header [class*="text-gray-"] { color:#fff !important; }
+    .maztv-header-inner { flex-wrap:nowrap; }
+    #language-toggle { background:#405362 !important; color:#fff !important; border-color:#82909a !important; }
+    #whatsapp-label { color:#bcebd0 !important; }
+    main { color:var(--maztv-ink); padding-top:1.5rem !important; }
+    .maztv-kicker { background:#435563 !important; color:#fff !important; border:1px solid #667783 !important; border-radius:999px; }
+    .maztv-kicker .text-gray-600 { color:#e1d3b9 !important; }
+    .maztv-accent { color:var(--maztv-coral) !important; }
+    #hero-art { border:0 !important; background:var(--maztv-ink) !important; box-shadow:0 18px 40px rgba(38,52,66,.2); }
+    #hero-art img { height:19rem; object-position:center 42%; filter:saturate(1.08) contrast(1.04); }
+    #hero-intro { position:relative; z-index:2; width:min(94%,900px); max-width:100% !important; margin:-1.5rem auto 3.5rem; padding:2rem 1.4rem; background:var(--maztv-ink) !important; color:#fff; border:1px solid #52616b; border-radius:24px; box-shadow:0 16px 34px rgba(38,52,66,.18); }
+    #hero-intro #hero-title { color:#fff !important; font-size:clamp(2.25rem,7vw,4rem) !important; line-height:1.08 !important; }
+    #hero-intro #hero-copy { color:#e4e7e7 !important; font-size:1.18rem !important; line-height:1.65 !important; }
+    #hero-trial-button,#trial-button,#showcase-cta { background:var(--maztv-coral) !important; background-image:none !important; color:#fff !important; box-shadow:0 7px 18px rgba(168,76,48,.2) !important; }
+    #hero-trial-button:hover,#trial-button:hover,#showcase-cta:hover { background:var(--maztv-coral-dark) !important; }
+    #hero-plans-button { color:#fff !important; border:2px solid #aeb9bd !important; }
+    #hero-plans-button:hover { background:#405362 !important; }
+    #entertainment-showcase { padding:1rem 0 1.5rem; }
+    #showcase-title { color:var(--maztv-ink) !important; font-size:clamp(2rem,6vw,3.2rem) !important; }
+    #showcase-copy { color:var(--maztv-ink-soft) !important; font-size:1.18rem !important; }
+    #entertainment-showcase article { background:var(--maztv-paper) !important; border-color:var(--maztv-line) !important; box-shadow:0 10px 22px rgba(38,52,66,.1); transition:transform .18s ease,box-shadow .18s ease; }
+    #entertainment-showcase article:hover { transform:translateY(-3px); box-shadow:0 14px 28px rgba(38,52,66,.12); }
+    .showcase-art { min-height:190px !important; position:relative; overflow:hidden; }
+    .showcase-live { background:linear-gradient(135deg,#263442 0%,#496879 58%,#c76d50 100%) !important; }
+    .showcase-movies { background:linear-gradient(135deg,#303747 0%,#745a68 58%,#b58d59 100%) !important; }
+    .showcase-sports { background:linear-gradient(135deg,#263c3c 0%,#547264 58%,#b58d59 100%) !important; }
+    #entertainment-showcase article h3 { color:var(--maztv-ink) !important; font-size:1.28rem !important; }
+    #entertainment-showcase article p:not(.text-2xl):not(.text-3xl) { color:var(--maztv-ink-soft) !important; font-size:1.08rem !important; }
+    #plans { background:var(--maztv-ink) !important; border:1px solid #52616b !important; color:#fff !important; box-shadow:0 18px 36px rgba(38,52,66,.18) !important; }
+    #plans h2,#plans h3,#plans .text-white { color:#fff !important; }
+    #plans .text-gray-300,#plans .text-gray-400,#plans .text-gray-500 { color:#d1d8da !important; }
+    #plans #tier-bronze,#plans #tier-silver,#plans #tier-gold { background:#354957 !important; border:1px solid #667783 !important; }
+    #plans #tier-gold { border:2px solid var(--maztv-coral) !important; }
+    #plans #popular-badge { background:var(--maztv-coral) !important; color:#fff !important; }
+    #plans select { background:#f8f3eb !important; color:var(--maztv-ink) !important; border-color:#b8aa97 !important; min-height:50px; font-size:1rem !important; }
+    #plans button[id^="term-"] { background:#405362 !important; color:#fff !important; font-size:1rem !important; }
+    #plans button[id^="term-"].bg-cyan-500 { background:var(--maztv-coral) !important; color:#fff !important; }
+    #plans #summary-tier-name,#plans #summary-total-price { color:#fff !important; }
+    #plans #summary-monthly-rate,#plans #currency-label,#plans #total-order-label { color:#d5dadd !important; }
+    #plans .text-xs,#plans .text-sm { font-size:1rem !important; }
+    #plans .text-\\[11px\\] { font-size:.95rem !important; }
+    #plans .text-emerald-400,#plans .text-emerald-300 { color:#a9d9b8 !important; }
+    #plans .bg-emerald-500\\/10 { background:#385447 !important; }
+    #installation { background:var(--maztv-paper) !important; border-color:var(--maztv-line) !important; color:var(--maztv-ink) !important; box-shadow:0 12px 34px rgba(38,52,66,.08) !important; }
+    #installation .text-white { color:var(--maztv-ink) !important; }
+    #installation .text-gray-300,#installation .text-gray-400,#installation .text-gray-500 { color:var(--maztv-ink-soft) !important; }
+    #installation #install-badge { background:#e5eee5 !important; color:#416a50 !important; border-color:#d8e8dc !important; }
+    #installation #install-help-button { background:var(--maztv-sage) !important; color:#fff !important; }
+    #device-highlights > div { background:var(--maztv-paper) !important; border-color:var(--maztv-line) !important; }
+    #device-highlights h4 { color:var(--maztv-ink) !important; font-size:1.15rem !important; }
+    #device-highlights p { color:var(--maztv-ink-soft) !important; font-size:1.05rem !important; }
+    footer { background:var(--maztv-ink) !important; color:#fff !important; }
+    footer .text-white,footer [class*="text-gray-"] { color:#e7e9e8 !important; }
+    button,a[href] { min-height:44px; }
+    @media(max-width:640px) {
+      html { font-size:19px; }
+      .maztv-header-inner { display:flex !important; flex-wrap:wrap !important; gap:.35rem !important; padding-top:.5rem !important; padding-bottom:.65rem !important; }
+      .maztv-brand { width:100%; justify-content:center; }
+      .maztv-brand a { height:52px !important; }
+      .maztv-brand img { height:50px !important; max-width:54vw !important; }
+      .maztv-header-actions { width:100%; justify-content:center; flex-wrap:wrap; gap:.5rem !important; }
+      #language-toggle,#whatsapp-label { font-size:.78rem !important; }
+      #language-toggle { padding:.48rem .7rem !important; }
+      .maztv-header-actions a { padding:.42rem .7rem !important; font-size:.82rem !important; }
+      main { padding-left:1rem !important; padding-right:1rem !important; }
+      #hero-art { margin-bottom:2rem !important; border-radius:18px !important; }
+      #hero-art img { height:230px !important; }
+      #hero-intro { margin-top:-.5rem !important; margin-bottom:3rem !important; padding:1.65rem 1.1rem !important; }
+      #hero-intro #hero-title { font-size:2.45rem !important; }
+      #hero-intro #hero-copy { font-size:1.12rem !important; }
+      #entertainment-showcase article { margin-bottom:.35rem; }
+      #plans { padding:1.15rem !important; border-radius:20px !important; }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-500 selection:text-black">
   <header style="display:block!important;visibility:visible!important;position:sticky;top:0;z-index:9999;width:100%;min-height:88px;background:#111827;border-bottom:1px solid rgba(255,255,255,.12);" class="border-b border-gray-800/80 bg-gray-900/50 backdrop-blur-md sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-4 min-w-0">
-        <a href="/" aria-label="MazTV home" class="flex items-center shrink-0" style="height:76px;min-width:0;text-decoration:none;" title="MazTV home">
-          <img src="https://cdn.jsdelivr.net/gh/MazTV-MX/Maztv-website@main/mztlogo.png" alt="Mazatlán Media Services logo" style="display:block;height:72px;width:auto;max-width:58vw;object-fit:contain;object-position:left center;" />
+    <div class="maztv-header-inner max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="maztv-brand flex items-center gap-4 min-w-0">
+        <a href="/" aria-label="MazTV home" class="flex items-center shrink-0" style="height:64px;min-width:0;text-decoration:none;" title="MazTV home">
+          <img src="https://cdn.jsdelivr.net/gh/MazTV-MX/Maztv-website@main/mztlogo.png" alt="MazTV" style="display:block;height:60px;width:auto;max-width:58vw;object-fit:contain;object-position:left center;" />
         </a>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="maztv-header-actions flex items-center gap-2 shrink-0">
         <button id="language-toggle" onclick="toggleLanguage()" aria-label="Switch language" class="flex items-center gap-2 text-xs sm:text-sm font-bold bg-gray-800/90 hover:bg-gray-700 border border-gray-700 px-3 py-2 rounded-full transition">
           <span id="flag-current">🇺🇸</span><span id="language-label">EN / USD</span><span class="text-gray-500">↔</span>
         </button>
-        <a href="https://wa.me/526692448788" target="_blank" rel="noopener noreferrer" class="hidden sm:flex text-xs sm:text-sm font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3.5 py-1.5 rounded-full transition items-center space-x-1.5">
+        <a href="https://wa.me/526692448788" target="_blank" rel="noopener noreferrer" class="flex text-sm sm:text-base font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3.5 py-1.5 rounded-full transition items-center space-x-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span id="whatsapp-label">WhatsApp Direct</span>
         </a>
       </div>
@@ -159,8 +210,37 @@
       </div>
     </div>
 
+    <section id="entertainment-showcase" class="mb-16" aria-labelledby="showcase-title">
+      <div class="max-w-3xl mx-auto text-center mb-8 sm:mb-10">
+        <p class="text-sm sm:text-base font-extrabold uppercase tracking-widest mb-3" style="color:var(--maztv-coral)" id="showcase-kicker">A LITTLE SOMETHING FOR EVERY MOOD</p>
+        <h2 id="showcase-title" class="text-3xl sm:text-5xl font-black tracking-tight mb-4" style="color:var(--maztv-ink)">Imagine. Find it. Watch it.</h2>
+        <p id="showcase-copy" class="text-lg sm:text-xl leading-relaxed" style="color:var(--maztv-ink-soft)">Movies? Absolutely. TV shows? Anytime. Sports? Bring it on! Boxing, big games and live TV — on your TV, tablet or phone.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="showcase-card overflow-hidden rounded-2xl border shadow-sm">
+          <div class="showcase-art showcase-live flex flex-col justify-end p-6 sm:p-7" style="min-height:190px">
+            <div class="text-5xl mb-3" aria-hidden="true">📡</div><p class="text-2xl sm:text-3xl font-black text-white">LIVE CHANNELS</p>
+          </div>
+          <div class="p-6"><h3 class="text-xl font-extrabold mb-2" style="color:var(--maztv-ink)" id="showcase-live-title">Your favourites, live.</h3><p class="text-base leading-relaxed" style="color:var(--maztv-ink-soft)" id="showcase-live-copy">Catch the channels and programmes you enjoy as they happen.</p></div>
+        </article>
+        <article class="showcase-card overflow-hidden rounded-2xl border shadow-sm">
+          <div class="showcase-art showcase-movies flex flex-col justify-end p-6 sm:p-7" style="min-height:190px">
+            <div class="text-5xl mb-3" aria-hidden="true">🎬</div><p class="text-2xl sm:text-3xl font-black text-white">MOVIES &amp; SERIES</p>
+          </div>
+          <div class="p-6"><h3 class="text-xl font-extrabold mb-2" style="color:var(--maztv-ink)" id="showcase-movies-title">Something to watch.</h3><p class="text-base leading-relaxed" style="color:var(--maztv-ink-soft)" id="showcase-movies-copy">A library of movies and series, ready whenever you are.</p></div>
+        </article>
+        <article class="showcase-card overflow-hidden rounded-2xl border shadow-sm">
+          <div class="showcase-art showcase-sports flex flex-col justify-end p-6 sm:p-7" style="min-height:190px">
+            <div class="text-5xl mb-3" aria-hidden="true">🏟️</div><p class="text-2xl sm:text-3xl font-black text-white">THE BIG GAMES</p>
+          </div>
+          <div class="p-6"><h3 class="text-xl font-extrabold mb-2" style="color:var(--maztv-ink)" id="showcase-sports-title">Follow the action.</h3><p class="text-base leading-relaxed" style="color:var(--maztv-ink-soft)" id="showcase-sports-copy">Sports and major events, live.</p></div>
+        </article>
+      </div>
+      <div class="text-center mt-8"><a href="#plans" id="showcase-cta" class="inline-flex items-center justify-center rounded-xl px-7 py-4 text-base sm:text-lg font-extrabold text-white shadow-md" style="background:var(--maztv-coral);min-height:54px">Find your MazTV plan →</a></div>
+    </section>
+
     <section id="plans" class="bg-gray-900/80 border border-gray-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden backdrop-blur-xl mb-16">
-      <div class="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <!-- Removed the decorative blur that made the plan panel look faded. -->
       <div class="text-center mb-10">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2" id="builder-title">Design Your Own Plan</h2>
         <p class="text-gray-400 text-sm" id="builder-copy">Select your server performance tier, simultaneous screens, and term length.</p>
@@ -251,7 +331,7 @@
     </section>
 
     <section id="installation" class="bg-gray-900/80 border border-gray-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden backdrop-blur-xl mb-16">
-      <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-500/10 rounded-full hidden pointer-events-none"></div>
       <div class="relative text-center max-w-3xl mx-auto">
         <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-1.5 mb-5 text-xs sm:text-sm font-bold text-emerald-300" id="install-badge">FOR CURRENT CUSTOMERS</div>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3" id="install-title">Device Setup Center</h2>
@@ -261,16 +341,18 @@
       </div>
     </section>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center sm:text-left">
-      <div class="bg-gray-900/40 border border-gray-800/80 p-6 rounded-2xl"><div class="text-cyan-400 text-2xl mb-3">📱</div><h4 class="text-white font-bold mb-1" id="feature-title1">Watch on Compatible Devices</h4><p class="text-xs text-gray-400 leading-relaxed" id="feature-copy1">Watch on compatible Fire TV and Android devices, phones and tablets.</p></div>
-      <div class="bg-gray-900/40 border border-gray-800/80 p-6 rounded-2xl"><div class="text-cyan-400 text-2xl mb-3">🌎</div><h4 class="text-white font-bold mb-1" id="feature-title2">Watch on Supported Devices</h4><p class="text-xs text-gray-400 leading-relaxed" id="feature-copy2">Use your subscription on supported devices at home or while traveling.</p></div>
-      <div class="bg-gray-900/40 border border-gray-800/80 p-6 rounded-2xl"><div class="text-cyan-400 text-2xl mb-3">⚡</div><h4 class="text-white font-bold mb-1" id="feature-title3">Made for Live Entertainment</h4><p class="text-xs text-gray-400 leading-relaxed" id="feature-copy3">Enjoy live television, sports and major events with help from our support team.</p></div>
-    </div>
+    <section id="device-highlights" class="grid grid-cols-1 md:grid-cols-3 gap-5 text-center sm:text-left mb-10">
+      <div class="bg-white border border-gray-200 p-7 rounded-2xl shadow-sm"><div class="text-5xl mb-4" aria-hidden="true">📺</div><h4 class="text-xl text-gray-900 font-extrabold mb-2" id="feature-title1">Fire TV & Fire Stick</h4><p class="text-base text-gray-700 leading-relaxed" id="feature-copy1">Watch MazTV on compatible Amazon Fire TV devices.</p></div>
+      <div class="bg-white border border-gray-200 p-7 rounded-2xl shadow-sm"><div class="text-5xl mb-4" aria-hidden="true">🖥️</div><h4 class="text-xl text-gray-900 font-extrabold mb-2" id="feature-title2">Android TV & Google TV</h4><p class="text-base text-gray-700 leading-relaxed" id="feature-copy2">Use the MazTV app on supported Android and Google TV devices.</p></div>
+      <div class="bg-white border border-gray-200 p-7 rounded-2xl shadow-sm"><div class="text-5xl mb-4" aria-hidden="true">📱</div><h4 class="text-xl text-gray-900 font-extrabold mb-2" id="feature-title3">Phones & Tablets</h4><p class="text-base text-gray-700 leading-relaxed" id="feature-copy3">Enjoy MazTV on compatible Android phones and tablets.</p></div>
+    </section>
   </main>
+
+  <a href="https://wa.me/526692448788" target="_blank" rel="noopener noreferrer" aria-label="Contact MazTV on WhatsApp" class="fixed bottom-5 right-5 z-[10000] inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-4 text-base font-extrabold text-white shadow-xl hover:bg-emerald-700" style="min-height:56px;">WhatsApp · Contact Us</a>
 
   <footer class="border-t border-gray-800/80 bg-gray-900/30 py-8 text-center text-xs text-gray-500">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div><p class="font-bold text-gray-400">MazTV — Powered by Mazatlan Media Services</p><p class="text-[11px] text-gray-600 mt-0.5">Tellería, Mazatlán, Sinaloa, Mexico</p></div>
+      <div><p class="font-bold text-gray-400">MazTV — Powered by Mazatlan Media Services</p><p class="text-sm text-gray-300 mt-1">Live TV, movies, series & sports.</p><a class="inline-flex mt-3 text-base font-bold text-emerald-300 underline" href="https://wa.me/526692448788" target="_blank" rel="noopener noreferrer">Contact us on WhatsApp</a></div>
       <p>&copy; 2026 MazTV. All rights reserved.</p>
     </div>
   </footer>
@@ -336,11 +418,18 @@
         goldFeature1: '<strong>Our recommended entertainment plan</strong>', goldFeature2: 'Expanded entertainment selection', goldFeature3: 'All Movies & Catch-Up TV',
         goldNote: 'Best for multi-room & global power users.',
         summary: 'Configured Summary', total: 'Total Order', trial: 'START MY 24-HOUR FREE TRIAL →',
-        screen: 'Screen', screens: 'Screens', screenIncluded: 'Included', month: 'Month', months: 'Months', monthly: 'month equivalent',
+        screen: 'Screen', screens: 'Screens', screenIncluded: 'Included', screenIncludedBadge: '1 Screen Included', month: 'Month', months: 'Months', monthly: 'month equivalent',
         save3: 'SAVE WITH 3 MONTHS', save6: 'SAVE WITH 6 MONTHS', save12: 'BEST VALUE WITH 12 MONTHS',
-        featureTitle1: 'Watch on Compatible Devices', featureCopy1: 'Watch on compatible Fire TV and Android devices, phones and tablets.',
-        featureTitle2: 'Watch on Supported Devices', featureCopy2: 'Use your subscription on supported devices at home or while traveling.',
-        featureTitle3: 'Made for Live Entertainment', featureCopy3: 'Enjoy live television, sports and major events with help from our support team.'
+        showcaseKicker: 'YOUR ENTERTAINMENT, ALL IN ONE PLACE',
+        showcaseTitle: 'Imagine. Find it. Watch it.',
+        showcaseCopy: 'Movies? Absolutely. TV shows? Anytime. Sports? Bring it on! Boxing, big games and live TV — on your TV, tablet or phone.',
+        showcaseLiveTitle: 'Your favourites, live.', showcaseLiveCopy: 'Catch the channels and programmes you enjoy as they happen.',
+        showcaseMoviesTitle: 'Something to watch.', showcaseMoviesCopy: 'A library of movies and series, ready whenever you are.',
+        showcaseSportsTitle: 'Follow the action.', showcaseSportsCopy: 'Sports and major events, live.',
+        showcaseCta: 'Find your MazTV plan →',
+        featureTitle1: 'Fire TV & Fire Stick', featureCopy1: 'Watch MazTV on compatible Amazon Fire TV devices.',
+        featureTitle2: 'Android TV & Google TV', featureCopy2: 'Use the MazTV app on supported Android and Google TV devices.',
+        featureTitle3: 'Phones & Tablets', featureCopy3: 'Enjoy MazTV on compatible Android phones and tablets.'
       },
       es: {
         pageTitle: 'MazTV — TV en Vivo, Películas, Series y Deportes',
@@ -370,11 +459,18 @@
         goldFeature1: '<strong>Nuestro plan de entretenimiento recomendado</strong>', goldFeature2: 'Más opciones de entretenimiento', goldFeature3: 'Películas, series y opciones de catch-up',
         goldNote: 'Ideal para varias habitaciones y usuarios intensivos.',
         summary: 'Resumen Configurado', total: 'Total del Pedido', trial: 'INICIAR MI PRUEBA GRATIS DE 24 HORAS →',
-        screen: 'Pantalla', screens: 'Pantallas', screenIncluded: 'Incluida', month: 'Mes', months: 'Meses', monthly: 'equivalente mensual',
+        screen: 'Pantalla', screens: 'Pantallas', screenIncluded: 'Incluida', screenIncludedBadge: '1 Pantalla Incluida', month: 'Mes', months: 'Meses', monthly: 'equivalente mensual',
         save3: 'AHORRA CON 3 MESES', save6: 'AHORRA CON 6 MESES', save12: 'MEJOR VALOR CON 12 MESES',
-        featureTitle1: 'Mira en Dispositivos Compatibles', featureCopy1: 'Mira en dispositivos Fire TV y Android compatibles, teléfonos y tabletas.',
-        featureTitle2: 'FIRE TV • ANDROID • MÓVIL', featureCopy2: 'Usa tu suscripción en dispositivos compatibles, en casa o durante tus viajes.',
-        featureTitle3: 'Entretenimiento En Vivo', featureCopy3: 'Disfruta televisión en vivo, deportes y grandes eventos con el apoyo de nuestro equipo.'
+        showcaseKicker: 'TU ENTRETENIMIENTO, TODO EN UN SOLO LUGAR',
+        showcaseTitle: 'Imagina. Encuentra. Disfruta.',
+        showcaseCopy: '¿Películas? ¡Por supuesto! ¿Series? Cuando quieras. ¿Deportes? ¡Claro que sí! Boxeo, grandes partidos y televisión en vivo, en tu tele, tableta o celular.',
+        showcaseLiveTitle: 'Tus favoritos, en vivo.', showcaseLiveCopy: 'Disfruta tus canales y programas favoritos mientras suceden.',
+        showcaseMoviesTitle: 'Algo para disfrutar.', showcaseMoviesCopy: 'Una biblioteca de películas y series, cuando quieras.',
+        showcaseSportsTitle: 'Sigue toda la acción.', showcaseSportsCopy: 'Deportes y grandes eventos en vivo.',
+        showcaseCta: 'Encuentra tu plan MazTV →',
+        featureTitle1: 'Fire TV y Fire Stick', featureCopy1: 'Mira MazTV en dispositivos Amazon Fire TV compatibles.',
+        featureTitle2: 'Android TV y Google TV', featureCopy2: 'Usa la app de MazTV en dispositivos Android TV y Google TV compatibles.',
+        featureTitle3: 'Teléfonos y tabletas', featureCopy3: 'Disfruta MazTV en teléfonos y tabletas Android compatibles.'
       }
     };
 
@@ -505,6 +601,17 @@
       document.getElementById('silver-level').textContent = x.silverLevel;
       document.getElementById('gold-level').textContent = x.goldLevel;
       document.getElementById('popular-badge').textContent = x.popular;
+      ['bronze','silver','gold'].forEach(tier => {
+        const screenBadge = document.getElementById(tier+'-screen-label');
+        if (screenBadge) screenBadge.textContent = x.screenIncludedBadge;
+      });
+      const savingsBadge = document.getElementById('savings-badge');
+      if (savingsBadge && currentTerm > 1) {
+        savingsBadge.textContent = x['save'+currentTerm];
+        savingsBadge.classList.remove('hidden');
+      } else if (savingsBadge) {
+        savingsBadge.classList.add('hidden');
+      }
       document.getElementById('bronze-feature1').textContent = x.bronzeFeature1;
       document.getElementById('bronze-feature2').textContent = x.bronzeFeature2;
       document.getElementById('bronze-feature3').textContent = x.bronzeFeature3;
@@ -521,6 +628,16 @@
       document.getElementById('currency-label').textContent = getPrices().currency;
       document.getElementById('cad-note').textContent = currencyMode === 'CAD' ? 'Approximate CAD pricing; final exchange rate may vary.' : '';
       document.getElementById('trial-button').textContent = x.trial;
+      document.getElementById('showcase-kicker').textContent = x.showcaseKicker;
+      document.getElementById('showcase-title').textContent = x.showcaseTitle;
+      document.getElementById('showcase-copy').textContent = x.showcaseCopy;
+      document.getElementById('showcase-live-title').textContent = x.showcaseLiveTitle;
+      document.getElementById('showcase-live-copy').textContent = x.showcaseLiveCopy;
+      document.getElementById('showcase-movies-title').textContent = x.showcaseMoviesTitle;
+      document.getElementById('showcase-movies-copy').textContent = x.showcaseMoviesCopy;
+      document.getElementById('showcase-sports-title').textContent = x.showcaseSportsTitle;
+      document.getElementById('showcase-sports-copy').textContent = x.showcaseSportsCopy;
+      document.getElementById('showcase-cta').textContent = x.showcaseCta;
       document.getElementById('feature-title1').textContent = x.featureTitle1;
       document.getElementById('feature-copy1').textContent = x.featureCopy1;
       document.getElementById('feature-title2').textContent = x.featureTitle2;
