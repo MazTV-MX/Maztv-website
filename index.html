@@ -15,24 +15,56 @@
     .install-card summary::-webkit-details-marker { display: none; }
     .install-card[open] .install-chevron { transform: rotate(180deg); }
 
-    /* MazTV light refresh: brighter surfaces, stronger contrast and easier reading. */
+    /* MazTV balanced entertainment theme: warm surfaces, deep readable type, confident accents. */
+    :root {
+      --maztv-ink: #263442;
+      --maztv-ink-soft: #435363;
+      --maztv-cream: #f3efe7;
+      --maztv-paper: #fffdf8;
+      --maztv-line: #ded8cd;
+      --maztv-coral: #c85f3d;
+      --maztv-coral-dark: #a94c30;
+      --maztv-gold: #b99555;
+      --maztv-sage: #647b6d;
+    }
     html { font-size: 18px; scroll-behavior: smooth; }
-    body { background: #f3f6fb !important; color: #172033 !important; line-height: 1.65; }
-    header { background: rgba(255,255,255,.96) !important; border-color: #dbe3ed !important; box-shadow: 0 2px 12px rgba(15,23,42,.06); }
-    [class*="bg-gray-950"], [class*="bg-gray-900"], [class*="bg-gray-800"] { background-color: #ffffff !important; }
-    [class*="bg-gray-700"] { background-color: #edf2f7 !important; }
-    [class*="border-gray-800"], [class*="border-gray-700"], [class*="border-gray-600"] { border-color: #d7e0eb !important; }
-    .text-white, [class~="text-gray-100"], [class~="text-gray-200"], [class~="text-gray-300"] { color: #172033 !important; }
-    [class~="text-gray-400"], [class~="text-gray-500"], [class~="text-gray-600"] { color: #526174 !important; }
-    [class*="hover:text-white"]:hover { color: #087e9b !important; }
-    select, button { font: inherit; }
-    select { background-color: #fff !important; color: #172033 !important; border-color: #cbd5e1 !important; min-height: 48px; }
+    body { background: var(--maztv-cream) !important; color: var(--maztv-ink) !important; line-height: 1.65; }
+    header { background: var(--maztv-ink) !important; border-color: #40505e !important; box-shadow: 0 3px 16px rgba(20,31,40,.16); }
+    header .text-white, header [class*="text-gray-"] { color: #fff !important; }
+    #language-toggle { background: #354656 !important; color: #fff !important; border-color: #687784 !important; }
+    #whatsapp-label { color: #a7e6c1 !important; }
+    main { color: var(--maztv-ink); }
+    .maztv-kicker { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; background: #e8dfd0; border: 1px solid #d8c9b2; color: var(--maztv-ink); border-radius: 999px; padding: .45rem 1rem; margin-bottom: 1.1rem; font-size: .78rem; font-weight: 800; letter-spacing: .04em; }
+    .maztv-accent { color: var(--maztv-coral); }
+    #hero-title { color: var(--maztv-ink) !important; line-height: 1.08; }
+    #hero-copy { color: var(--maztv-ink-soft) !important; }
+    #hero-trial-button, #trial-button { background: var(--maztv-coral) !important; background-image: none !important; color: #fff !important; box-shadow: 0 7px 18px rgba(168,76,48,.2) !important; }
+    #hero-trial-button:hover, #trial-button:hover { background: var(--maztv-coral-dark) !important; }
+    #hero-plans-button { background: transparent !important; border: 2px solid var(--maztv-ink) !important; color: var(--maztv-ink) !important; }
+    #hero-plans-button:hover { background: #e8dfd0 !important; border-color: var(--maztv-coral) !important; }
+    #plans, #installation { background: var(--maztv-paper) !important; border-color: var(--maztv-line) !important; box-shadow: 0 12px 34px rgba(38,52,66,.08); }
+    #plans .text-white, #installation .text-white { color: var(--maztv-ink) !important; }
+    #plans [class~="text-gray-300"], #plans [class~="text-gray-400"], #plans [class~="text-gray-500"],
+    #installation [class~="text-gray-300"], #installation [class~="text-gray-400"], #installation [class~="text-gray-500"] { color: #53616d !important; }
+    #plans .text-cyan-300, #plans .text-cyan-400, #plans .text-cyan-500 { color: var(--maztv-coral-dark) !important; }
+    #plans [class*="bg-cyan-500"], #plans [class*="bg-gradient-to-r"] { background: #e9e0d2 !important; background-image: none !important; }
+    #plans #tier-bronze, #plans #tier-silver, #plans #tier-gold { background: #f8f5ee !important; border-color: var(--maztv-line) !important; }
+    #plans #tier-silver { border: 2px solid var(--maztv-coral) !important; }
+    #plans #popular-badge { background: var(--maztv-coral) !important; color: #fff !important; }
+    #plans .text-emerald-400, #plans .text-emerald-300 { color: #426b52 !important; }
+    #plans .bg-emerald-500\/10 { background: #e5eee5 !important; }
+    #plans select { background: #fff !important; color: var(--maztv-ink) !important; border-color: #c9c1b4 !important; min-height: 50px; }
+    #plans button[id^="term-"] { background: #e9e3d9 !important; color: var(--maztv-ink) !important; }
+    #plans button[id^="term-"].bg-cyan-500 { background: var(--maztv-coral) !important; color: #fff !important; }
+    #plans #summary-tier-name { color: var(--maztv-coral-dark) !important; }
+    footer { background: var(--maztv-ink) !important; color: #fff !important; }
+    footer .text-white, footer [class*="text-gray-"] { color: #fff !important; }
     button, a[href] { min-height: 44px; }
-    #plans, #installation { background: #fff !important; border-color: #dbe3ed !important; box-shadow: 0 12px 36px rgba(15,23,42,.07); }
-    #tier-bronze, #tier-silver, #tier-gold { background: #f8fafc !important; }
-    #tier-silver { border-color: #0891b2 !important; }
-    footer { background: #fff !important; border-color: #dbe3ed !important; }
-    @media (max-width: 640px) { html { font-size: 17px; } main { padding-top: 1.25rem; } }
+    @media (max-width: 640px) {
+      html { font-size: 17px; }
+      main { padding-top: 1.25rem; }
+      #hero-title { font-size: 2.25rem; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-500 selection:text-black">
@@ -62,11 +94,11 @@
     </section>
 
     <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-      <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 border border-cyan-500/20 rounded-full px-4 py-1.5 mb-6 text-xs sm:text-sm font-medium text-cyan-300">
+      <div class="maztv-kicker">
         <span id="server-badge">⚡ UPGRADED HIGH-SPEED SERVERS</span><span class="text-gray-600">•</span><span id="global-badge">Works Globally Anywhere</span>
       </div>
-      <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white mb-4 leading-none" id="hero-title">Live TV, Movies &amp; Shows <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Your Way</span></h1>
-      <p class="text-gray-300 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto" id="hero-copy">Thousands of live TV channels, movies, and shows on the devices you already own.</p>
+      <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white mb-4 leading-none" id="hero-title">Live TV, Movies, Series &amp; Sports <span class="maztv-accent">All in One Place.</span></h1>
+      <p class="text-gray-300 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto" id="hero-copy">Enjoy live channels, movies and TV series on demand, plus sports and big events — on your Fire TV, Android device, phone or tablet.</p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-7">
         <a href="#plans" class="w-full sm:w-auto inline-flex items-center justify-center bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 text-sm" id="hero-trial-button">VIEW FREE TRIAL OPTIONS →</a>
         <a href="#plans" class="w-full sm:w-auto inline-flex items-center justify-center border border-gray-700 hover:border-cyan-500/60 text-white font-bold px-7 py-4 rounded-xl transition text-sm" id="hero-plans-button">VIEW PLANS &amp; PRICES</a>
@@ -221,14 +253,14 @@
 
     const text = {
       en: {
-        pageTitle: 'MazTV — Imagine. Find it. Watch it.',
+        pageTitle: 'MazTV — Live TV, Movies, Series & Sports',
         whatsapp: 'WhatsApp Direct',
         serverBadge: '⚡ UPGRADED HIGH-SPEED SERVERS',
         globalBadge: 'Works Globally Anywhere',
-        heroTitle: 'Imagine. <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Find it. Watch it.</span>',
-        heroCopy: 'Movies? Absolutely. TV shows? Anytime. Sports? Bring it on! Boxing, big games and live TV — on your TV, tablet or phone.',
+        heroTitle: 'Live TV, Movies, Series &amp; Sports <span class="maztv-accent">All in One Place.</span>',
+        heroCopy: 'Enjoy live channels, movies and TV series on demand, plus sports and big events — on your Fire TV, Android device, phone or tablet.',
         heroTrial: 'DISCOVER MAZTV →',
-        heroPlans: 'LET’S GET YOU WATCHING',
+        heroPlans: 'HOW IT WORKS',
         trialBadge: '24-Hour Free Trial',
         allPlansLabel: 'ALL PLANS INCLUDE',
         allPlansSports: 'All sports',
@@ -256,14 +288,14 @@
         featureTitle3: 'Anti-Buffering Tech', featureCopy3: 'Dedicated high-speed server infrastructure tuned specifically for live sports events.'
       },
       es: {
-        pageTitle: 'MazTV — Imagina. Encuentra. Disfruta.',
+        pageTitle: 'MazTV — TV en Vivo, Películas, Series y Deportes',
         whatsapp: 'WhatsApp Directo',
         serverBadge: '⚡ SERVIDORES DE ALTA VELOCIDAD MEJORADOS',
         globalBadge: 'Funciona En Todo El Mundo',
-        heroTitle: 'Imagina. <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Encuentra. Disfruta.</span>',
-        heroCopy: '¿Películas? ¡Claro! ¿Series? Cuando quieras. ¿Deportes? ¡Que comience el juego! Boxeo, grandes partidos y TV en vivo, en tu tele, tableta o celular.',
+        heroTitle: 'TV en Vivo, Películas, Series y Deportes <span class="maztv-accent">Todo en un Solo Lugar.</span>',
+        heroCopy: 'Disfruta canales en vivo, películas y series bajo demanda, además de deportes y grandes eventos, en Fire TV, Android, celular o tableta.',
         heroTrial: 'DESCUBRE MAZTV →',
-        heroPlans: '¡VAMOS A VER!',
+        heroPlans: 'CÓMO FUNCIONA',
         allPlansLabel: 'TODOS LOS PLANES INCLUYEN',
         allPlansSports: 'Todos los deportes',
         allPlansMovies: 'Todas las películas, incluso películas que todavía están en cines',
