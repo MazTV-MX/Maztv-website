@@ -27,7 +27,7 @@
       --maztv-gold: #b99555;
       --maztv-sage: #647b6d;
     }
-    html { font-size: 18px; scroll-behavior: smooth; }
+    html { font-size: 19px; scroll-behavior: smooth; }
     body { background: var(--maztv-cream) !important; color: var(--maztv-ink) !important; line-height: 1.65; }
     header { background: var(--maztv-ink) !important; border-color: #40505e !important; box-shadow: 0 3px 16px rgba(20,31,40,.16); }
     header .text-white, header [class*="text-gray-"] { color: #fff !important; }
@@ -57,11 +57,20 @@
     #plans button[id^="term-"] { background: #e9e3d9 !important; color: var(--maztv-ink) !important; }
     #plans button[id^="term-"].bg-cyan-500 { background: var(--maztv-coral) !important; color: #fff !important; }
     #plans #summary-tier-name { color: var(--maztv-coral-dark) !important; }
+    #plans .border-t.border-gray-800 { border-color: var(--maztv-line) !important; }
+    #plans .text-right { color: var(--maztv-ink) !important; }
+    #plans #summary-total-price { color: var(--maztv-ink) !important; }
+    #plans #summary-monthly-rate, #plans #currency-label, #plans #total-order-label { color: #435363 !important; }
+    #plans .text-xs, #plans .text-sm { font-size: max(1rem, 1em) !important; }
+    #plans .text-\\[11px\\] { font-size: .9rem !important; }
+    #device-highlights h4 { color: var(--maztv-ink) !important; }
+    #device-highlights p { color: var(--maztv-ink-soft) !important; font-size: 1rem !important; }
+    #device-highlights > div { background: var(--maztv-paper) !important; border-color: var(--maztv-line) !important; }
     footer { background: var(--maztv-ink) !important; color: #fff !important; }
     footer .text-white, footer [class*="text-gray-"] { color: #fff !important; }
     button, a[href] { min-height: 44px; }
     @media (max-width: 640px) {
-      html { font-size: 17px; }
+      html { font-size: 18px; }
       main { padding-top: 1.25rem; }
       #hero-title { font-size: 2.25rem; }
     }
@@ -133,7 +142,7 @@
         <button id="language-toggle" onclick="toggleLanguage()" aria-label="Switch language" class="flex items-center gap-2 text-xs sm:text-sm font-bold bg-gray-800/90 hover:bg-gray-700 border border-gray-700 px-3 py-2 rounded-full transition">
           <span id="flag-current">🇺🇸</span><span id="language-label">EN / USD</span><span class="text-gray-500">↔</span>
         </button>
-        <a href="https://wa.me/526692448788" target="_blank" rel="noopener noreferrer" class="hidden sm:flex text-xs sm:text-sm font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3.5 py-1.5 rounded-full transition items-center space-x-1.5">
+        <a href="https://wa.me/526692448788" target="_blank" rel="noopener noreferrer" class="flex text-sm sm:text-base font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3.5 py-1.5 rounded-full transition items-center space-x-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span id="whatsapp-label">WhatsApp Direct</span>
         </a>
       </div>
@@ -160,7 +169,7 @@
     </div>
 
     <section id="plans" class="bg-gray-900/80 border border-gray-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden backdrop-blur-xl mb-16">
-      <div class="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <!-- Removed the decorative blur that made the plan panel look faded. -->
       <div class="text-center mb-10">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2" id="builder-title">Design Your Own Plan</h2>
         <p class="text-gray-400 text-sm" id="builder-copy">Select your server performance tier, simultaneous screens, and term length.</p>
@@ -261,16 +270,16 @@
       </div>
     </section>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center sm:text-left">
-      <div class="bg-gray-900/40 border border-gray-800/80 p-6 rounded-2xl"><div class="text-cyan-400 text-2xl mb-3">📱</div><h4 class="text-white font-bold mb-1" id="feature-title1">Watch on Compatible Devices</h4><p class="text-xs text-gray-400 leading-relaxed" id="feature-copy1">Watch on compatible Fire TV and Android devices, phones and tablets.</p></div>
-      <div class="bg-gray-900/40 border border-gray-800/80 p-6 rounded-2xl"><div class="text-cyan-400 text-2xl mb-3">🌎</div><h4 class="text-white font-bold mb-1" id="feature-title2">Watch on Supported Devices</h4><p class="text-xs text-gray-400 leading-relaxed" id="feature-copy2">Use your subscription on supported devices at home or while traveling.</p></div>
-      <div class="bg-gray-900/40 border border-gray-800/80 p-6 rounded-2xl"><div class="text-cyan-400 text-2xl mb-3">⚡</div><h4 class="text-white font-bold mb-1" id="feature-title3">Made for Live Entertainment</h4><p class="text-xs text-gray-400 leading-relaxed" id="feature-copy3">Enjoy live television, sports and major events with help from our support team.</p></div>
-    </div>
+    <section id="device-highlights" class="grid grid-cols-1 md:grid-cols-3 gap-5 text-center sm:text-left mb-10">
+      <div class="bg-white border border-gray-200 p-7 rounded-2xl shadow-sm"><div class="text-5xl mb-4" aria-hidden="true">📺</div><h4 class="text-xl text-gray-900 font-extrabold mb-2" id="feature-title1">Fire TV & Fire Stick</h4><p class="text-base text-gray-700 leading-relaxed" id="feature-copy1">Watch MazTV on compatible Amazon Fire TV devices.</p></div>
+      <div class="bg-white border border-gray-200 p-7 rounded-2xl shadow-sm"><div class="text-5xl mb-4" aria-hidden="true">🖥️</div><h4 class="text-xl text-gray-900 font-extrabold mb-2" id="feature-title2">Android TV & Google TV</h4><p class="text-base text-gray-700 leading-relaxed" id="feature-copy2">Use the MazTV app on supported Android and Google TV devices.</p></div>
+      <div class="bg-white border border-gray-200 p-7 rounded-2xl shadow-sm"><div class="text-5xl mb-4" aria-hidden="true">📱</div><h4 class="text-xl text-gray-900 font-extrabold mb-2" id="feature-title3">Phones & Tablets</h4><p class="text-base text-gray-700 leading-relaxed" id="feature-copy3">Enjoy MazTV on compatible Android phones and tablets.</p></div>
+    </section>
   </main>
 
   <footer class="border-t border-gray-800/80 bg-gray-900/30 py-8 text-center text-xs text-gray-500">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div><p class="font-bold text-gray-400">MazTV — Powered by Mazatlan Media Services</p><p class="text-[11px] text-gray-600 mt-0.5">Tellería, Mazatlán, Sinaloa, Mexico</p></div>
+      <div><p class="font-bold text-gray-400">MazTV — Powered by Mazatlan Media Services</p><p class="text-sm text-gray-300 mt-1">Live TV, movies, series & sports.</p><a class="inline-flex mt-3 text-base font-bold text-emerald-300 underline" href="https://wa.me/526692448788" target="_blank" rel="noopener noreferrer">Contact us on WhatsApp</a></div>
       <p>&copy; 2026 MazTV. All rights reserved.</p>
     </div>
   </footer>
@@ -338,9 +347,9 @@
         summary: 'Configured Summary', total: 'Total Order', trial: 'START MY 24-HOUR FREE TRIAL →',
         screen: 'Screen', screens: 'Screens', screenIncluded: 'Included', month: 'Month', months: 'Months', monthly: 'month equivalent',
         save3: 'SAVE WITH 3 MONTHS', save6: 'SAVE WITH 6 MONTHS', save12: 'BEST VALUE WITH 12 MONTHS',
-        featureTitle1: 'Watch on Compatible Devices', featureCopy1: 'Watch on compatible Fire TV and Android devices, phones and tablets.',
-        featureTitle2: 'Watch on Supported Devices', featureCopy2: 'Use your subscription on supported devices at home or while traveling.',
-        featureTitle3: 'Made for Live Entertainment', featureCopy3: 'Enjoy live television, sports and major events with help from our support team.'
+        featureTitle1: 'Fire TV & Fire Stick', featureCopy1: 'Watch MazTV on compatible Amazon Fire TV devices.',
+        featureTitle2: 'Android TV & Google TV', featureCopy2: 'Use the MazTV app on supported Android and Google TV devices.',
+        featureTitle3: 'Phones & Tablets', featureCopy3: 'Enjoy MazTV on compatible Android phones and tablets.'
       },
       es: {
         pageTitle: 'MazTV — TV en Vivo, Películas, Series y Deportes',
