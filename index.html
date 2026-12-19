@@ -344,7 +344,29 @@
         const usd = prices.en;
         const convert = value => Number((value * cadRate).toFixed(2));
         return {
-          currency: 'CAD', symbol: 'CA
+          currency: 'CAD', symbol: 'CA\\u0024',
+          base: Object.fromEntries(Object.entries(usd.base).map(([tier, terms]) => [tier, Object.fromEntries(Object.entries(terms).map(([term, value]) => [term, convert(value)]))])),
+          addOn: Object.fromEntries(Object.entries(usd.addOn).map(([term, value]) => [term, convert(value)]))
+        };
+      }
+      return currencyMode === 'MXN' ? prices.es : prices.en;
+    }
+    function money(value) { return getPrices().symbol + Number(value).toFixed(2); }
+
+    async function refreshCadRate() {
+      try {
+        const response = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Exchange-rate request failed');
+        const data = await response.json();
+        const rate = Number(data?.rates?.CAD);
+        if (data?.result === 'success' && Number.isFinite(rate) && rate > 0) {
+          cadRate = rate;
+          if (currencyMode === 'CAD') updateCalculator();
+        }
+      } catch (error) {
+        console.warn('MazTV: using the approximate CAD fallback rate.', error);
+      }
+    }
 
     function toggleLanguage() {
       currencyMode = currencyMode === 'USD' ? 'MXN' : currencyMode === 'MXN' ? 'CAD' : 'USD';
