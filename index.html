@@ -329,7 +329,7 @@
       const usd=prices.en,convert=value=>Math.round(value*rate*100)/100;
       ['bronze','silver','gold'].forEach(tier=>Object.keys(usd.base[tier]).forEach(term=>{prices.ca.base[tier][term]=convert(usd.base[tier][term]);}));
       Object.keys(usd.addOn).forEach(term=>{prices.ca.addOn[term]=convert(usd.addOn[term]);});
-      if(language==='ca'){renderLanguage();updateCalculator();}
+      if(language==='ca'){renderLanguage();refreshScreenOptions();updateCalculator();}
     }
     async function refreshCanadianRate(){
       try{const response=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});if(!response.ok)throw new Error('Rate request failed');
