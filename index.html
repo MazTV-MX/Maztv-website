@@ -471,7 +471,7 @@
       const extraScreens=Math.max(0,currentScreens-1);
       const totalPrice=basePrice+(extraScreens*p.addOn[currentTerm]);
       const monthlyRate=(totalPrice/currentTerm).toFixed(2);
-      document.getElementById('summary-tier-name').textContent=text[language][currentTier+'Name']+(language==='en'?' Tier':'');
+      document.getElementById('summary-tier-name').textContent=text[language][currentTier+'Name']+(language!=='es'?' Tier':'');
       document.getElementById('summary-screens').textContent=currentScreens+' '+(currentScreens>1?t('screens'):t('screen'));
       document.getElementById('summary-term').textContent=currentTerm+' '+(currentTerm>1?t('months'):t('month'));
       document.getElementById('summary-monthly-rate').textContent=money(monthlyRate)+' / '+t('monthly');
@@ -489,7 +489,7 @@
       const trialHours = getTrialHours(currentTier);
       const adultContent = document.getElementById('adult-select').value === 'yes';
       const adultText = language !== 'es' ? (adultContent ? 'Yes' : 'No') : (adultContent ? 'Sí' : 'No');
-      const message=language==='en'
+      const message=language!=='es'
         ? 'Hi MazTV! I’m interested in getting started with the '+trialHours+'-hour free trial.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Adult content: '+adultText+'\n• Screens: '+currentScreens+'\n• Selected term: '+currentTerm+' month(s)\n• Plan price: '+price+'\n\nPlease send me the details to activate my trial.'
         : 'Hola MazTV! Me interesa comenzar con la prueba gratis de '+trialHours+' horas.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Contenido para adultos: '+adultText+'\n• Pantallas: '+currentScreens+'\n• Duración seleccionada: '+currentTerm+' mes(es)\n• Precio del plan: '+price+'\n\nPor favor envíenme los detalles para activar mi prueba.';
       window.open('https://wa.me/526692448788?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
