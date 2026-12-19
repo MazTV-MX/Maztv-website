@@ -65,6 +65,60 @@
       main { padding-top: 1.25rem; }
       #hero-title { font-size: 2.25rem; }
     }
+
+    /* Unified MazTV visual system: warm, confident, readable, and consistent. */
+    :root {
+      --maztv-ink: #263442;
+      --maztv-ink-soft: #435363;
+      --maztv-cream: #f3efe7;
+      --maztv-paper: #fffdf8;
+      --maztv-line: #ded8cd;
+      --maztv-coral: #c85f3d;
+      --maztv-coral-dark: #a94c30;
+      --maztv-gold: #b99555;
+      --maztv-sage: #647b6d;
+    }
+    body { background: var(--maztv-cream) !important; color: var(--maztv-ink) !important; }
+    header { background: var(--maztv-ink) !important; border-color: #40505e !important; }
+    header .text-white, header [class*="text-gray-"] { color: #fff !important; }
+    #language-toggle { background: #354656 !important; color: #fff !important; border-color: #687784 !important; }
+    #hero-art { border: 0 !important; background: var(--maztv-ink) !important; box-shadow: 0 14px 32px rgba(38,52,66,.16); }
+    #hero-art img { height: 19rem; object-position: center 42%; }
+    #hero-intro { position: relative; z-index: 2; width: min(94%, 900px); margin: -2.8rem auto 3.5rem; padding: 2rem 1.5rem; background: var(--maztv-paper); border: 1px solid var(--maztv-line); border-radius: 1.5rem; box-shadow: 0 14px 34px rgba(38,52,66,.10); }
+    .maztv-kicker { background: #e8dfd0 !important; border-color: #d8c9b2 !important; color: var(--maztv-ink) !important; }
+    .maztv-accent { color: var(--maztv-coral) !important; }
+    #hero-title { color: var(--maztv-ink) !important; }
+    #hero-copy { color: var(--maztv-ink-soft) !important; }
+    #hero-trial-button, #trial-button { background: var(--maztv-coral) !important; background-image: none !important; color: #fff !important; box-shadow: 0 7px 18px rgba(168,76,48,.20) !important; }
+    #hero-trial-button:hover, #trial-button:hover { background: var(--maztv-coral-dark) !important; }
+    #hero-plans-button { background: transparent !important; border: 2px solid var(--maztv-ink) !important; color: var(--maztv-ink) !important; }
+    #hero-plans-button:hover { background: #e8dfd0 !important; border-color: var(--maztv-coral) !important; }
+    #plans, #installation { background: var(--maztv-paper) !important; border-color: var(--maztv-line) !important; box-shadow: 0 12px 34px rgba(38,52,66,.08) !important; }
+    #plans .text-white, #installation .text-white { color: var(--maztv-ink) !important; }
+    #plans [class~="text-gray-300"], #plans [class~="text-gray-400"], #plans [class~="text-gray-500"],
+    #installation [class~="text-gray-300"], #installation [class~="text-gray-400"], #installation [class~="text-gray-500"] { color: #53616d !important; }
+    #plans .text-cyan-300, #plans .text-cyan-400, #plans .text-cyan-500,
+    #plans .text-blue-400, #plans .text-blue-500 { color: var(--maztv-coral-dark) !important; }
+    #plans [class*="bg-cyan-500"], #plans [class*="bg-blue-500"], #plans [class*="bg-purple-500"],
+    #plans [class*="bg-gradient-to-r"] { background: #e9e0d2 !important; background-image: none !important; }
+    #plans #tier-bronze, #plans #tier-silver, #plans #tier-gold { background: #f8f5ee !important; border-color: var(--maztv-line) !important; }
+    #plans #tier-silver { border: 2px solid var(--maztv-coral) !important; }
+    #plans #popular-badge { background: var(--maztv-coral) !important; color: #fff !important; }
+    #plans .text-emerald-400, #plans .text-emerald-300 { color: #426b52 !important; }
+    #plans .bg-emerald-500\/10 { background: #e5eee5 !important; }
+    #plans select { background: #fff !important; color: var(--maztv-ink) !important; border-color: #c9c1b4 !important; min-height: 50px; }
+    #plans button[id^="term-"] { background: #e9e3d9 !important; color: var(--maztv-ink) !important; }
+    #plans button[id^="term-"].bg-cyan-500 { background: var(--maztv-coral) !important; color: #fff !important; }
+    #plans #summary-tier-name { color: var(--maztv-coral-dark) !important; }
+    footer { background: var(--maztv-ink) !important; color: #fff !important; }
+    footer .text-white, footer [class*="text-gray-"] { color: #fff !important; }
+    button, a[href] { min-height: 44px; }
+    @media (max-width: 640px) {
+      html { font-size: 17px; }
+      #hero-art img { height: 14rem; }
+      #hero-intro { margin-top: -1.5rem; padding: 1.5rem 1rem; }
+      #hero-title { font-size: 2.15rem; line-height: 1.08; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-500 selection:text-black">
@@ -88,12 +142,12 @@
 
   <main class="max-w-6xl mx-auto px-4 py-8 sm:py-12 flex-grow w-full">
 
-    <section class="relative w-full overflow-hidden rounded-3xl border border-gray-800 mb-10 sm:mb-14 bg-gray-900">
+    <section id="hero-art" class="relative w-full overflow-hidden rounded-3xl border border-gray-800 mb-10 sm:mb-14 bg-gray-900">
       <img src="https://cdn.jsdelivr.net/gh/MazTV-MX/Maztv-website@main/maztvhero2.webp" alt="MazTV home entertainment hero" class="block w-full h-56 sm:h-80 md:h-[26rem] object-cover object-center" fetchpriority="high" />
       <div class="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-gray-950/20 to-transparent pointer-events-none"></div>
     </section>
 
-    <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+    <div id="hero-intro" class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
       <div class="maztv-kicker">
         <span id="server-badge">⚡ UPGRADED HIGH-SPEED SERVERS</span><span class="text-gray-600">•</span><span id="global-badge">Works Globally Anywhere</span>
       </div>
