@@ -119,6 +119,53 @@
       #hero-intro { margin-top: -1.5rem; padding: 1.5rem 1rem; }
       #hero-title { font-size: 2.15rem; line-height: 1.08; }
     }
+  
+    /* MazTV dark theme restoration: preserve current content and pricing. */
+    :root {
+      --maztv-ink: #f3f4f6;
+      --maztv-ink-soft: #d1d5db;
+      --maztv-cream: #0d1117;
+      --maztv-paper: #111827;
+      --maztv-line: #374151;
+      --maztv-coral: #22d3ee;
+      --maztv-coral-dark: #06b6d4;
+    }
+    html { color-scheme: dark; }
+    body { background: #0d1117 !important; color: #f3f4f6 !important; }
+    main { color: #f3f4f6 !important; }
+    header { background: #111827 !important; border-color: #374151 !important; }
+    #hero-art { background: #111827 !important; border-color: #374151 !important; }
+    #hero-intro { background: #111827 !important; border: 1px solid #374151 !important; }
+    .maztv-kicker { background: #1f2937 !important; border-color: #4b5563 !important; color: #e5e7eb !important; }
+    .maztv-accent { color: #22d3ee !important; }
+    #hero-title { color: #f9fafb !important; }
+    #hero-copy { color: #d1d5db !important; }
+    #hero-trial-button, #trial-button { background: linear-gradient(to right, #06b6d4, #2563eb) !important; color: #07111f !important; }
+    #hero-plans-button { background: transparent !important; border: 1px solid #4b5563 !important; color: #f9fafb !important; }
+    #plans, #installation { background: #111827 !important; border-color: #374151 !important; color: #f3f4f6 !important; }
+    #plans .text-white, #installation .text-white { color: #f9fafb !important; }
+    #plans [class~="text-gray-300"], #plans [class~="text-gray-400"], #plans [class~="text-gray-500"],
+    #installation [class~="text-gray-300"], #installation [class~="text-gray-400"], #installation [class~="text-gray-500"] { color: #d1d5db !important; }
+    #plans .text-cyan-300, #plans .text-cyan-400, #plans .text-cyan-500,
+    #plans .text-blue-400, #plans .text-blue-500 { color: #67e8f9 !important; }
+    #plans [class*="bg-cyan-500"], #plans [class*="bg-blue-500"], #plans [class*="bg-purple-500"],
+    #plans [class*="bg-gradient-to-r"] { background: rgba(6, 182, 212, .12) !important; background-image: none !important; }
+    #plans #tier-bronze, #plans #tier-silver, #plans #tier-gold { background: #1f2937 !important; border-color: #4b5563 !important; }
+    #plans #tier-gold, #plans #tier-silver { border-color: #0891b2 !important; }
+    #plans #popular-badge { background: #0891b2 !important; color: #fff !important; }
+    #plans .text-emerald-400, #plans .text-emerald-300 { color: #6ee7b7 !important; }
+    #plans .bg-emerald-500\\/10 { background: rgba(16, 185, 129, .12) !important; }
+    #plans select { background: #1f2937 !important; color: #f9fafb !important; border-color: #4b5563 !important; }
+    #plans button[id^="term-"] { background: #374151 !important; color: #e5e7eb !important; }
+    #plans button[id^="term-"].bg-cyan-500 { background: #0891b2 !important; color: #fff !important; }
+    #plans #summary-tier-name { color: #67e8f9 !important; }
+    footer { background: #111827 !important; color: #f9fafb !important; }
+    footer .text-white, footer [class*="text-gray-"] { color: #f9fafb !important; }
+    #language-toggle { background: #1f2937 !important; color: #f9fafb !important; border-color: #4b5563 !important; }
+    @media (max-width: 640px) {
+      #hero-intro { margin-top: -1.5rem; padding: 1.5rem 1rem; }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-500 selection:text-black">
