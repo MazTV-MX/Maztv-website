@@ -217,6 +217,19 @@
       #hero-intro { margin-top: -1.5rem; padding: 1.5rem 1rem; }
     }
 
+    #site-nav { display:flex; gap:.5rem; overflow-x:auto; padding:.25rem 0 .1rem; scrollbar-width:thin; }
+    #site-nav a { flex:0 0 auto; color:#e5e7eb; text-decoration:none; font-size:.86rem; font-weight:700; padding:.45rem .75rem; border-radius:.65rem; }
+    #site-nav a:hover, #site-nav a:focus-visible { background:#263442; color:#fff; outline:2px solid #22d3ee; outline-offset:1px; }
+    #faq { background:#111827; border:1px solid #374151; border-radius:1.5rem; padding:1.5rem; margin:0 0 4rem; }
+    #faq details { background:#1f2937; border:1px solid #374151; border-radius:.9rem; padding:1rem 1.1rem; }
+    #faq details + details { margin-top:.7rem; }
+    #faq summary { cursor:pointer; color:#f9fafb; font-weight:750; list-style:none; display:flex; justify-content:space-between; gap:1rem; }
+    #faq summary::-webkit-details-marker { display:none; }
+    #faq summary::after { content:'+'; color:#67e8f9; font-size:1.25rem; line-height:1; }
+    #faq details[open] summary::after { content:'−'; }
+    #faq .faq-answer { color:#d1d5db; margin-top:.8rem; font-size:.95rem; }
+    #faq a { color:#67e8f9; text-decoration:underline; }
+    @media (max-width:640px) { #site-nav a { font-size:.78rem; padding:.4rem .6rem; } #faq { padding:1rem; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-500 selection:text-black">
@@ -236,10 +249,18 @@
         </a>
       </div>
     </div>
+    <nav id="site-nav" class="max-w-6xl mx-auto px-4 pb-3" aria-label="Main navigation">
+      <a href="#home" id="nav-home">Home</a>
+      <a href="#plans" id="nav-plans">Plans &amp; Prices</a>
+      <a href="#installation" id="nav-devices">Device Setup</a>
+      <a href="#faq" id="nav-faq">FAQ</a>
+      <a href="#contact" id="nav-contact">Contact</a>
+    </nav>
   </header>
 
   <main class="max-w-6xl mx-auto px-4 py-8 sm:py-12 flex-grow w-full">
 
+    <section id="home" aria-label="MazTV home" class="scroll-mt-40">
     <section id="hero-art" class="relative w-full overflow-hidden rounded-3xl border border-gray-800 mb-10 sm:mb-14 bg-gray-900">
       <img src="https://cdn.jsdelivr.net/gh/MazTV-MX/Maztv-website@main/maztvhero2.webp" alt="MazTV home entertainment hero" class="block w-full h-56 sm:h-80 md:h-[26rem] object-cover object-center" fetchpriority="high" />
       <div class="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-gray-950/20 to-transparent pointer-events-none"></div>
@@ -359,11 +380,28 @@
       </div>
     </section>
 
+    <section id="faq" class="scroll-mt-32" aria-labelledby="faq-title">
+      <div class="max-w-3xl mx-auto text-center mb-7">
+        <p class="text-cyan-300 text-xs font-extrabold tracking-widest uppercase mb-2" id="faq-kicker">HELP &amp; INFORMATION</p>
+        <h2 id="faq-title" class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Frequently Asked Questions</h2>
+        <p id="faq-intro" class="text-gray-300">Quick answers about plans, devices, installation, and support.</p>
+      </div>
+      <div id="faq-list" class="max-w-4xl mx-auto">
+        <details><summary>What is MazTV?</summary><div class="faq-answer">MazTV is a streaming television service. Visit our website to review the service and available plans.</div></details>
+        <details><summary>Which devices can I use?</summary><div class="faq-answer">Compatible devices include supported Fire TV, Android TV, Google TV, phones, tablets, and certain Smart TVs. Compatibility varies by model. <a href="#installation">See the device setup guide</a>.</div></details>
+        <details><summary>How much does a subscription cost?</summary><div class="faq-answer">Choose a plan, number of simultaneous screens, and subscription term in the pricing section. The calculator displays the total before you contact us.</div></details>
+        <details><summary>Can I watch on more than one screen?</summary><div class="faq-answer">Yes. Plans include one simultaneous screen, and you can select up to five total screens in the plan calculator. Additional screen charges depend on the plan and term.</div></details>
+        <details><summary>How do I install MazTV?</summary><div class="faq-answer">Our setup guide provides instructions for supported devices. Some Smart TVs use a compatible third-party player. <a href="#installation">Open the device setup guide</a>.</div></details>
+        <details><summary>How do I start a trial or subscribe?</summary><div class="faq-answer">Review the plans and use the plan calculator to choose your options. Tap the trial button to contact MazTV on WhatsApp for assistance.</div></details>
+        <details><summary>How can I get help?</summary><div class="faq-answer">Contact our support team on WhatsApp at <a href="https://wa.me/526692448788" target="_blank" rel="noopener noreferrer">+52 669 244 8788</a>.</div></details>
+      </div>
+    </section>
+
   </main>
 
-  <footer class="border-t border-gray-800/80 bg-gray-900/30 py-8 text-center text-xs text-gray-500">
+  <footer id="contact" class="scroll-mt-32 border-t border-gray-800/80 bg-gray-900/30 py-8 text-center text-xs text-gray-500">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div><p class="font-bold text-gray-400">MazTV — Powered by Mazatlan Media Services</p><p class="text-[11px] text-gray-600 mt-0.5">Tellería, Mazatlán, Sinaloa, Mexico</p></div>
+      <div><p class="font-bold text-gray-200">MazTV — Powered by Mazatlán Media Services</p><p class="text-[11px] text-gray-400 mt-0.5">Tellería, Mazatlán, Sinaloa, Mexico</p><a href="https://wa.me/526692448788" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-emerald-300 font-bold">WhatsApp Support: +52 669 244 8788</a></div>
       <p>&copy; 2026 MazTV. All rights reserved.</p>
     </div>
   </footer>
@@ -402,6 +440,17 @@
     const text = {
       en: {
         pageTitle: 'MazTV — Live TV, Movies, Series & Sports',
+        navHome: 'Home', navPlans: 'Plans & Prices', navDevices: 'Device Setup', navFaq: 'FAQ', navContact: 'Contact',
+        faqKicker: 'HELP & INFORMATION', faqTitle: 'Frequently Asked Questions', faqIntro: 'Quick answers about plans, devices, installation, and support.',
+        faqItems: [
+          ['What is MazTV?', 'MazTV is a streaming television service. Visit our website to review the service and available plans.'],
+          ['Which devices can I use?', 'Compatible devices include supported Fire TV, Android TV, Google TV, phones, tablets, and certain Smart TVs. Compatibility varies by model.'],
+          ['How much does a subscription cost?', 'Choose a plan, number of simultaneous screens, and subscription term in the pricing section. The calculator displays the total before you contact us.'],
+          ['Can I watch on more than one screen?', 'Yes. Plans include one simultaneous screen, and you can select up to five total screens in the plan calculator. Additional screen charges depend on the plan and term.'],
+          ['How do I install MazTV?', 'Our setup guide provides instructions for supported devices. Some Smart TVs use a compatible third-party player.'],
+          ['How do I start a trial or subscribe?', 'Review the plans and use the plan calculator to choose your options. Tap the trial button to contact MazTV on WhatsApp for assistance.'],
+          ['How can I get help?', 'Contact our support team on WhatsApp at +52 669 244 8788.']
+        ],
         whatsapp: 'WhatsApp Direct',
         serverBadge: 'LIVE TV • ON-DEMAND ENTERTAINMENT',
         globalBadge: 'FIRE TV • ANDROID • MOBILE',
@@ -437,6 +486,17 @@
       },
       es: {
         pageTitle: 'MazTV — TV en Vivo, Películas, Series y Deportes',
+        navHome: 'Inicio', navPlans: 'Planes y Precios', navDevices: 'Instalación', navFaq: 'Preguntas', navContact: 'Contacto',
+        faqKicker: 'AYUDA E INFORMACIÓN', faqTitle: 'Preguntas Frecuentes', faqIntro: 'Respuestas rápidas sobre planes, dispositivos, instalación y soporte.',
+        faqItems: [
+          ['¿Qué es MazTV?', 'MazTV es un servicio de televisión por streaming. Visita nuestro sitio para conocer el servicio y los planes disponibles.'],
+          ['¿Qué dispositivos puedo usar?', 'Entre los dispositivos compatibles se incluyen ciertos Fire TV, Android TV, Google TV, teléfonos, tabletas y algunos Smart TVs. La compatibilidad depende del modelo.'],
+          ['¿Cuánto cuesta una suscripción?', 'Elige un plan, la cantidad de pantallas simultáneas y la duración en la sección de precios. La calculadora muestra el total antes de contactarnos.'],
+          ['¿Puedo ver en más de una pantalla?', 'Sí. Los planes incluyen una pantalla simultánea y puedes elegir hasta cinco en la calculadora. El costo de pantallas adicionales depende del plan y la duración.'],
+          ['¿Cómo instalo MazTV?', 'Nuestra guía ofrece instrucciones para dispositivos compatibles. Algunos Smart TVs utilizan un reproductor de terceros compatible.'],
+          ['¿Cómo comienzo una prueba o me suscribo?', 'Revisa los planes y utiliza la calculadora para elegir tus opciones. Pulsa el botón de prueba para contactar a MazTV por WhatsApp.'],
+          ['¿Cómo puedo obtener ayuda?', 'Contacta a nuestro equipo de soporte por WhatsApp al +52 669 244 8788.']
+        ],
         whatsapp: 'WhatsApp Directo',
         serverBadge: 'TV EN VIVO • ENTRETENIMIENTO A DEMANDA',
         globalBadge: 'FIRE TV • ANDROID • MÓVIL',
@@ -566,6 +626,16 @@
       document.getElementById('flag-current').textContent = currencyMode === 'CAD' ? '🇨🇦' : currencyMode === 'MXN' ? '🇲🇽' : '🇺🇸';
       document.getElementById('language-label').textContent = currencyMode === 'CAD' ? 'EN / CAD' : currencyMode === 'MXN' ? 'ES / MXN' : 'EN / USD';
       document.getElementById('whatsapp-label').textContent = x.whatsapp;
+      document.getElementById('nav-home').textContent = x.navHome;
+      document.getElementById('nav-plans').textContent = x.navPlans;
+      document.getElementById('nav-devices').textContent = x.navDevices;
+      document.getElementById('nav-faq').textContent = x.navFaq;
+      document.getElementById('nav-contact').textContent = x.navContact;
+      document.getElementById('faq-kicker').textContent = x.faqKicker;
+      document.getElementById('faq-title').textContent = x.faqTitle;
+      document.getElementById('faq-intro').textContent = x.faqIntro;
+      const faqList = document.getElementById('faq-list');
+      faqList.innerHTML = x.faqItems.map((item, index) => '<details><summary>' + item[0] + '</summary><div class="faq-answer">' + item[1] + (index === 1 ? (language === 'en' ? ' <a href="#installation">See the device setup guide</a>.' : ' <a href="#installation">Consulta la guía de instalación</a>.') : index === 4 ? (language === 'en' ? ' <a href="#installation">Open the device setup guide</a>.' : ' <a href="#installation">Abre la guía de instalación</a>.') : index === 6 ? ' <a href="https://wa.me/526692448788" target="_blank" rel="noopener noreferrer">WhatsApp</a>.' : '') + '</div></details>').join('');
       document.getElementById('server-badge').textContent = x.serverBadge;
       document.getElementById('global-badge').textContent = x.globalBadge;
       document.getElementById('hero-title').innerHTML = x.heroTitle;
