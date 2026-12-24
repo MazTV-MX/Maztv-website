@@ -53,7 +53,10 @@ const bad=results.find(x=>x.error);if(bad)throw bad.error;
 [providers,connections,customers,subs,trials,finances]=results.map(x=>x.data||[]);
 $('provider').innerHTML=providers.map(p=>'<option value="'+p.id+'">'+p.label+' · '+p.trial_hours+'h trial</option>').join('');
 $('mCustomers').textContent=customers.length;$('mActive').textContent=subs.filter(s=>s.status==='active').length;$('mTrials').textContent=trials.filter(t=>t.outcome==='in_progress'&&new Date(t.expires_at)>new Date()).length;$('mRenewals').textContent=subs.filter(s=>s.status==='active'&&s.expires_at&&new Date(s.expires_at)<new Date(Date.now()+7*864e5)).length;
-const usd=finances.filter(f=>f.currency==='USD');const income=usd.filter(f=>f.transaction_type==='income'&&['received','paid'].includes(f.status)).reduce((n,f)=>n+Number(f.amount||0),0);const expense=usd.filter(f=>f.transaction_type==='expense'&&['paid','received'].includes(f.status)).reduce((n,f)=>n+Number(f.amount||0),0);$('mIncome').textContent='
+const usd=finances.filter(f=>f.currency==='USD');
+const income=usd.filter(f=>f.transaction_type==='income'&&['received','paid'].includes(f.status)).reduce((n,f)=>n+Number(f.amount||0),0);
+const expense=usd.filter(f=>f.transaction_type==='expense'&&['paid','received'].includes(f.status)).reduce((n,f)=>n+Number(f.amount||0),0);
+$('mIncome').textContent='$'+income.toFixed(2);$('mExpenses').textContent='$'+expense.toFixed(2);$('mNet').textContent='$'+(income-expense).toFixed(2);
 const conn=Object.fromEntries(connections.map(c=>[c.provider_id,c]));$('providers').innerHTML=providers.map(p=>{const c=conn[p.id]||{};const state=c.connection_status||'not_configured';return '<p><b>'+esc(p.label)+'</b> · '+p.trial_hours+'h trial · <span class="pill">'+esc(state.replace('_',' '))+'</span>'+(c.panel_url?' · <a target="_blank" rel="noopener" href="'+esc(c.panel_url)+'" style="color:var(--cyan)">Provider panel</a>':'')+'</p>'}).join('');
 $('customerRows').innerHTML=customers.map(c=>'<tr><td>'+esc(c.full_name)+'</td><td>'+esc(c.whatsapp_number||'—')+'</td><td><span class="pill">'+esc(c.customer_status)+'</span></td><td>'+date(c.created_at)+'</td></tr>').join('');
 const cmap=Object.fromEntries(customers.map(c=>[c.id,c]));const pmap=Object.fromEntries(providers.map(p=>[p.id,p]));
