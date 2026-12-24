@@ -381,21 +381,21 @@
         currency: 'USD',
         symbol: '$',
         base: {
-          bronze: { 1: 15, 3: 40, 6: 70, 12: 120 },
+          bronze: { 1: 10, 3: 40, 6: 70, 12: 90 },
           silver: { 1: 22, 3: 60, 6: 100, 12: 160 },
           gold:   { 1: 28, 3: 75, 6: 130, 12: 200 }
         },
-        addOn: { 1: 5, 3: 12, 6: 20, 12: 35 }
+        addOn: { bronze: 3, silver: 4, gold: 5 }
       },
       es: {
         currency: 'MXN',
         symbol: '$',
         base: {
-          bronze: { 1: 270, 3: 720, 6: 1260, 12: 2160 },
+          bronze: { 1: 180, 3: 720, 6: 1260, 12: 1620 },
           silver: { 1: 396, 3: 1080, 6: 1800, 12: 2880 },
           gold:   { 1: 504, 3: 1350, 6: 2340, 12: 3600 }
         },
-        addOn: { 1: 90, 3: 216, 6: 360, 12: 630 }
+        addOn: { bronze: 54, silver: 72, gold: 90 }
       }
     };
 
@@ -527,7 +527,7 @@
         return {
           currency: 'CAD', symbol: 'CA$',
           base: Object.fromEntries(Object.entries(usd.base).map(([tier, terms]) => [tier, Object.fromEntries(Object.entries(terms).map(([term, value]) => [term, convert(value)]))])),
-          addOn: Object.fromEntries(Object.entries(usd.addOn).map(([term, value]) => [term, convert(value)]))
+          addOn: Object.fromEntries(Object.entries(usd.addOn).map(([tier, value]) => [tier, convert(value)]))
         };
       }
       return currencyMode === 'MXN' ? prices.es : prices.en;
@@ -629,13 +629,11 @@
       const p = getPrices();
       select.innerHTML = '';
       select.insertAdjacentHTML('beforeend','<option value="1">1 '+t('screen')+' ('+t('screenIncluded')+')</option>');
-      if (currentTier !== 'bronze') {
-        [2,3,4].forEach(n => {
-          const extra = (n - 1) * p.addOn[currentTerm];
-          select.insertAdjacentHTML('beforeend','<option value="'+n+'">'+n+' '+t('screens')+' (+'+money(extra)+')</option>');
-        });
-        select.disabled = false;
-      } else { select.disabled = true; }
+      [2,3,4,5].forEach(n => {
+        const extra = (n - 1) * p.addOn[currentTier] * currentTerm;
+        select.insertAdjacentHTML('beforeend','<option value="'+n+'">'+n+' '+t('screens')+' (+'+money(extra)+')</option>');
+      });
+      select.disabled = false;
       select.value = String(currentScreens);
     }
 
@@ -667,11 +665,10 @@
     function updateCalculator() {
       const select=document.getElementById('screens-select');
       currentScreens=parseInt(select.value,10)||1;
-      if(currentTier==='bronze') currentScreens=1;
       const p=getPrices();
       const basePrice=p.base[currentTier][currentTerm];
       const extraScreens=Math.max(0,currentScreens-1);
-      const totalPrice=basePrice+(extraScreens*p.addOn[currentTerm]);
+      const totalPrice=basePrice+(extraScreens*p.addOn[currentTier]*currentTerm);
       const monthlyRate=(totalPrice/currentTerm).toFixed(2);
       document.getElementById('summary-tier-name').textContent=text[language][currentTier+'Name']+(language==='en'?' Tier':'');
       document.getElementById('summary-screens').textContent=currentScreens+' '+(currentScreens>1?t('screens'):t('screen'));
@@ -688,10 +685,10 @@
 
     function requestTrial() {
       const p = getPrices();
-      const displayedTotal = p.base[currentTier][currentTerm] + (Math.max(0, currentScreens - 1) * p.addOn[currentTerm]);
+      const displayedTotal = p.base[currentTier][currentTerm] + (Math.max(0, currentScreens - 1) * p.addOn[currentTier] * currentTerm);
       const sourcePrices = currencyMode === 'CAD' ? prices.en : p;
       const sourceCurrency = currencyMode === 'CAD' ? 'USD' : p.currency;
-      const sourceTotal = sourcePrices.base[currentTier][currentTerm] + (Math.max(0, currentScreens - 1) * sourcePrices.addOn[currentTerm]);
+      const sourceTotal = sourcePrices.base[currentTier][currentTerm] + (Math.max(0, currentScreens - 1) * sourcePrices.addOn[currentTier] * currentTerm);
       const displayedPrice = money(displayedTotal) + ' ' + p.currency;
       const actualPrice = '$' + Number(sourceTotal).toFixed(2) + ' ' + sourceCurrency;
       const trialHours = getTrialHours(currentTier);
