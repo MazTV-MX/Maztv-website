@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>MazTV Business Manager</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--line:#293950;--text:#f3f6fb;--muted:#9aabc1;--cyan:#42d6e8;--green:#36c98a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:12px 16px;background:var(--cyan);color:#06202a;font-weight:750}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
+header{padding:18px max(18px,calc((100vw - 1200px)/2));background:#101a2b;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header strong{font-size:20px}header small{display:block;color:var(--muted)}main{max-width:1200px;margin:auto;padding:20px}.hidden{display:none!important}.login{max-width:430px;margin:8vh auto;background:var(--panel);padding:26px;border:1px solid var(--line);border-radius:18px}.login h1{margin-top:0}
+nav{display:flex;gap:8px;overflow:auto;padding:4px 0 16px}nav button{white-space:nowrap}nav button.active{background:var(--cyan);color:#06202a}nav button:not(.active){background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:14px}.metric{font-size:29px;font-weight:800}.muted{color:var(--muted)}.section{display:none}.section.active{display:block}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1727;color:var(--text)}textarea{min-height:85px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}h2{margin:8px 0 16px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted);font-weight:650}.pill{display:inline-block;padding:3px 9px;border-radius:99px;background:#20334b;color:#b8eff5;font-size:12px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.notice{padding:12px;border-radius:10px;background:#172d3a;color:#c7f6fa;margin:12px 0}.error{color:var(--red)}.success{color:var(--green)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:600px){main{padding:14px}header{padding:14px}.metric{font-size:25px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header><div><strong>MazTV Business Manager</strong><small>Private administration · MazTV</small></div><div class="row"><span id="who" class="muted"></span><button id="logout" class="secondary hidden">Sign out</button></div></header>
+<main>
+<section id="login" class="login"><h1>Admin sign in</h1><p class="muted">Use the MazTV administrator account.</p><form id="loginForm"><label>Email</label><input id="email" type="email" autocomplete="username" value="maztv.mx@gmail.com" required><label>Password</label><input id="password" type="password" autocomplete="current-password" required><div class="actions"><button>Sign in</button></div></form><p id="loginMsg" class="muted"></p><p class="muted">Forgot your password? Use the password reset link after entering your email.</p><button id="reset" class="secondary">Send password reset</button></section>
+<section id="app" class="hidden">
+<nav><button class="active" data-tab="overview">Overview</button><button data-tab="newtrial">New trial</button><button data-tab="customers">Customers</button><button data-tab="renewals">Renewals</button><button data-tab="financials">Financials</button></nav>
+<div id="status" class="muted"></div>
+<section id="overview" class="section active"><h2>Business overview</h2><div class="grid"><div class="card"><div class="muted">Customers</div><div class="metric" id="mCustomers">—</div></div><div class="card"><div class="muted">Active subscriptions</div><div class="metric" id="mActive">—</div></div><div class="card"><div class="muted">Trials in progress</div><div class="metric" id="mTrials">—</div></div><div class="card"><div class="muted">Renewals in 7 days</div><div class="metric" id="mRenewals">—</div></div></div><div class="card"><h3>Provider readiness</h3><div id="providers" class="muted">Loading…</div></div><div class="card"><h3>Today's priorities</h3><p class="muted">Review expiring subscriptions, contact active trials, and verify any newly created provider credentials.</p></div></section>
+<section id="newtrial" class="section"><h2>Start a new customer trial</h2><div class="card"><form id="trialForm"><div class="formgrid"><div><label>Customer name *</label><input id="cName" required></div><div><label>WhatsApp number</label><input id="cWhats" placeholder="+52…"></div><div><label>Email</label><input id="cEmail" type="email"></div><div><label>Plan / provider *</label><select id="provider" required></select></div><div><label>Device type</label><select id="device"><option value="">Not specified</option><option>Fire TV / Fire Stick</option><option>Android TV / Google TV</option><option>Samsung TV</option><option>LG TV</option><option>Apple TV</option><option>iPhone / iPad</option><option>Other</option></select></div><div><label>Number of screens</label><select id="screens"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div><div><label>Lead source</label><select id="source"><option value="">Choose later</option><option>Facebook group</option><option>Facebook page</option><option>Referral</option><option>Website</option><option>WhatsApp</option><option>Other</option></select></div></div><label>Notes</label><textarea id="trialNotes"></textarea><div class="actions"><button id="createTrial">Create trial record</button></div><p id="trialMsg" class="muted"></p></form></div><div class="notice">This records the customer, trial, subscription and device in MazTV's database. Provider credentials are not automatically generated yet: the provider connections must be enabled and tested first. Never paste provider passwords into notes.</div></section>
+<section id="customers" class="section"><div class="row" style="justify-content:space-between"><h2>Customers</h2><button class="secondary" id="refreshCustomers">Refresh</button></div><div class="card tablewrap"><table><thead><tr><th>Name</th><th>WhatsApp</th><th>Status</th><th>Added</th></tr></thead><tbody id="customerRows"></tbody></table></div></section>
+<section id="renewals" class="section"><h2>Renewals and trial follow-up</h2><div class="card tablewrap"><table><thead><tr><th>Customer</th><th>Plan</th><th>Expires</th><th>Status</th><th>WhatsApp</th></tr></thead><tbody id="renewalRows"></tbody></table></div></section>
+<section id="financials" class="section"><h2>Financial transactions</h2><div class="card"><p class="muted">Existing MazTV financial records are shown here. Add/edit transaction workflow is next build stage.</p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Status</th></tr></thead><tbody id="financeRows"></tbody></table></div></div></section>
+</section>
+</main>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0';
+const supabase=createClient('https://hjhwokpoxvjcveeahpah.supabase.co','sb_publishable_7r8XwMytmIX8Guh-tcC0ig_IpjBB5E9',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id); let providers=[],customers=[],subs=[],trials=[],finances=[];
+function msg(id,text,cls='muted'){ $(id).textContent=text;$(id).className=cls; }
+function date(v){return v?new Date(v).toLocaleDateString():'—'}
+function tab(name){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+async function sessionUI(session){const logged=!!session;$('login').classList.toggle('hidden',logged);$('app').classList.toggle('hidden',!logged);$('logout').classList.toggle('hidden',!logged);$('who').textContent=session?.user?.email||'';if(logged)await load();}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();msg('loginMsg','Signing in…');const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){msg('loginMsg',error.message,'error');return;}await sessionUI(data.session);});
+$('reset').addEventListener('click',async()=>{const email=$('email').value.trim();if(!email){msg('loginMsg','Enter your email first.','error');return;}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/admin/'});msg('loginMsg',error?error.message:'Password reset email requested. Check your inbox.',error?'error':'success');});
+$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();await sessionUI(null);});
+supabase.auth.onAuthStateChange((_event,session)=>{sessionUI(session);});
+async function load(){msg('status','Loading live MazTV records…');try{
+const results=await Promise.all([
+supabase.from('providers').select('id,code,label,tier,trial_hours').order('tier'),
+supabase.from('customers').select('id,full_name,whatsapp_number,customer_status,created_at').order('created_at',{ascending:false}),
+supabase.from('subscriptions').select('id,customer_id,provider_id,status,expires_at,line_label,created_at').order('expires_at'),
+supabase.from('trials').select('id,customer_id,provider_id,started_at,expires_at,outcome').order('expires_at'),
+supabase.from('financial_transactions').select('id,transaction_date,transaction_type,category,amount,currency,status').order('transaction_date',{ascending:false}).limit(100)
+]);
+const bad=results.find(x=>x.error);if(bad)throw bad.error;
+[providers,customers,subs,trials,finances]=results.map(x=>x.data||[]);
+$('provider').innerHTML=providers.map(p=>'<option value="'+p.id+'">'+p.label+' · '+p.trial_hours+'h trial</option>').join('');
+$('mCustomers').textContent=customers.length;$('mActive').textContent=subs.filter(s=>s.status==='active').length;$('mTrials').textContent=trials.filter(t=>t.outcome==='in_progress'&&new Date(t.expires_at)>new Date()).length;$('mRenewals').textContent=subs.filter(s=>s.status==='active'&&s.expires_at&&new Date(s.expires_at)<new Date(Date.now()+7*864e5)).length;
+$('providers').innerHTML=providers.map(p=>'<p><b>'+p.label+'</b> · '+p.trial_hours+'h trial</p>').join('');
+$('customerRows').innerHTML=customers.map(c=>'<tr><td>'+esc(c.full_name)+'</td><td>'+esc(c.whatsapp_number||'—')+'</td><td><span class="pill">'+esc(c.customer_status)+'</span></td><td>'+date(c.created_at)+'</td></tr>').join('');
+const cmap=Object.fromEntries(customers.map(c=>[c.id,c]));const pmap=Object.fromEntries(providers.map(p=>[p.id,p]));
+$('renewalRows').innerHTML=subs.filter(s=>s.status==='active'||s.status==='trial').map(s=>{const c=cmap[s.customer_id]||{};return '<tr><td>'+esc(c.full_name||'Unknown')+'</td><td>'+esc(pmap[s.provider_id]?.label||'—')+'</td><td>'+date(s.expires_at)+'</td><td><span class="pill">'+esc(s.status)+'</span></td><td>'+esc(c.whatsapp_number||'—')+'</td></tr>'}).join('');
+$('financeRows').innerHTML=finances.map(f=>'<tr><td>'+date(f.transaction_date)+'</td><td>'+esc(f.transaction_type)+'</td><td>'+esc(f.category)+'</td><td>'+esc(f.currency)+' '+Number(f.amount).toFixed(2)+'</td><td>'+esc(f.status)+'</td></tr>').join('');
+msg('status','Live database connected · '+new Date().toLocaleTimeString());
+}catch(e){msg('status','Could not load records: '+(e.message||e),'error');}}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('trialForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('createTrial');btn.disabled=true;msg('trialMsg','Saving customer and trial…');try{
+const provider=providers.find(p=>p.id===$('provider').value);if(!provider)throw new Error('Choose a provider.');
+const {data:c,error:ce}=await supabase.from('customers').insert({full_name:$('cName').value.trim(),whatsapp_number:$('cWhats').value.trim()||null,email:$('cEmail').value.trim()||null,customer_status:'active',referral_source:$('source').value||null,acquisition_source:$('source').value||null,notes:$('trialNotes').value.trim()||null}).select('id').single();if(ce)throw ce;
+const start=new Date(),expires=new Date(start.getTime()+provider.trial_hours*3600000);
+const {data:t,error:te}=await supabase.from('trials').insert({customer_id:c.id,provider_id:provider.id,started_at:start.toISOString(),expires_at:expires.toISOString(),outcome:'in_progress',follow_up_at:new Date(expires.getTime()-2*3600000).toISOString(),notes:$('trialNotes').value.trim()||null}).select('id').single();if(te)throw te;
+const {error:se}=await supabase.from('subscriptions').insert({customer_id:c.id,provider_id:provider.id,start_date:start.toISOString().slice(0,10),expires_at:expires.toISOString(),status:'trial',line_label:'Trial',notes:'Created from MazTV admin onboarding. Trial ID: '+t.id});if(se)throw se;
+if($('device').value){const {error:de}=await supabase.from('customer_devices').insert({customer_id:c.id,device_type:$('device').value,installation_status:'pending',support_notes:'Screens: '+$('screens').value});if(de)throw de;}
+await supabase.from('customer_follow_up_tasks').insert({customer_id:c.id,task_type:'trial_follow_up',description:'Follow up before '+provider.trial_hours+'-hour trial expires.',due_at:new Date(expires.getTime()-2*3600000).toISOString(),source_type:'trial',source_id:t.id});
+const wa=$('cWhats').value.trim().replace(/\D/g,'');const welcome='Hi '+$('cName').value.trim()+'! Your MazTV '+provider.tier+' trial has been recorded. It runs for '+provider.trial_hours+' hours. We will send your login details and setup instructions as soon as your account is ready.';
+msg('trialMsg','Trial record created. Provider account still needs to be created and tested in its panel.','success');
+if(wa){const link='https://wa.me/'+wa+'?text='+encodeURIComponent(welcome);$('trialMsg').innerHTML='Trial record created. Provider credentials still need to be created and tested. <a target="_blank" rel="noopener" href="'+link+'" style="color:var(--cyan)">Open WhatsApp welcome message</a>'; }
+$('trialForm').reset();await load();
+}catch(err){msg('trialMsg','Save failed: '+(err.message||err),'error');}finally{btn.disabled=false;}});
+$('refreshCustomers').addEventListener('click',load);
+const {data:{session}}=await supabase.auth.getSession();await sessionUI(session);
+</script></body></html>
