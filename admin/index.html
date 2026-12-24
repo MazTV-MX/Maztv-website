@@ -60,19 +60,19 @@ $('financeRows').innerHTML=finances.map(f=>'<tr><td>'+date(f.transaction_date)+'
 msg('status','Live database connected · '+new Date().toLocaleTimeString());
 }catch(e){msg('status','Could not load records: '+(e.message||e),'error');}}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-$('trialForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('createTrial');btn.disabled=true;msg('trialMsg','Saving customer and trial…');try{
+$('trialForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('createTrial');btn.disabled=true;msg('trialMsg','Saving customer and trial…');let createdCustomerId=null;try{
 const provider=providers.find(p=>p.id===$('provider').value);if(!provider)throw new Error('Choose a provider.');
-const {data:c,error:ce}=await supabase.from('customers').insert({full_name:$('cName').value.trim(),whatsapp_number:$('cWhats').value.trim()||null,email:$('cEmail').value.trim()||null,customer_status:'prospect',referral_source:$('source').value||null,acquisition_source:$('source').value||null,notes:$('trialNotes').value.trim()||null}).select('id').single();if(ce)throw ce;
+const {data:c,error:ce}=await supabase.from('customers').insert({full_name:$('cName').value.trim(),whatsapp_number:$('cWhats').value.trim()||null,email:$('cEmail').value.trim()||null,customer_status:'prospect',referral_source:$('source').value||null,acquisition_source:$('source').value||null,notes:$('trialNotes').value.trim()||null}).select('id').single();if(ce)throw ce;createdCustomerId=c.id;
 const start=new Date(),expires=new Date(start.getTime()+provider.trial_hours*3600000);
 const {data:t,error:te}=await supabase.from('trials').insert({customer_id:c.id,provider_id:provider.id,started_at:start.toISOString(),expires_at:expires.toISOString(),outcome:'in_progress',follow_up_at:new Date(expires.getTime()-2*3600000).toISOString(),notes:$('trialNotes').value.trim()||null}).select('id').single();if(te)throw te;
 const {error:se}=await supabase.from('subscriptions').insert({customer_id:c.id,provider_id:provider.id,start_date:start.toISOString().slice(0,10),expires_at:expires.toISOString(),status:'trial',line_label:'Trial',notes:'Created from MazTV admin onboarding. Trial ID: '+t.id});if(se)throw se;
 if($('device').value){const {error:de}=await supabase.from('customer_devices').insert({customer_id:c.id,device_type:$('device').value,installation_status:'not_started',support_notes:'Screens: '+$('screens').value});if(de)throw de;}
-await supabase.from('customer_follow_up_tasks').insert({customer_id:c.id,task_type:'trial_follow_up',description:'Follow up before '+provider.trial_hours+'-hour trial expires.',due_at:new Date(expires.getTime()-2*3600000).toISOString(),source_type:'trial',source_id:t.id});
+const {error:fe}=await supabase.from('customer_follow_up_tasks').insert({customer_id:c.id,task_type:'trial_follow_up',description:'Follow up before '+provider.trial_hours+'-hour trial expires.',due_at:new Date(expires.getTime()-2*3600000).toISOString(),source_type:'trial',source_id:t.id});if(fe)throw fe;
 const wa=$('cWhats').value.trim().replace(/\D/g,'');const welcome='Hi '+$('cName').value.trim()+'! Your MazTV '+provider.tier+' trial has been recorded. It runs for '+provider.trial_hours+' hours. We will send your login details and setup instructions as soon as your account is ready.';
 msg('trialMsg','Trial record created. Provider account still needs to be created and tested in its panel.','success');
 if(wa){const link='https://wa.me/'+wa+'?text='+encodeURIComponent(welcome);$('trialMsg').innerHTML='Trial record created. Provider credentials still need to be created and tested. <a target="_blank" rel="noopener" href="'+link+'" style="color:var(--cyan)">Open WhatsApp welcome message</a>'; }
 $('trialForm').reset();await load();
-}catch(err){msg('trialMsg','Save failed: '+(err.message||err),'error');}finally{btn.disabled=false;}});
+}catch(err){if(createdCustomerId){await supabase.from('customer_follow_up_tasks').delete().eq('customer_id',createdCustomerId);await supabase.from('customer_devices').delete().eq('customer_id',createdCustomerId);await supabase.from('subscriptions').delete().eq('customer_id',createdCustomerId);await supabase.from('trials').delete().eq('customer_id',createdCustomerId);await supabase.from('customers').delete().eq('id',createdCustomerId);}msg('trialMsg','Save failed: '+(err.message||err)+' Any partial records were cleaned up where possible.','error');}finally{btn.disabled=false;}});
 $('refreshCustomers').addEventListener('click',load);
 const {data:{session}}=await supabase.auth.getSession();await sessionUI(session);
 </script></body></html>
