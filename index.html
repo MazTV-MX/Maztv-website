@@ -230,7 +230,9 @@
     #faq .faq-answer { color:#d1d5db; margin-top:.8rem; font-size:.95rem; }
     #faq a { color:#67e8f9; text-decoration:underline; }
     @media (max-width:640px) { #site-nav a { font-size:.78rem; padding:.4rem .6rem; } #faq { padding:1rem; } }
-  </style>
+  
+.trial-modal[hidden]{display:none}.trial-modal{position:fixed;inset:0;z-index:1000;background:rgba(3,8,15,.82);display:grid;place-items:center;padding:16px;overflow:auto}.trial-modal-card{position:relative;width:min(100%,520px);max-height:94vh;overflow:auto;background:#111d2b;border:1px solid #3b5268;border-radius:20px;padding:26px;color:#f4f7fa;box-shadow:0 24px 80px #0009}.trial-modal-card h2{font-size:26px;font-weight:800;margin:5px 0}.trial-modal-card p{color:#bdc9d5;font-size:13px;line-height:1.5}.trial-modal-close{position:absolute;right:16px;top:12px;border:0;background:transparent;color:#dce7ef;font-size:30px;cursor:pointer}.trial-modal-card form{display:grid;gap:8px}.trial-modal-card form>label{font-size:12px;font-weight:700;color:#dce7ef;margin-top:5px}.trial-modal-card input,.trial-modal-card select{width:100%;padding:12px;border:1px solid #526579;border-radius:9px;background:#0b1522;color:#fff;min-height:46px}.trial-modal-card #trial-submit-button{margin-top:8px;padding:13px;border:0;border-radius:10px;background:#087fbd;color:#fff;font-weight:800}.trial-modal-card #trial-submit-button:disabled{opacity:.6}.trial-privacy{font-size:11px!important;margin:6px 0}.trial-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.trial-modal-card #trial-form-message{font-size:12px;color:#9ee2c1}.trial-modal-card #trial-form-message.error{color:#ffb6ae}@media(max-width:520px){.trial-modal-card{padding:21px 17px}.trial-modal-card h2{font-size:22px}}
+\n  </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-500 selection:text-black">
   <header style="display:block!important;visibility:visible!important;position:sticky;top:0;z-index:9999;width:100%;min-height:88px;background:#111827;border-bottom:1px solid rgba(255,255,255,.12);" class="border-b border-gray-800/80 bg-gray-900/50 backdrop-blur-md sticky top-0 z-50">
@@ -385,7 +387,24 @@
       </div>
     </section>
 
-    <section id="installation" class="bg-gray-900/80 border border-gray-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden backdrop-blur-xl mb-16">
+
+    <div id="trial-request-modal" class="trial-modal" hidden role="dialog" aria-modal="true" aria-labelledby="trial-modal-title">
+      <div class="trial-modal-card">
+        <button type="button" class="trial-modal-close" onclick="closeTrialForm()" aria-label="Close">×</button>
+        <div class="maztv-kicker">MAZTV FREE TRIAL</div><h2 id="trial-modal-title">Request your free trial</h2>
+        <p id="trial-modal-summary">Send your request and MazTV will review it.</p>
+        <form id="trial-request-form" onsubmit="submitTrialRequest(event)">
+          <label for="trial-name">Your name *</label><input id="trial-name" required maxlength="120" autocomplete="name">
+          <label for="trial-email">Email address *</label><input id="trial-email" type="email" required maxlength="254" autocomplete="email">
+          <label for="trial-whatsapp">WhatsApp number (optional)</label><input id="trial-whatsapp" type="tel" maxlength="40" autocomplete="tel" placeholder="+1 or +52">
+          <label for="trial-contact">How should we contact you?</label><select id="trial-contact"><option value="email">Email</option><option value="whatsapp">WhatsApp</option><option value="either">Either email or WhatsApp</option></select>
+          <div class="trial-honeypot" aria-hidden="true"><label for="trial-website">Leave blank</label><input id="trial-website" tabindex="-1" autocomplete="off"></div>
+          <p class="trial-privacy">This is a request only. It does not start a trial, create a subscription, or charge you. MazTV will review your request and contact you.</p>
+          <div id="trial-form-message" role="status" aria-live="polite"></div><button id="trial-submit-button" type="submit">Submit Trial Request</button>
+        </form>
+      </div>
+    </div>
+\n    <section id="installation" class="bg-gray-900/80 border border-gray-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden backdrop-blur-xl mb-16">
       <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div class="relative text-center max-w-3xl mx-auto">
         <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-1.5 mb-5 text-xs sm:text-sm font-bold text-emerald-300" id="install-badge">FOR CURRENT CUSTOMERS</div>
@@ -408,7 +427,7 @@
         <details><summary>How much does a subscription cost?</summary><div class="faq-answer">Choose a plan, number of simultaneous screens, and subscription term in the pricing section. The calculator displays the total before you contact us.</div></details>
         <details><summary>Can I watch on more than one screen?</summary><div class="faq-answer">Yes. Plans include one simultaneous screen, and you can select up to five total screens in the plan calculator. Additional screen charges depend on the plan and term.</div></details>
         <details><summary>How do I install MazTV?</summary><div class="faq-answer">Our setup guide provides instructions for supported devices. Some Smart TVs use a compatible third-party player. <a href="#installation">Open the device setup guide</a>.</div></details>
-        <details><summary>How do I start a trial or subscribe?</summary><div class="faq-answer">Review the plans and use the plan calculator to choose your options. Tap the trial button to contact MazTV on WhatsApp for assistance.</div></details>
+        <details><summary>How do I start a trial or subscribe?</summary><div class="faq-answer">Review the plans and use the plan calculator to choose your options. Submit a trial request and MazTV will review it before activation.</div></details>
         <details><summary>How can I get help?</summary><div class="faq-answer">Contact our support team on WhatsApp at <a href="https://wa.me/526692448788" target="_blank" rel="noopener noreferrer">+52 669 244 8788</a>.</div></details>
       </div>
     </section>
@@ -512,7 +531,7 @@
           ['¿Cuánto cuesta una suscripción?', 'Elige un plan, la cantidad de pantallas simultáneas y la duración en la sección de precios. La calculadora muestra el total antes de contactarnos.'],
           ['¿Puedo ver en más de una pantalla?', 'Sí. Los planes incluyen una pantalla simultánea y puedes elegir hasta cinco en la calculadora. El costo de pantallas adicionales depende del plan y la duración.'],
           ['¿Cómo instalo MazTV?', 'Nuestra guía ofrece instrucciones para dispositivos compatibles. Algunos Smart TVs utilizan un reproductor de terceros compatible.'],
-          ['¿Cómo comienzo una prueba o me suscribo?', 'Revisa los planes y utiliza la calculadora para elegir tus opciones. Pulsa el botón de prueba para contactar a MazTV por WhatsApp.'],
+          ['¿Cómo comienzo una prueba o me suscribo?', 'Revisa los planes y utiliza la calculadora para elegir tus opciones. Envía una solicitud de prueba; MazTV la revisará antes de activarla.'],
           ['¿Cómo puedo obtener ayuda?', 'Contacta a nuestro equipo de soporte por WhatsApp al +52 669 244 8788.']
         ],
         whatsapp: 'WhatsApp Directo',
@@ -770,24 +789,35 @@
     }
 
     function requestTrial() {
-      const p = getPrices();
-      const displayedTotal = p.base[currentTier][currentTerm] + (Math.max(0, currentScreens - 1) * p.addOn[currentTier] * currentTerm);
-      const sourcePrices = currencyMode === 'CAD' ? prices.en : p;
-      const sourceCurrency = currencyMode === 'CAD' ? 'USD' : p.currency;
-      const sourceTotal = sourcePrices.base[currentTier][currentTerm] + (Math.max(0, currentScreens - 1) * sourcePrices.addOn[currentTier] * currentTerm);
-      const displayedPrice = money(displayedTotal) + ' ' + p.currency;
-      const actualPrice = '$' + Number(sourceTotal).toFixed(2) + ' ' + sourceCurrency;
-      const trialHours = getTrialHours(currentTier);
-      const device = document.getElementById('device-select').value;
-      const adultContent = document.getElementById('adult-select').value === 'yes';
-      const adultText = language === 'en' ? (adultContent ? 'Yes' : 'No') : (adultContent ? 'Sí' : 'No');
-      const pricingLines = currencyMode === 'CAD'
-        ? '• Approximate display price if you subscribe: ' + displayedPrice + ' CAD\n• Regular subscription price: ' + actualPrice + '\n• No charge today. You only pay if you decide you love MazTV and want to subscribe.\n'
-        : '• Regular price if you choose to subscribe: ' + displayedPrice + '\n• No charge today. You only pay if you decide you love MazTV and want to subscribe.\n';
-      const message = language === 'en'
-        ? 'Hi Maz TV! I’m interested in trying the ' + trialHours + '-hour free trial. This is a trial request, not a purchase.\n\n• Plan: ' + currentTier.toUpperCase() + '\n• Adult content: ' + adultText + '\n• Screens: ' + currentScreens + '\n• Device: ' + device + '\n• Selected term: ' + currentTerm + ' month(s)\n' + pricingLines + '\nYour choices are flexible. You can change your plan, number of screens, or subscription term at any time—just let us know what you would prefer.\n\nPlease send me the details to activate my free trial.'
-        : '¡Hola Maz TV! Me interesa probar el servicio con una prueba gratis de ' + trialHours + ' horas. Esta es una solicitud de prueba, no una compra.\n\n• Plan: ' + currentTier.toUpperCase() + '\n• Contenido para adultos: ' + adultText + '\n• Pantallas: ' + currentScreens + '\n• Dispositivo: ' + device + '\n• Duración seleccionada: ' + currentTerm + ' mes(es)\n' + pricingLines + '\nTus opciones son flexibles. Puedes cambiar tu plan, el número de pantallas o la duración de la suscripción en cualquier momento; solo dinos qué prefieres.\n\nPor favor envíenme los detalles para activar mi prueba gratis.';
-      window.open('https://wa.me/526692448788?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
+      const p=getPrices();
+      const shown=p.base[currentTier][currentTerm]+Math.max(0,currentScreens-1)*p.addOn[currentTier]*currentTerm;
+      const base=currencyMode==='CAD'?prices.en:p;
+      const currency=currencyMode==='CAD'?'USD':p.currency;
+      const total=base.base[currentTier][currentTerm]+Math.max(0,currentScreens-1)*base.addOn[currentTier]*currentTerm;
+      const hours=getTrialHours(currentTier);
+      document.getElementById('trial-modal-summary').textContent='Selected: '+text[language][currentTier+'Name']+' · '+currentScreens+' screens · '+currentTerm+' months · '+hours+'-hour trial';
+      const form=document.getElementById('trial-request-form');
+      form.dataset.tier=currentTier;form.dataset.price=String(total);form.dataset.currency=currency;
+      const msg=document.getElementById('trial-form-message');msg.textContent='';msg.className='';
+      document.getElementById('trial-request-modal').hidden=false;document.body.style.overflow='hidden';
+      setTimeout(()=>document.getElementById('trial-name').focus(),50);
+    }
+    function closeTrialForm(){document.getElementById('trial-request-modal').hidden=true;document.body.style.overflow='';}
+    async function submitTrialRequest(event){
+      event.preventDefault();
+      const form=document.getElementById('trial-request-form'),button=document.getElementById('trial-submit-button'),msg=document.getElementById('trial-form-message');
+      const whatsapp=document.getElementById('trial-whatsapp').value.trim(),preference=document.getElementById('trial-contact').value;
+      if(preference==='whatsapp'&&!whatsapp){msg.textContent='Enter a WhatsApp number or choose email.';msg.className='error';return;}
+      button.disabled=true;button.textContent='Submitting…';msg.textContent='';
+      const payload={full_name:document.getElementById('trial-name').value.trim(),email:document.getElementById('trial-email').value.trim(),whatsapp_number:whatsapp,contact_preference:preference,tier_code:form.dataset.tier,price:Number(form.dataset.price),currency:form.dataset.currency,connections:currentScreens,adult_content:document.getElementById('adult-select').value==='yes',device_type:document.getElementById('device-select').value,term_months:currentTerm,website:document.getElementById('trial-website').value};
+      try{
+        const key='sb_publishable_7r8XwMytmIX8Guh-tC0ig_IpjBB5E9';
+        const response=await fetch('https://hjhwokpoxvjcveeahpah.supabase.co/functions/v1/submit-trial-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key},body:JSON.stringify(payload)});
+        const result=await response.json().catch(()=>({}));
+        if(!response.ok||!result.ok)throw new Error(result.error||'Submission failed');
+        msg.textContent='Thank you! Your request has been received. MazTV will review it and contact you. No trial has been activated.';
+        msg.className='';form.reset();button.textContent='Request received';
+      }catch(error){msg.textContent='We could not submit your request. Please try again or contact us on WhatsApp.';msg.className='error';button.disabled=false;button.textContent='Submit Trial Request';}
     }
 
     function requestPurchase() {
