@@ -402,6 +402,17 @@
           <p class="trial-privacy">This is a request only. It does not start a trial, create a subscription, or charge you. MazTV will review your request and contact you.</p>
           <div id="trial-form-message" role="status" aria-live="polite"></div><button id="trial-submit-button" type="submit">Submit Trial Request</button>
         </form>
+        <div id="trial-confirmation" hidden aria-live="polite">
+          <div style="font-size:42px;line-height:1;margin:12px 0;color:#6ee7b7">✓</div>
+          <h2 id="trial-confirmation-title">Thank you! Your request has been received.</h2>
+          <p id="trial-confirmation-copy">Your request is pending review. No trial has been activated yet. MazTV will review your request and contact you with the next steps.</p>
+          <div style="margin:18px 0;padding:14px;border:1px solid #3b5268;border-radius:12px;background:#0b1522">
+            <strong id="trial-next-title">What happens next?</strong>
+            <p id="trial-next-copy" style="margin:8px 0 0">We’ll review your request, contact you, and provide your activation details if it is approved.</p>
+          </div>
+          <a id="trial-prepare-device" href="/install/index.html" style="display:block;text-align:center;margin:16px 0;padding:14px;border-radius:10px;background:#087fbd;color:#fff;font-weight:800;text-decoration:none">Prepare Your Device →</a>
+          <a href="/" style="display:block;text-align:center;margin:12px 0;padding:12px;border:1px solid #526579;border-radius:10px;color:#f4f7fa;text-decoration:none;font-weight:800" id="trial-home-button">Return to MazTV Home</a>
+        </div>
       </div>
     </div>
 \n    <section id="installation" class="bg-gray-900/80 border border-gray-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden backdrop-blur-xl mb-16">
@@ -802,7 +813,18 @@
       document.getElementById('trial-request-modal').hidden=false;document.body.style.overflow='hidden';
       setTimeout(()=>document.getElementById('trial-name').focus(),50);
     }
-    function closeTrialForm(){document.getElementById('trial-request-modal').hidden=true;document.body.style.overflow='';}
+    function closeTrialForm(){
+      document.getElementById('trial-request-modal').hidden=true;
+      document.body.style.overflow='';
+      const form=document.getElementById('trial-request-form');
+      if(form.hidden){
+        form.hidden=false;
+        form.reset();
+        document.getElementById('trial-confirmation').hidden=true;
+        const button=document.getElementById('trial-submit-button');
+        button.disabled=false;button.textContent='Submit Trial Request';
+      }
+    }
     async function submitTrialRequest(event){
       event.preventDefault();
       const form=document.getElementById('trial-request-form'),button=document.getElementById('trial-submit-button'),msg=document.getElementById('trial-form-message');
@@ -815,8 +837,27 @@
         const response=await fetch('https://hjhwokpoxvjcveeahpah.supabase.co/functions/v1/submit-trial-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key},body:JSON.stringify(payload)});
         const result=await response.json().catch(()=>({}));
         if(!response.ok||!result.ok)throw new Error(result.error||'Submission failed');
-        msg.textContent='Thank you! Your request has been received. MazTV will review it and contact you. No trial has been activated.';
-        msg.className='';form.reset();button.textContent='Request received';
+        const deviceGuide={
+          'Amazon Fire TV / Fire Stick':'fire',
+          'Android TV / Google TV':'androidtv',
+          'Samsung Smart TV':'samsung',
+          'LG Smart TV':'lg',
+          'Android phone / tablet':'androidmobile',
+          'iPhone / iPad':'ios'
+        };
+        const selectedDevice=payload.device_type;
+        const guide=deviceGuide[selectedDevice];
+        const guideUrl='/install/index.html'+(guide?'?device='+encodeURIComponent(guide):'');
+        document.getElementById('trial-prepare-device').href=guideUrl;
+        document.getElementById('trial-prepare-device').textContent=language==='es'?'Preparar mi dispositivo →':'Prepare Your Device →';
+        document.getElementById('trial-home-button').textContent=language==='es'?'Volver al inicio de MazTV':'Return to MazTV Home';
+        document.getElementById('trial-confirmation-title').textContent=language==='es'?'¡Gracias! Hemos recibido tu solicitud.':'Thank you! Your request has been received.';
+        document.getElementById('trial-confirmation-copy').textContent=language==='es'?'Tu solicitud está pendiente de revisión. Todavía no se ha activado ninguna prueba. MazTV revisará tu solicitud y te contactará con los siguientes pasos.':'Your request is pending review. No trial has been activated yet. MazTV will review your request and contact you with the next steps.';
+        document.getElementById('trial-next-title').textContent=language==='es'?'¿Qué sucede ahora?':'What happens next?';
+        document.getElementById('trial-next-copy').textContent=language==='es'?'Revisaremos tu solicitud, nos pondremos en contacto contigo y te enviaremos los datos de activación si se aprueba.':'We’ll review your request, contact you, and provide your activation details if it is approved.';
+        form.hidden=true;
+        document.getElementById('trial-confirmation').hidden=false;
+        button.textContent='Request received';
       }catch(error){msg.textContent='We could not submit your request. Please try again, or contact MazTV using the contact details on this website.';msg.className='error';button.disabled=false;button.textContent='Submit Trial Request';}
     }
 
