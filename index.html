@@ -703,12 +703,6 @@
       document.getElementById('currency-label').textContent = getPrices().currency;
       document.getElementById('cad-note').textContent = currencyMode === 'CAD' ? 'Approximate CAD pricing; final exchange rate may vary.' : '';
       document.getElementById('trial-button').textContent = x.trial;
-      document.getElementById('feature-title1').textContent = x.featureTitle1;
-      document.getElementById('feature-copy1').textContent = x.featureCopy1;
-      document.getElementById('feature-title2').textContent = x.featureTitle2;
-      document.getElementById('feature-copy2').textContent = x.featureCopy2;
-      document.getElementById('feature-title3').textContent = x.featureTitle3;
-      document.getElementById('feature-copy3').textContent = x.featureCopy3;
       [1,3,6,12].forEach(term => { document.getElementById('term-' + term).textContent = x.terms?.[term] || (term + (term === 1 ? ' Mo' : ' Mo')); });
       renderInstallGuide();
     }
@@ -813,52 +807,6 @@
       const message = language === 'en'
         ? 'Hi Maz TV! I’m interested in purchasing this plan.\n\n• Plan: ' + currentTier.toUpperCase() + '\n• Adult content: ' + adultText + '\n• Screens: ' + currentScreens + '\n• Device: ' + device + '\n• Subscription term: ' + currentTerm + ' month(s)\n' + pricingLines + '\nYour choices are flexible. You can change your plan, number of screens, or subscription term at any time—just let us know what you'd prefer.\n\nPlease send me the payment and activation details.'
         : '¡Hola Maz TV! Me interesa comprar este plan.\n\n• Plan: ' + currentTier.toUpperCase() + '\n• Contenido para adultos: ' + adultText + '\n• Pantallas: ' + currentScreens + '\n• Dispositivo: ' + device + '\n• Duración de la suscripción: ' + currentTerm + ' mes(es)\n' + pricingLines + '\nTus opciones son flexibles. Puedes cambiar tu plan, el número de pantallas o la duración de la suscripción en cualquier momento; solo dinos qué prefieres.\n\nPor favor envíenme los datos para realizar el pago y activar el servicio.';
-      window.open('https://wa.me/526692448788?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
-    }
-
-    renderLanguage();
-    selectTier('gold');
-    refreshCadRate();
-  </script>
-</body>
-</html>
- + Number(sourceTotal).toFixed(2) + ' ' + sourceCurrency;
-      const trialHours = getTrialHours(currentTier);
-      const adultContent = document.getElementById('adult-select').value === 'yes';
-      const adultText = language === 'en' ? (adultContent ? 'Yes' : 'No') : (adultContent ? 'Sí' : 'No');
-      const pricingLines = currencyMode === 'CAD'
-        ? '• Approximate display price after trial: ' + displayedPrice + ' CAD\\n• Actual subscription price after trial: ' + actualPrice + '\\n'
-        : '• Regular price after trial: ' + displayedPrice + '\\n';
-      const message = language === 'en'
-        ? 'Hi MazTV! I’m interested in trying the ' + trialHours + '-hour free trial. This is a trial request, not a purchase.\\n\\n• Plan: ' + currentTier.toUpperCase() + '\\n• Adult content: ' + adultText + '\\n• Screens: ' + currentScreens + '\\n• Selected term: ' + currentTerm + ' month(s)\\n' + pricingLines + '\\nPlease send me the details to activate my free trial.'
-        : '¡Hola MazTV! Me interesa probar el servicio con una prueba gratis de ' + trialHours + ' horas. Esta es una solicitud de prueba, no una compra.\\n\\n• Plan: ' + currentTier.toUpperCase() + '\\n• Contenido para adultos: ' + adultText + '\\n• Pantallas: ' + currentScreens + '\\n• Duración seleccionada: ' + currentTerm + ' mes(es)\\n' + pricingLines + '\\nPor favor envíenme los detalles para activar mi prueba gratis.';
-      window.open('https://wa.me/526692448788?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
-    }
-
-    function requestPurchase() {
-      const p = getPrices();
-      const displayedTotal = p.base[currentTier][currentTerm] + (Math.max(0, currentScreens - 1) * p.addOn[currentTier] * currentTerm);
-      const sourcePrices = currencyMode === 'CAD' ? prices.en : p;
-      const sourceCurrency = currencyMode === 'CAD' ? 'USD' : p.currency;
-      const sourceTotal = sourcePrices.base[currentTier][currentTerm] + (Math.max(0, currentScreens - 1) * sourcePrices.addOn[currentTier] * currentTerm);
-      const displayedPrice = money(displayedTotal) + ' ' + p.currency;
-      const actualPrice = '
-
-    renderLanguage();
-    selectTier('gold');
-    refreshCadRate();
-  </script>
-</body>
-</html>
- + Number(sourceTotal).toFixed(2) + ' ' + sourceCurrency;
-      const adultContent = document.getElementById('adult-select').value === 'yes';
-      const adultText = language === 'en' ? (adultContent ? 'Yes' : 'No') : (adultContent ? 'Sí' : 'No');
-      const pricingLines = currencyMode === 'CAD'
-        ? '• Approximate display price: ' + displayedPrice + ' CAD\\n• Subscription price: ' + actualPrice + '\\n'
-        : '• Plan price: ' + displayedPrice + '\\n';
-      const message = language === 'en'
-        ? 'Hi MazTV! I’m interested in purchasing this plan.\\n\\n• Plan: ' + currentTier.toUpperCase() + '\\n• Adult content: ' + adultText + '\\n• Screens: ' + currentScreens + '\\n• Subscription term: ' + currentTerm + ' month(s)\\n' + pricingLines + '\\nPlease send me the payment and activation details.'
-        : '¡Hola MazTV! Me interesa comprar este plan.\\n\\n• Plan: ' + currentTier.toUpperCase() + '\\n• Contenido para adultos: ' + adultText + '\\n• Pantallas: ' + currentScreens + '\\n• Duración de la suscripción: ' + currentTerm + ' mes(es)\\n' + pricingLines + '\\nPor favor envíenme los datos para realizar el pago y activar el servicio.';
       window.open('https://wa.me/526692448788?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
     }
 
