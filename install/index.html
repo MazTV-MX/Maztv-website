@@ -186,6 +186,10 @@ es:{
 
 let language="en";
 const select=document.getElementById("device-select");
+const requestedDevice=new URLSearchParams(window.location.search).get("device");
+if(requestedDevice && Array.from(select.options).some(option=>option.value===requestedDevice)){
+  select.value=requestedDevice;
+}
 function render(){
   const d=guideData[language],g=d.guides[select.value];
   document.documentElement.lang=language;
