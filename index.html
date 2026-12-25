@@ -396,7 +396,7 @@
         <form id="trial-request-form" onsubmit="submitTrialRequest(event)">
           <label for="trial-name">Your name *</label><input id="trial-name" required maxlength="120" autocomplete="name">
           <label for="trial-email">Email address *</label><input id="trial-email" type="email" required maxlength="254" autocomplete="email">
-          <label for="trial-whatsapp">WhatsApp number (optional)</label><input id="trial-whatsapp" type="tel" maxlength="40" autocomplete="tel" placeholder="Include country code, e.g. +52">
+          <label for="trial-whatsapp">WhatsApp number (optional)</label><input id="trial-whatsapp" type="tel" inputmode="tel" maxlength="40" autocomplete="tel" placeholder="Enter your full international number, including country code">
           <label for="trial-contact">How should we contact you?</label><select id="trial-contact"><option value="email">Email</option><option value="whatsapp">WhatsApp</option><option value="either">Either email or WhatsApp</option></select>
           <div class="trial-honeypot" aria-hidden="true"><label for="trial-website">Leave blank</label><input id="trial-website" tabindex="-1" autocomplete="off"></div>
           <p class="trial-privacy">This is a request only. It does not start a trial, create a subscription, or charge you. MazTV will review your request and contact you.</p>
@@ -411,7 +411,7 @@
             <p id="trial-next-copy" style="margin:8px 0 0">We’ll review your request, contact you, and provide your activation details if it is approved.</p>
           </div>
           <a id="trial-prepare-device" href="/install/index.html" style="display:block;text-align:center;margin:16px 0;padding:14px;border-radius:10px;background:#087fbd;color:#fff;font-weight:800;text-decoration:none">Prepare Your Device →</a>
-          <button type="button" onclick="closeTrialForm()" style="display:block;width:100%;text-align:center;margin:12px 0;padding:12px;border:1px solid #526579;border-radius:10px;background:transparent;color:#f4f7fa;font-weight:800;cursor:pointer" id="trial-home-button">Return to MazTV Home</button>
+          <a href="/" style="display:block;width:100%;text-align:center;margin:12px 0;padding:12px;border:1px solid #526579;border-radius:10px;background:transparent;color:#f4f7fa;font-weight:800;text-decoration:none" id="trial-home-button">Return to MazTV Home</a>
         </div>
       </div>
     </div>
