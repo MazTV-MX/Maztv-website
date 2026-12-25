@@ -332,7 +332,7 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
         <div>
           <label for="screens-select" class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2" id="step2-label">Step 2: Simultaneous Viewing Screens</label>
           <select id="screens-select" onchange="updateCalculator()" class="w-full bg-gray-800 border border-gray-700 text-white rounded-xl px-4 py-3.5 focus:outline-none focus:border-cyan-500 text-sm font-semibold transition"></select>
@@ -343,6 +343,18 @@
           <select id="adult-select" class="w-full bg-gray-800 border border-gray-700 text-white rounded-xl px-4 py-3.5 focus:outline-none focus:border-cyan-500 text-sm font-semibold transition">
             <option value="no">No</option>
             <option value="yes">Yes</option>
+          </select>
+        </div>
+        <div>
+          <label for="device-select" class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2" id="device-label">What device will you use?</label>
+          <select id="device-select" class="w-full bg-gray-800 border border-gray-700 text-white rounded-xl px-4 py-3.5 focus:outline-none focus:border-cyan-500 text-sm font-semibold transition">
+            <option value="Amazon Fire TV / Fire Stick">Amazon Fire TV / Fire Stick</option>
+            <option value="Android TV / Google TV">Android TV / Google TV</option>
+            <option value="Samsung Smart TV">Samsung Smart TV</option>
+            <option value="LG Smart TV">LG Smart TV</option>
+            <option value="Android phone / tablet">Android phone / tablet</option>
+            <option value="iPhone / iPad">iPhone / iPad</option>
+            <option value="Other / Not sure">Other / Not sure</option>
           </select>
         </div>
         <div>
@@ -664,6 +676,7 @@
       document.getElementById('step2-label').textContent = x.step2;
       document.getElementById('step3-label').textContent = x.step3;
       document.getElementById('adult-label').textContent = x.adultLabel;
+      document.getElementById('device-label').textContent = language === 'en' ? 'What device will you use?' : '¿Qué dispositivo utilizarás?';
       document.querySelector('#adult-select option[value="no"]').textContent = x.adultNo;
       document.querySelector('#adult-select option[value="yes"]').textContent = x.adultYes;
       document.getElementById('screens-help').textContent = x.screensHelp;
@@ -771,14 +784,15 @@
       const displayedPrice = money(displayedTotal) + ' ' + p.currency;
       const actualPrice = '$' + Number(sourceTotal).toFixed(2) + ' ' + sourceCurrency;
       const trialHours = getTrialHours(currentTier);
+      const device = document.getElementById('device-select').value;
       const adultContent = document.getElementById('adult-select').value === 'yes';
       const adultText = language === 'en' ? (adultContent ? 'Yes' : 'No') : (adultContent ? 'Sí' : 'No');
       const pricingLines = currencyMode === 'CAD'
-        ? '• Approximate display price after trial: ' + displayedPrice + ' CAD (not a charge today)\n• Actual subscription price after trial: ' + actualPrice + '\n'
-        : '• Regular price after trial: ' + displayedPrice + ' (not a charge today)\n';
+        ? '• Approximate display price if you subscribe: ' + displayedPrice + ' CAD\n• Regular subscription price: ' + actualPrice + '\n• No charge today. You only pay if you decide you love MazTV and want to subscribe.\n'
+        : '• Regular price if you choose to subscribe: ' + displayedPrice + '\n• No charge today. You only pay if you decide you love MazTV and want to subscribe.\n';
       const message = language === 'en'
-        ? 'Hi Maz TV! I’m interested in trying the ' + trialHours + '-hour free trial. This is a trial request, not a purchase.\n\n• Plan: ' + currentTier.toUpperCase() + '\n• Adult content: ' + adultText + '\n• Screens: ' + currentScreens + '\n• Selected term: ' + currentTerm + ' month(s)\n' + pricingLines + '\nPlease send me the details to activate my free trial.'
-        : '¡Hola Maz TV! Me interesa probar el servicio con una prueba gratis de ' + trialHours + ' horas. Esta es una solicitud de prueba, no una compra.\n\n• Plan: ' + currentTier.toUpperCase() + '\n• Contenido para adultos: ' + adultText + '\n• Pantallas: ' + currentScreens + '\n• Duración seleccionada: ' + currentTerm + ' mes(es)\n' + pricingLines + '\nPor favor envíenme los detalles para activar mi prueba gratis.';
+        ? 'Hi Maz TV! I’m interested in trying the ' + trialHours + '-hour free trial. This is a trial request, not a purchase.\n\n• Plan: ' + currentTier.toUpperCase() + '\n• Adult content: ' + adultText + '\n• Screens: ' + currentScreens + '\n• Device: ' + device + '\n• Selected term: ' + currentTerm + ' month(s)\n' + pricingLines + '\nPlease send me the details to activate my free trial.'
+        : '¡Hola Maz TV! Me interesa probar el servicio con una prueba gratis de ' + trialHours + ' horas. Esta es una solicitud de prueba, no una compra.\n\n• Plan: ' + currentTier.toUpperCase() + '\n• Contenido para adultos: ' + adultText + '\n• Pantallas: ' + currentScreens + '\n• Dispositivo: ' + device + '\n• Duración seleccionada: ' + currentTerm + ' mes(es)\n' + pricingLines + '\nPor favor envíenme los detalles para activar mi prueba gratis.';
       window.open('https://wa.me/526692448788?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
     }
 
@@ -790,14 +804,15 @@
       const sourceTotal = sourcePrices.base[currentTier][currentTerm] + (Math.max(0, currentScreens - 1) * sourcePrices.addOn[currentTier] * currentTerm);
       const displayedPrice = money(displayedTotal) + ' ' + p.currency;
       const actualPrice = '$' + Number(sourceTotal).toFixed(2) + ' ' + sourceCurrency;
+      const device = document.getElementById('device-select').value;
       const adultContent = document.getElementById('adult-select').value === 'yes';
       const adultText = language === 'en' ? (adultContent ? 'Yes' : 'No') : (adultContent ? 'Sí' : 'No');
       const pricingLines = currencyMode === 'CAD'
         ? '• Approximate display price: ' + displayedPrice + ' CAD\n• Subscription price: ' + actualPrice + '\n'
         : '• Plan price: ' + displayedPrice + '\n';
       const message = language === 'en'
-        ? 'Hi Maz TV! I’m interested in purchasing this plan.\n\n• Plan: ' + currentTier.toUpperCase() + '\n• Adult content: ' + adultText + '\n• Screens: ' + currentScreens + '\n• Subscription term: ' + currentTerm + ' month(s)\n' + pricingLines + '\nPlease send me the payment and activation details.'
-        : '¡Hola Maz TV! Me interesa comprar este plan.\n\n• Plan: ' + currentTier.toUpperCase() + '\n• Contenido para adultos: ' + adultText + '\n• Pantallas: ' + currentScreens + '\n• Duración de la suscripción: ' + currentTerm + ' mes(es)\n' + pricingLines + '\nPor favor envíenme los datos para realizar el pago y activar el servicio.';
+        ? 'Hi Maz TV! I’m interested in purchasing this plan.\n\n• Plan: ' + currentTier.toUpperCase() + '\n• Adult content: ' + adultText + '\n• Screens: ' + currentScreens + '\n• Device: ' + device + '\n• Subscription term: ' + currentTerm + ' month(s)\n' + pricingLines + '\nPlease send me the payment and activation details.'
+        : '¡Hola Maz TV! Me interesa comprar este plan.\n\n• Plan: ' + currentTier.toUpperCase() + '\n• Contenido para adultos: ' + adultText + '\n• Pantallas: ' + currentScreens + '\n• Dispositivo: ' + device + '\n• Duración de la suscripción: ' + currentTerm + ' mes(es)\n' + pricingLines + '\nPor favor envíenme los datos para realizar el pago y activar el servicio.';
       window.open('https://wa.me/526692448788?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
     }
 
