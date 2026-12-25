@@ -14,7 +14,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}input,se
 </style>
 </head>
 <body>
-<header><div><strong>MazTV Business Manager</strong><small>Private administration · MazTV</small></div><div class="row"><span id="who" class="muted"></span><button id="logout" class="secondary hidden">Sign out</button></div></header>
+<header><div><strong>MazTV Business Manager</strong><small>Private administration · MazTV</small></div><div class="row"><a href="https://maztv.xyz" target="_blank" rel="noopener" class="secondary" style="display:inline-block;text-decoration:none;padding:9px 13px;border-radius:10px;border:1px solid var(--line);color:var(--text);background:var(--panel2);font-weight:700">View Public Website ↗</a><span id="who" class="muted"></span><button id="logout" class="secondary hidden">Sign out</button></div></header>
 <main>
 <section id="login" class="login"><h1>Admin sign in</h1><p class="muted">Use the MazTV administrator account.</p><form id="loginForm"><label>Email</label><input id="email" type="email" autocomplete="username" value="maztv.mx@gmail.com" required><label>Password</label><input id="password" type="password" autocomplete="current-password" required><div class="actions"><button>Sign in</button></div></form><p id="loginMsg" class="muted"></p><p class="muted">Forgot your password? Use the password reset link after entering your email.</p><button id="reset" class="secondary">Send password reset</button></section>
 <section id="app" class="hidden">
