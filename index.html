@@ -768,11 +768,11 @@
       const adultContent = document.getElementById('adult-select').value === 'yes';
       const adultText = language === 'en' ? (adultContent ? 'Yes' : 'No') : (adultContent ? 'Sí' : 'No');
       const pricingLines = currencyMode === 'CAD'
-        ? '• Displayed estimate: ' + displayedPrice + ' CAD (approximate display conversion)\\n• Actual subscription price: ' + actualPrice + ' (unchanged; confirm payment details with MazTV)\\n'
-        : '• Plan price: ' + displayedPrice + '\\n';
+        ? '• Displayed estimate: ' + displayedPrice + ' CAD (approximate display conversion)\n• Actual subscription price: ' + actualPrice + ' (unchanged; confirm payment details with MazTV)\n'
+        : '• Plan price: ' + displayedPrice + '\n';
       const message = language === 'en'
-        ? 'Hi MazTV! I’m interested in getting started with the ' + trialHours + '-hour free trial.\\n\\n• Plan: ' + currentTier.toUpperCase() + '\\n• Adult content: ' + adultText + '\\n• Screens: ' + currentScreens + '\\n• Selected term: ' + currentTerm + ' month(s)\\n' + pricingLines + '\\nPlease send me the details to activate my trial.'
-        : 'Hola MazTV! Me interesa comenzar con la prueba gratis de ' + trialHours + ' horas.\\n\\n• Plan: ' + currentTier.toUpperCase() + '\\n• Contenido para adultos: ' + adultText + '\\n• Pantallas: ' + currentScreens + '\\n• Duración seleccionada: ' + currentTerm + ' mes(es)\\n' + pricingLines + '\\nPor favor envíenme los detalles para activar mi prueba.';
+        ? 'Hi MazTV! I’m interested in getting started with the ' + trialHours + '-hour free trial.\n\n• Plan: ' + currentTier.toUpperCase() + '\n• Adult content: ' + adultText + '\n• Screens: ' + currentScreens + '\n• Selected term: ' + currentTerm + ' month(s)\n' + pricingLines + '\nPlease send me the details to activate my trial.'
+        : 'Hola MazTV! Me interesa comenzar con la prueba gratis de ' + trialHours + ' horas.\n\n• Plan: ' + currentTier.toUpperCase() + '\n• Contenido para adultos: ' + adultText + '\n• Pantallas: ' + currentScreens + '\n• Duración seleccionada: ' + currentTerm + ' mes(es)\n' + pricingLines + '\nPor favor envíenme los detalles para activar mi prueba.';
       window.open('https://wa.me/526692448788?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
     }
 
