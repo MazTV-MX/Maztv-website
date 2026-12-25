@@ -811,13 +811,13 @@
       button.disabled=true;button.textContent='Submitting…';msg.textContent='';
       const payload={full_name:document.getElementById('trial-name').value.trim(),email:document.getElementById('trial-email').value.trim(),whatsapp_number:whatsapp,contact_preference:preference,tier_code:form.dataset.tier,price:Number(form.dataset.price),currency:form.dataset.currency,connections:currentScreens,adult_content:document.getElementById('adult-select').value==='yes',device_type:document.getElementById('device-select').value,term_months:currentTerm,website:document.getElementById('trial-website').value};
       try{
-        const key='sb_publishable_7r8XwMytmIX8Guh-tC0ig_IpjBB5E9';
+        const key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhqaHdva3BveHZqY3ZlZWFocGFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMzM3ODMsImV4cCI6MjExMjcwOTc4M30.VTw5-J5A1n4-xAzT6MoHFhBM-IKDAgNI-z8BDoS7jOk';
         const response=await fetch('https://hjhwokpoxvjcveeahpah.supabase.co/functions/v1/submit-trial-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key},body:JSON.stringify(payload)});
         const result=await response.json().catch(()=>({}));
         if(!response.ok||!result.ok)throw new Error(result.error||'Submission failed');
         msg.textContent='Thank you! Your request has been received. MazTV will review it and contact you. No trial has been activated.';
         msg.className='';form.reset();button.textContent='Request received';
-      }catch(error){msg.textContent='We could not submit your request. Please try again or contact us on WhatsApp.';msg.className='error';button.disabled=false;button.textContent='Submit Trial Request';}
+      }catch(error){msg.textContent='We could not submit your request. Please try again, or contact MazTV using the contact details on this website.';msg.className='error';button.disabled=false;button.textContent='Submit Trial Request';}
     }
 
     function requestPurchase() {
