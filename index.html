@@ -356,6 +356,7 @@
             <option value="LG Smart TV">LG Smart TV</option>
             <option value="Android phone / tablet">Android phone / tablet</option>
             <option value="iPhone / iPad">iPhone / iPad</option>
+            <option value="Roku / Roku TV">Roku / Roku TV</option>
             <option value="Other / Not sure">Other / Not sure</option>
           </select>
         </div>
@@ -424,6 +425,24 @@
         <a href="/install/index.html" class="inline-flex items-center justify-center rounded-xl bg-cyan-500 hover:bg-cyan-400 px-7 py-4 text-sm sm:text-base font-extrabold text-gray-950 transition" id="install-help-button">Open Device Setup Guide</a>
         <p class="mt-4 text-xs text-gray-500" id="install-help-copy">English and Spanish instructions for TVs, streaming devices, phones and tablets.</p>
       </div>
+      <div class="relative mt-8 grid gap-4 md:grid-cols-3 text-left">
+        <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5">
+          <p class="text-xs font-extrabold tracking-wider text-emerald-300 mb-2">MAZTV APP INSTALLATION</p>
+          <h3 class="text-lg font-extrabold text-white mb-2">Fire TV &amp; Android / Google TV</h3>
+          <p class="text-sm text-gray-300">The MazTV app can be installed on compatible Fire OS and Android / Google TV devices. Device model and operating-system support matter.</p>
+        </div>
+        <div class="rounded-2xl border border-sky-500/30 bg-sky-500/10 p-5">
+          <p class="text-xs font-extrabold tracking-wider text-sky-300 mb-2">THIRD-PARTY PLAYER OPTIONS</p>
+          <h3 class="text-lg font-extrabold text-white mb-2">Apple, mobile &amp; selected Smart TVs</h3>
+          <p class="text-sm text-gray-300">Some devices use a separate player app with the connection details supplied by MazTV. App availability and compatibility vary by model and region.</p>
+        </div>
+        <div class="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5">
+          <p class="text-xs font-extrabold tracking-wider text-amber-300 mb-2">ROKU / ROKU TV</p>
+          <h3 class="text-lg font-extrabold text-white mb-2">External streaming device required</h3>
+          <p class="text-sm text-gray-300">MazTV has not verified a native Roku installation. You can still use your Roku TV as the screen by connecting a compatible Fire TV or Android / Google TV device through HDMI.</p>
+        </div>
+      </div>
+      <p class="relative mt-5 text-center text-xs text-gray-400">We only describe a device or player as supported after its installation method has been checked. <a href="/install/index.html?device=roku" class="font-bold text-cyan-300 underline">See Roku-specific instructions</a>.</p>
     </section>
 
     <section id="faq" class="scroll-mt-32" aria-labelledby="faq-title">
@@ -434,7 +453,7 @@
       </div>
       <div id="faq-list" class="max-w-4xl mx-auto">
         <details><summary>What is MazTV?</summary><div class="faq-answer">MazTV is a streaming television service. Visit our website to review the service and available plans.</div></details>
-        <details><summary>Which devices can I use?</summary><div class="faq-answer">Compatible devices include supported Fire TV, Android TV, Google TV, phones, tablets, and certain Smart TVs. Compatibility varies by model. <a href="#installation">See the device setup guide</a>.</div></details>
+        <details><summary>Which devices can I use?</summary><div class="faq-answer">MazTV app installation is available on compatible Fire TV and Android / Google TV devices. Other devices may use a supported third-party player. MazTV has not verified a native Roku installation; Roku TV users can connect a compatible Fire TV or Android / Google TV device through HDMI. Compatibility varies by model. <a href="#installation">See the device setup guide</a>.</div></details>
         <details><summary>How much does a subscription cost?</summary><div class="faq-answer">Choose a plan, number of simultaneous screens, and subscription term in the pricing section. The calculator displays the total before you contact us.</div></details>
         <details><summary>Can I watch on more than one screen?</summary><div class="faq-answer">Yes. Plans include one simultaneous screen, and you can select up to five total screens in the plan calculator. Additional screen charges depend on the plan and term.</div></details>
         <details><summary>How do I install MazTV?</summary><div class="faq-answer">Our setup guide provides instructions for supported devices. Some Smart TVs use a compatible third-party player. <a href="#installation">Open the device setup guide</a>.</div></details>
@@ -843,7 +862,8 @@
           'Samsung Smart TV':'samsung',
           'LG Smart TV':'lg',
           'Android phone / tablet':'androidmobile',
-          'iPhone / iPad':'ios'
+          'iPhone / iPad':'ios',
+          'Roku / Roku TV':'roku'
         };
         const selectedDevice=payload.device_type;
         const guide=deviceGuide[selectedDevice];
