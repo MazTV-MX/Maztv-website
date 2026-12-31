@@ -897,15 +897,25 @@
         button.disabled=false;button.textContent='Submit Trial Request';
       }
     }
-    // Preserve a referral code from a shared link for 30 days.
+    // Preserve a referral code for 30 days and record the referral landing visit.
     (function(){
       try {
         const params = new URLSearchParams(window.location.search);
         const code = (params.get('ref') || '').trim().toUpperCase();
-        if (code && /^MAZ-[A-F0-9]{8}$/.test(code)) {
-          localStorage.setItem('maztv_referral_code', code);
-          localStorage.setItem('maztv_referral_expiry', String(Date.now() + 30*24*60*60*1000));
+        if (!code || !/^MAZ-[A-F0-9]{8}$/.test(code)) return;
+        localStorage.setItem('maztv_referral_code', code);
+        localStorage.setItem('maztv_referral_expiry', String(Date.now() + 30*24*60*60*1000));
+        let visitorToken = localStorage.getItem('maztv_referral_visitor');
+        if (!visitorToken) {
+          visitorToken = crypto.randomUUID();
+          localStorage.setItem('maztv_referral_visitor', visitorToken);
         }
+        fetch('https://hjhwokpoxvjcveeahpah.supabase.co/functions/v1/track-referral-visit', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({referral_code:code,visitor_token:visitorToken,landing_path:window.location.pathname}),
+          keepalive:true
+        }).catch(function(){});
       } catch (_) {}
     })();
     function getMazTvReferralCode(){
