@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /mymaztv/
+
+Sitemap: https://maztv.xyz/sitemap.xml

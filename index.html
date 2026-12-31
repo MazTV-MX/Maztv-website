@@ -11,7 +11,50 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="page-title">MazTV — Entertainment Your Way</title>
+  <title id="page-title">MazTV | Live TV, Movies & Sports for Expats in Mexico</title>
+  <meta name="description" content="Enjoy live TV, movies, series and sports in Mexico. Compare MazTV Bronze, Silver and Gold plans, check compatible devices and request a free trial.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://maztv.xyz/">
+  <meta name="theme-color" content="#0d1117">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MazTV">
+  <meta property="og:title" content="MazTV | Live TV, Movies & Sports for Expats in Mexico">
+  <meta property="og:description" content="Explore live TV, movies, series and sports on compatible devices in Mexico. Compare plans and request a free trial.">
+  <meta property="og:url" content="https://maztv.xyz/">
+  <meta property="og:image" content="https://cdn.jsdelivr.net/gh/MazTV-MX/Maztv-website@main/maztvhero2.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MazTV | Live TV, Movies & Sports for Expats in Mexico">
+  <meta name="twitter:description" content="Explore live TV, movies, series and sports on compatible devices in Mexico. Compare plans and request a free trial.">
+  <meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/MazTV-MX/Maztv-website@main/maztvhero2.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://maztv.xyz/#organization",
+        "name": "MazTV",
+        "alternateName": "Mazatlán Media Services",
+        "url": "https://maztv.xyz/",
+        "logo": "https://cdn.jsdelivr.net/gh/MazTV-MX/Maztv-website@main/mztlogo.png",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+52-669-244-8788",
+          "contactType": "customer support",
+          "availableLanguage": ["English", "Spanish"]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://maztv.xyz/#website",
+        "url": "https://maztv.xyz/",
+        "name": "MazTV",
+        "publisher": { "@id": "https://maztv.xyz/#organization" },
+        "inLanguage": ["en", "es"]
+      }
+    ]
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -323,7 +366,7 @@
           </div>
 
           <div id="tier-gold" onclick="selectTier('gold')" class="cursor-pointer bg-gray-800/80 border-2 border-orange-600 rounded-2xl p-6 transition-all duration-200 relative">
-            <div class="absolute -top-3 right-4 bg-orange-600 text-white font-extrabold text-[10px] uppercase px-3 py-0.5 rounded-full shadow-md" id="popular-badge">Recommended</div>
+            <div class="absolute -top-3 right-4 bg-orange-600 text-white font-extrabold text-[10px] uppercase px-3 py-0.5 rounded-full shadow-md" id="gold-recommended-badge">Recommended</div>
             <div class="flex justify-between items-start mb-4"><div><span class="text-xs font-bold text-yellow-500 uppercase tracking-widest" id="gold-level">Best</span><h3 id="gold-name" class="text-xl font-bold text-white">Gold</h3></div><span id="gold-screen-label" class="text-xs bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 px-2.5 py-1 rounded-md font-semibold">1 Screen Included</span></div>
             <ul class="text-xs text-gray-400 space-y-2 mb-4"><li class="flex items-center"><span class="text-yellow-400 mr-2">✓</span><span id="gold-feature1"><strong>Our recommended entertainment plan</strong></span></li><li class="flex items-center"><span class="text-yellow-400 mr-2">✓</span><span id="gold-feature2">Expanded entertainment selection</span></li><li class="flex items-center"><span class="text-yellow-400 mr-2">✓</span><span id="gold-feature3">Movies, series and catch-up options</span></li></ul>
             <div class="mt-5 pt-4 border-t border-gray-700/70">
@@ -508,7 +551,7 @@
 
     const text = {
       en: {
-        pageTitle: 'MazTV — Live TV, Movies, Series & Sports',
+        pageTitle: 'MazTV | Live TV, Movies & Sports for Expats in Mexico',
         navHome: 'Home', navPlans: 'Plans & Prices', navDevices: 'Device Setup', navFaq: 'FAQ', navContact: 'Contact',
         faqKicker: 'HELP & INFORMATION', faqTitle: 'Frequently Asked Questions', faqIntro: 'Quick answers about plans, devices, installation, and support.',
         faqItems: [
@@ -517,7 +560,7 @@
           ['How much does a subscription cost?', 'Choose a plan, number of simultaneous screens, and subscription term in the pricing section. The calculator displays the total before you contact us.'],
           ['Can I watch on more than one screen?', 'Yes. Plans include one simultaneous screen, and you can select up to five total screens in the plan calculator. Additional screen charges depend on the plan and term.'],
           ['How do I install MazTV?', 'Our setup guide provides instructions for supported devices. Some Smart TVs use a compatible third-party player.'],
-          ['How do I start a trial or subscribe?', 'Review the plans and use the plan calculator to choose your options. Tap the trial button to contact MazTV on WhatsApp for assistance.'],
+          ['How do I start a trial or subscribe?', 'Choose your plan and submit the trial request form. MazTV will review your request and contact you with the next steps. A trial is not activated until your request is approved.'],
           ['How can I get help?', 'Contact our support team on WhatsApp at +52 669 244 8788.']
           ,['Does MazTV have a community?', 'Yes! Join the MazTV Discord community for announcements, service updates, promotions, and conversations with other members. <a href="https://discord.gg/5n4sdWycY" target="_blank" rel="noopener noreferrer">Join our Discord community</a>.']
         ],
