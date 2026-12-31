@@ -329,11 +329,11 @@
       <div class="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div class="text-center mb-10">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2" id="builder-title">Design Your Own Plan</h2>
-        <p class="text-gray-400 text-sm" id="builder-copy">Select your server performance tier, simultaneous screens, and term length.</p>
+        <p class="text-gray-400 text-sm" id="builder-copy">Choose your plan, number of simultaneous screens, and subscription length.</p>
       </div>
 
       <div class="mb-10">
-        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-4 text-center sm:text-left" id="step1-label">Step 1: Choose Your Server Tier</label>
+        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-4 text-center sm:text-left" id="step1-label">Step 1: Choose Your Plan</label>
         <div class="mb-8 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 border border-cyan-400/25 rounded-2xl p-5 sm:p-6 text-center">
           <div class="text-xs sm:text-sm font-black uppercase tracking-[0.18em] text-cyan-300 mb-3" id="all-plans-label">ALL PLANS INCLUDE</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 text-sm sm:text-base font-semibold text-white">
@@ -584,7 +584,7 @@
         allPlansShows: 'A library of movies and TV series to explore',
         builderTitle: 'Design Your Own Plan',
         builderCopy: 'Select your server performance tier, simultaneous screens, and term length.',
-        step1: 'Step 1: Choose Your Server Tier',
+        step1: 'Step 1: Choose Your Plan',
         step2: 'Step 2: Simultaneous Viewing Screens',
         step3: 'Step 3: Select Plan Duration', adultLabel: 'Adult Content — No Extra Charge', adultNo: 'No', adultYes: 'Yes — No Extra Charge',
         screensHelp: '*Install app on unlimited devices. This controls how many screens watch at the exact same time.',
@@ -629,12 +629,12 @@
         allPlansMovies: 'Películas y series bajo demanda',
         allPlansShows: 'Una biblioteca de películas y series para descubrir',
         builderTitle: 'Diseña Tu Propio Plan',
-        builderCopy: 'Selecciona tu nivel de servidor, pantallas simultáneas y duración.',
-        step1: 'Paso 1: Elige Tu Nivel de Servidor',
+        builderCopy: 'Elige tu plan, la cantidad de pantallas simultáneas y la duración de tu suscripción.',
+        step1: 'Paso 1: Elige Tu Plan',
         step2: 'Paso 2: Pantallas Simultáneas',
         step3: 'Paso 3: Elige La Duración', adultLabel: 'Contenido para adultos', adultNo: 'No', adultYes: 'Sí',
         screensHelp: '*Instala la app en dispositivos ilimitados. Esto controla cuántas pantallas pueden ver al mismo tiempo.',
-        bronzeName: 'Bronce', silverName: 'Plata', goldName: 'Oro',
+        bronzeName: 'Bronze', silverName: 'Silver', goldName: 'Gold',
         bronzeLevel: 'Bueno', silverLevel: 'Mejor', goldLevel: 'Máximo', popular: 'Recomendado',
         bronzeFeature1: 'Streams HD Estándar', bronzeFeature2: 'Canales Principales de EE. UU. y Canadá', bronzeFeature3: 'Todas Las Películas y Series',
         bronzeNote: 'Ideal para una persona y acceso móvil.',
@@ -855,7 +855,7 @@
       const extraScreens=Math.max(0,currentScreens-1);
       const totalPrice=basePrice+(extraScreens*p.addOn[currentTier]*currentTerm);
       const monthlyRate=(totalPrice/currentTerm).toFixed(2);
-      document.getElementById('summary-tier-name').textContent=text[language][currentTier+'Name']+(language==='en'?' Tier':'');
+      document.getElementById('summary-tier-name').textContent=text[language][currentTier+'Name'];
       document.getElementById('summary-screens').textContent=currentScreens+' '+(currentScreens>1?t('screens'):t('screen'));
       document.getElementById('summary-term').textContent=currentTerm+' '+(currentTerm>1?t('months'):t('month'));
       document.getElementById('summary-monthly-rate').textContent=money(monthlyRate)+' / '+t('monthly');
