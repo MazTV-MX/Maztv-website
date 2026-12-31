@@ -276,6 +276,7 @@
   
 .trial-modal[hidden]{display:none}.trial-modal{position:fixed;inset:0;z-index:1000;background:rgba(3,8,15,.82);display:grid;place-items:center;padding:16px;overflow:auto}.trial-modal-card{position:relative;width:min(100%,520px);max-height:94vh;overflow:auto;background:#111d2b;border:1px solid #3b5268;border-radius:20px;padding:26px;color:#f4f7fa;box-shadow:0 24px 80px #0009}.trial-modal-card h2{font-size:26px;font-weight:800;margin:5px 0}.trial-modal-card p{color:#bdc9d5;font-size:13px;line-height:1.5}.trial-modal-close{position:absolute;right:16px;top:12px;border:0;background:transparent;color:#dce7ef;font-size:30px;cursor:pointer}.trial-modal-card form{display:grid;gap:8px}.trial-modal-card form>label{font-size:12px;font-weight:700;color:#dce7ef;margin-top:5px}.trial-modal-card input,.trial-modal-card select{width:100%;padding:12px;border:1px solid #526579;border-radius:9px;background:#0b1522;color:#fff;min-height:46px}.trial-modal-card #trial-submit-button{margin-top:8px;padding:13px;border:0;border-radius:10px;background:#087fbd;color:#fff;font-weight:800}.trial-modal-card #trial-submit-button:disabled{opacity:.6}.trial-privacy{font-size:11px!important;margin:6px 0}.trial-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.trial-modal-card #trial-form-message{font-size:12px;color:#9ee2c1}.trial-modal-card #trial-form-message.error{color:#ffb6ae}@media(max-width:520px){.trial-modal-card{padding:21px 17px}.trial-modal-card h2{font-size:22px}}
 \n  </style>
+  <script defer src="/scripts/maztv-analytics.js"></script>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-500 selection:text-black">
   <header style="display:block!important;visibility:visible!important;position:sticky;top:0;z-index:9999;width:100%;min-height:88px;background:#111827;border-bottom:1px solid rgba(255,255,255,.12);" class="border-b border-gray-800/80 bg-gray-900/50 backdrop-blur-md sticky top-0 z-50">
@@ -946,7 +947,7 @@
         const response=await fetch('https://hjhwokpoxvjcveeahpah.supabase.co/functions/v1/submit-trial-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key},body:JSON.stringify(payload)});
         const result=await response.json().catch(()=>({}));
         if(!response.ok||!result.ok)throw new Error(result.error||'Submission failed');
-        if (typeof gtag === 'function') gtag('event', 'trial_request_submitted', { tier: payload.tier_code, term_months: payload.term_months, connections: payload.connections, referral_used: Boolean(payload.referral_code) });
+        if (typeof gtag === 'function') gtag('event', 'trial_request_submit', { tier: payload.tier_code, term_months: payload.term_months, connections: payload.connections, referral_used: Boolean(payload.referral_code) });
         const deviceGuide={
           'Amazon Fire TV / Fire Stick':'fire',
           'Android TV / Google TV':'androidtv',
