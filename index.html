@@ -897,7 +897,6 @@
         button.disabled=false;button.textContent='Submit Trial Request';
       }
     }
-    <script>
     // Preserve a referral code from a shared link for 30 days.
     (function(){
       try {
@@ -918,7 +917,6 @@
       } catch (_) {}
       return '';
     }
-</script>
     async function submitTrialRequest(event){
       event.preventDefault();
       const form=document.getElementById('trial-request-form'),button=document.getElementById('trial-submit-button'),msg=document.getElementById('trial-form-message');
