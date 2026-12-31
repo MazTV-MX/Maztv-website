@@ -277,6 +277,68 @@
 .trial-modal[hidden]{display:none}.trial-modal{position:fixed;inset:0;z-index:1000;background:rgba(3,8,15,.82);display:grid;place-items:center;padding:16px;overflow:auto}.trial-modal-card{position:relative;width:min(100%,520px);max-height:94vh;overflow:auto;background:#111d2b;border:1px solid #3b5268;border-radius:20px;padding:26px;color:#f4f7fa;box-shadow:0 24px 80px #0009}.trial-modal-card h2{font-size:26px;font-weight:800;margin:5px 0}.trial-modal-card p{color:#bdc9d5;font-size:13px;line-height:1.5}.trial-modal-close{position:absolute;right:16px;top:12px;border:0;background:transparent;color:#dce7ef;font-size:30px;cursor:pointer}.trial-modal-card form{display:grid;gap:8px}.trial-modal-card form>label{font-size:12px;font-weight:700;color:#dce7ef;margin-top:5px}.trial-modal-card input,.trial-modal-card select{width:100%;padding:12px;border:1px solid #526579;border-radius:9px;background:#0b1522;color:#fff;min-height:46px}.trial-modal-card #trial-submit-button{margin-top:8px;padding:13px;border:0;border-radius:10px;background:#087fbd;color:#fff;font-weight:800}.trial-modal-card #trial-submit-button:disabled{opacity:.6}.trial-privacy{font-size:11px!important;margin:6px 0}.trial-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.trial-modal-card #trial-form-message{font-size:12px;color:#9ee2c1}.trial-modal-card #trial-form-message.error{color:#ffb6ae}@media(max-width:520px){.trial-modal-card{padding:21px 17px}.trial-modal-card h2{font-size:22px}}
 \n  </style>
   <script defer src="/scripts/maztv-analytics.js"></script>
+
+<style id="maztv-readable-theme">
+/* Review-only visual refresh: warm, lighter surfaces and more readable type. */
+:root {
+  color-scheme: light;
+  --maztv-ink: #263442;
+  --maztv-ink-soft: #4b5b68;
+  --maztv-cream: #f2eee6;
+  --maztv-paper: #fffdf8;
+  --maztv-line: #d9d1c5;
+  --maztv-coral: #bd5b3c;
+  --maztv-coral-dark: #9f472e;
+}
+html { font-size: 18px; }
+body, main { background: var(--maztv-cream) !important; color: var(--maztv-ink) !important; }
+header { background: #e7e0d4 !important; border-color: #d4cabb !important; color: var(--maztv-ink) !important; }
+header .text-white, header [class*="text-gray-"] { color: var(--maztv-ink) !important; }
+#site-nav a { color: var(--maztv-ink) !important; font-size: .95rem !important; }
+#site-nav a:hover, #site-nav a:focus-visible { background: #d8cbbb !important; color: #1d2a35 !important; outline-color: var(--maztv-coral) !important; }
+#language-toggle { background: #f8f5ef !important; color: var(--maztv-ink) !important; border-color: #c9beae !important; }
+#whatsapp-label { color: #276b49 !important; }
+#hero-art { background: #d9d1c5 !important; }
+#hero-intro, #plans, #installation, #faq {
+  background: var(--maztv-paper) !important;
+  color: var(--maztv-ink) !important;
+  border-color: var(--maztv-line) !important;
+}
+#hero-intro, #plans, #installation, #faq { box-shadow: 0 10px 28px rgba(38,52,66,.08) !important; }
+#hero-title, #faq summary, #plans .text-white, #installation .text-white { color: var(--maztv-ink) !important; }
+#hero-copy, #plans [class*="text-gray-"], #installation [class*="text-gray-"], #faq .faq-answer {
+  color: var(--maztv-ink-soft) !important;
+}
+#plans #tier-bronze, #plans #tier-silver, #plans #tier-gold,
+#faq details { background: #f5f1e9 !important; color: var(--maztv-ink) !important; border-color: var(--maztv-line) !important; }
+#plans #tier-bronze *, #plans #tier-silver *, #plans #tier-gold * { text-shadow: none !important; }
+#faq a { color: var(--maztv-coral-dark) !important; }
+#faq summary::after { color: var(--maztv-coral) !important; }
+#plans select, .trial-modal-card input, .trial-modal-card select {
+  background: #fff !important; color: var(--maztv-ink) !important; border-color: #c9beae !important;
+}
+#plans button[id^="term-"] { background: #e8e0d4 !important; color: var(--maztv-ink) !important; }
+#plans button[id^="term-"].bg-cyan-500 { background: var(--maztv-coral) !important; color: #fff !important; }
+#hero-trial-button, #trial-button { background: var(--maztv-coral) !important; color: #fff !important; }
+#hero-trial-button:hover, #trial-button:hover { background: var(--maztv-coral-dark) !important; }
+#hero-plans-button { border: 2px solid var(--maztv-ink) !important; color: var(--maztv-ink) !important; }
+footer { background: #344656 !important; color: #fff !important; }
+footer .text-white, footer [class*="text-gray-"] { color: #fff !important; }
+.trial-modal { background: rgba(31,43,54,.62) !important; }
+.trial-modal-card { background: #fffdf8 !important; color: var(--maztv-ink) !important; border-color: var(--maztv-line) !important; }
+.trial-modal-card h2, .trial-modal-card form>label { color: var(--maztv-ink) !important; }
+.trial-modal-card p { color: var(--maztv-ink-soft) !important; }
+.trial-modal-card input, .trial-modal-card select { color: var(--maztv-ink) !important; }
+button, a[href] { min-height: 48px; }
+p, li, label, .faq-answer { font-size: 1rem; line-height: 1.65; }
+@media (max-width: 640px) {
+  html { font-size: 18px; }
+  #hero-title { font-size: clamp(2.25rem, 9vw, 3rem) !important; line-height: 1.1 !important; }
+  #site-nav a { font-size: .9rem !important; padding: .55rem .7rem !important; }
+  #faq { padding: 1.1rem !important; }
+}
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-500 selection:text-black">
   <header style="display:block!important;visibility:visible!important;position:sticky;top:0;z-index:9999;width:100%;min-height:88px;background:#111827;border-bottom:1px solid rgba(255,255,255,.12);" class="border-b border-gray-800/80 bg-gray-900/50 backdrop-blur-md sticky top-0 z-50">
