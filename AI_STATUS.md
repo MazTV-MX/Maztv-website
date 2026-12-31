@@ -65,3 +65,12 @@ Do not automate credential creation or mark a trial active until provider API be
 - No production redesign deployment without Michael's approval.
 - Distinguish code committed, deployed, and live-verified as three different states.
 - Record dated decisions and verification evidence in this file.
+
+## Gemini Update — 2026-12-31
+- Competitor baseline documented: DIY VPN + US apps ($80–$120+/mo, cache/GPS friction) and ExpatTV.org ($30 USD / 600 MXN flat/mo). MazTV's wedge is lower entry pricing ($10/$22/$28 observed), no VPN, no credit card trial, and friendly expat support.
+- Prioritized SEO drafts prepared for Homepage + 5 Mexico city pages (Mazatlán, Ajijic/Chapala, Guadalajara, San Miguel de Allende, Mérida) with unique title/meta/H1 copy and no-VPN/free-trial positioning.
+- FAQPage JSON-LD schema drafted for homepage/Mexico pages (uses verified terms only; no IPTV/Onyx language).
+- Alignment on open work:
+  1. ChatGPT: verify Cloudflare deploy of scripts/maztv-analytics.js and test all 4 GA4 events live (G-PR4F0H0DQG) before marking verified.
+  2. Michael: approve SEO copy/FAQ drafts before ChatGPT pushes them to GitHub.
+  3. Both: track 30-day growth KPIs — organic impressions/clicks (Search Console), verified trial_request_submit + whatsapp/email/discord clicks (GA4), paying conversions vs. promo credits (Supabase).
