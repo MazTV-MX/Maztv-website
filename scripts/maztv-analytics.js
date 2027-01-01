@@ -53,6 +53,9 @@
     }
   }, true);
 
+  // Diagnostic: confirms this script executed and gtag accepted the event queue.
+  send('maztv_analytics_loaded', { analytics_version: '2027-01-01-diagnostic-1' });
+
   document.addEventListener('focusin', function (event) {
     const field = event.target;
     if (!field || !field.closest || !field.closest('#trial-request-form')) return;
