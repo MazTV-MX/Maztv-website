@@ -899,6 +899,25 @@
         const keys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
         const values = {};
         keys.forEach(key => { const value = (params.get(key) || '').trim().slice(0,150); if(value) values[key]=value; });
+        // If a shared clean MazTV.xyz link has no UTM tags, retain the external referrer as a best-effort source.
+        // This identifies the platform, not an individual Facebook group or post.
+        if(!Object.keys(values).length && document.referrer) {
+          try {
+            const referrer = new URL(document.referrer);
+            const host = referrer.hostname.toLowerCase().replace(/^www\\./, '');
+            if(host === 'facebook.com' || host.endsWith('.facebook.com') || host === 'fb.com' || host.endsWith('.fb.com')) {
+              values.utm_source = 'facebook';
+              values.utm_medium = 'social_referral';
+              values.utm_campaign = 'untracked_social_referral';
+              values.utm_content = host;
+            } else if(host === 'reddit.com' || host.endsWith('.reddit.com')) {
+              values.utm_source = 'reddit';
+              values.utm_medium = 'social_referral';
+              values.utm_campaign = 'untracked_social_referral';
+              values.utm_content = host;
+            }
+          } catch (_) {}
+        }
         if(Object.keys(values).length) {
           localStorage.setItem('maztv_campaign_attribution', JSON.stringify(values));
           localStorage.setItem('maztv_campaign_expiry', String(Date.now()+30*24*60*60*1000));
