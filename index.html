@@ -892,6 +892,26 @@
         button.disabled=false;button.textContent='Submit Trial Request';
       }
     }
+    // Preserve campaign attribution for 30 days so trial requests retain their source.
+    (function(){
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const keys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+        const values = {};
+        keys.forEach(key => { const value = (params.get(key) || '').trim().slice(0,150); if(value) values[key]=value; });
+        if(Object.keys(values).length) {
+          localStorage.setItem('maztv_campaign_attribution', JSON.stringify(values));
+          localStorage.setItem('maztv_campaign_expiry', String(Date.now()+30*24*60*60*1000));
+        }
+      } catch (_) {}
+    })();
+    function getMazTvCampaignAttribution(){
+      try {
+        const expiry = Number(localStorage.getItem('maztv_campaign_expiry') || 0);
+        if(!expiry || expiry <= Date.now()) return {};
+        return JSON.parse(localStorage.getItem('maztv_campaign_attribution') || '{}') || {};
+      } catch (_) { return {}; }
+    }
     // Preserve a referral code for 30 days and record the referral landing visit.
     (function(){
       try {
@@ -938,7 +958,7 @@
       if(preference==='whatsapp'&&!whatsapp){msg.textContent='Enter your WhatsApp number to be contacted that way.';msg.className='error';if(typeof gtag==='function')gtag('event','trial_form_validation_error',{reason:'whatsapp_required'});return;}
       if(preference==='either'&&!email&&!whatsapp){msg.textContent='Enter an email address or WhatsApp number so we can contact you.';msg.className='error';if(typeof gtag==='function')gtag('event','trial_form_validation_error',{reason:'contact_missing'});return;}
       button.disabled=true;button.textContent='Submitting…';msg.textContent='';
-      const payload={full_name:document.getElementById('trial-name').value.trim(),email:document.getElementById('trial-email').value.trim(),whatsapp_number:whatsapp,contact_preference:preference,tier_code:form.dataset.tier,price:Number(form.dataset.price),currency:form.dataset.currency,connections:currentScreens,adult_content:document.getElementById('adult-select').value==='yes',device_type:document.getElementById('device-select').value,term_months:currentTerm,referral_code:getMazTvReferralCode(),referral_visitor_token:getMazTvReferralVisitorToken(),website:document.getElementById('trial-website').value};
+      const payload={full_name:document.getElementById('trial-name').value.trim(),email:document.getElementById('trial-email').value.trim(),whatsapp_number:whatsapp,contact_preference:preference,tier_code:form.dataset.tier,price:Number(form.dataset.price),currency:form.dataset.currency,connections:currentScreens,adult_content:document.getElementById('adult-select').value==='yes',device_type:document.getElementById('device-select').value,term_months:currentTerm,referral_code:getMazTvReferralCode(),referral_visitor_token:getMazTvReferralVisitorToken(),...getMazTvCampaignAttribution(),landing_page:window.location.pathname+window.location.search,website:document.getElementById('trial-website').value};
       try{
         const key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhqaHdva3BveHZqY3ZlZWFocGFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMzM3ODMsImV4cCI6MjExMjcwOTc4M30.VTw5-J5A1n4-xAzT6MoHFhBM-IKDAgNI-z8BDoS7jOk';
         const response=await fetch('https://hjhwokpoxvjcveeahpah.supabase.co/functions/v1/submit-trial-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key},body:JSON.stringify(payload)});
