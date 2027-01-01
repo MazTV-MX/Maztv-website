@@ -441,7 +441,7 @@
         <p id="trial-modal-summary">Send your request and MazTV will review it.</p>
         <form id="trial-request-form" onsubmit="submitTrialRequest(event)">
           <label for="trial-name">Your name *</label><input id="trial-name" required maxlength="120" autocomplete="name">
-          <label for="trial-email">Email address *</label><input id="trial-email" type="email" required maxlength="254" autocomplete="email">
+          <label for="trial-email">Email address</label><input id="trial-email" type="email" maxlength="254" autocomplete="email">
           <label for="trial-whatsapp">WhatsApp number (optional)</label><input id="trial-whatsapp" type="tel" inputmode="tel" maxlength="40" autocomplete="tel" placeholder="Enter your full international number, including country code">
           <label for="trial-contact">How should we contact you?</label><select id="trial-contact"><option value="email">Email</option><option value="whatsapp">WhatsApp</option><option value="either">Either email or WhatsApp</option></select>
           <div class="trial-honeypot" aria-hidden="true"><label for="trial-website">Leave blank</label><input id="trial-website" tabindex="-1" autocomplete="off"></div>
@@ -933,7 +933,10 @@
       event.preventDefault();
       const form=document.getElementById('trial-request-form'),button=document.getElementById('trial-submit-button'),msg=document.getElementById('trial-form-message');
       const whatsapp=document.getElementById('trial-whatsapp').value.trim(),preference=document.getElementById('trial-contact').value;
-      if(preference==='whatsapp'&&!whatsapp){msg.textContent='Enter a WhatsApp number or choose email.';msg.className='error';return;}
+      const email=document.getElementById('trial-email').value.trim();
+      if(preference==='email'&&!email){msg.textContent='Enter your email address or choose WhatsApp.';msg.className='error';if(typeof gtag==='function')gtag('event','trial_form_validation_error',{reason:'email_required'});return;}
+      if(preference==='whatsapp'&&!whatsapp){msg.textContent='Enter your WhatsApp number to be contacted that way.';msg.className='error';if(typeof gtag==='function')gtag('event','trial_form_validation_error',{reason:'whatsapp_required'});return;}
+      if(preference==='either'&&!email&&!whatsapp){msg.textContent='Enter an email address or WhatsApp number so we can contact you.';msg.className='error';if(typeof gtag==='function')gtag('event','trial_form_validation_error',{reason:'contact_missing'});return;}
       button.disabled=true;button.textContent='Submitting…';msg.textContent='';
       const payload={full_name:document.getElementById('trial-name').value.trim(),email:document.getElementById('trial-email').value.trim(),whatsapp_number:whatsapp,contact_preference:preference,tier_code:form.dataset.tier,price:Number(form.dataset.price),currency:form.dataset.currency,connections:currentScreens,adult_content:document.getElementById('adult-select').value==='yes',device_type:document.getElementById('device-select').value,term_months:currentTerm,referral_code:getMazTvReferralCode(),referral_visitor_token:getMazTvReferralVisitorToken(),website:document.getElementById('trial-website').value};
       try{
