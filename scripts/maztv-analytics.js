@@ -28,6 +28,7 @@
 
     const rawHref = anchor.getAttribute('href') || '';
     const href = anchor.href || '';
+    const linkText = (anchor.innerText || anchor.getAttribute('aria-label') || '').trim();
     let eventName = '';
 
     if (/^mailto:/i.test(rawHref)) {
@@ -36,12 +37,18 @@
       eventName = 'whatsapp_click';
     } else if (/^https?:\/\/(discord\.gg|discord\.com\/invite)\//i.test(href)) {
       eventName = 'discord_click';
+    } else if (/#trial-button(?:$|[?&])/i.test(rawHref)) {
+      eventName = 'trial_cta_click';
+    } else if (/#plans(?:$|[?&])/i.test(rawHref)) {
+      eventName = 'plans_cta_click';
+    } else if (/\/install\//i.test(rawHref)) {
+      eventName = 'device_guide_click';
     }
 
     if (eventName) {
       send(eventName, {
         link_url: href,
-        link_text: (anchor.innerText || anchor.getAttribute('aria-label') || '').trim()
+        link_text: linkText
       });
     }
   }, true);
